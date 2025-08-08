@@ -1,0 +1,260 @@
+<div id="index" class="relative w-full max-w-[80vw] space-y-4">
+  <header class="flex justify-between items-center mb-2">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <.link
+        phx-click="add_patient"
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
+        {gettext("Add Patient")}
+      </.link>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={_f}
+    for={@search_form}
+    id="search-patients-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="patients-grid"
+      rows={@patients}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={fn p -> "patient-#{p.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={@search_form}
+      filters={@filters}
+      show_dropdown={@show_dropdown}
+      dropdowns={@dropdowns}
+      on_clear_path={~p"/backoffice/patients"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={length(@columns) + (@show_row_number && 1) + (@actions != [] && 1)}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No patients found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <.modal :if={@show_modal} id="patient-modal" show on_cancel={JS.patch(@patch_return_to)}>
+    <.form
+      for={@changeset}
+      as={:item}
+      phx-submit="save_modal"
+      phx-change="validate_modal"
+      phx-target="#index"
+    >
+      <.live_component
+        module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+        id={
+          if @patient && @patient.id, do: "patient-form-#{@patient.id}", else: "patient-form-new"
+        }
+        title={@modal_title}
+        subtitle={gettext("Fill in the patient's details")}
+        modal_item={@patient}
+        changeset={@changeset}
+        modal_action={@live_action}
+        validate_changeset={&validate_patient/2}
+        current_user={@current_user}
+        parent={self()}
+      >
+        <:form_fields :let={f}>
+          <div class="col-span-2 border-b pb-2 mb-2" />
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-4">
+            <.input
+              field={f[:email]}
+              name="item[email]"
+              label={gettext("Email")}
+              type="email"
+              autocomplete="new-password"
+            />
+            <.input
+              field={f[:first_name]}
+              name="item[first_name]"
+              label={gettext("First Name*")}
+              autocomplete="new-password"
+            />
+            <.input
+              field={f[:last_name]}
+              name="item[last_name]"
+              label={gettext("Last Name*")}
+              autocomplete="new-password"
+            />
+            <.input
+              field={f[:pid]}
+              name="item[pid]"
+              label={gettext("PID*")}
+              maxlength="13"
+              autocomplete="new-password"
+              phx-debounce="300"
+            />
+            <.input
+              field={f[:birth_date]}
+              name="item[birth_date]"
+              type="date"
+              label={gettext("Birth date*")}
+              max={Date.to_iso8601(Date.utc_today())}
+              autocomplete="new-password"
+            />
+            <.input
+              name="item[gender]"
+              label={gettext("Gender")}
+              value={f[:gender].value}
+              readonly
+              autocomplete="off"
+            />
+
+            <div class="mb-4">
+              <label for="item_county_id" class="block text-sm font-semibold">
+                {gettext("County")}
+              </label>
+              <select
+                name="item[county_id]"
+                id="item_county_id"
+                class="mt-1 block w-full border rounded px-2 py-1"
+                phx-change="filter_cities"
+                phx-target="#index"
+              >
+                <option value="">{gettext("Select County")}</option>
+                <%= for {name, id} <- @county_list do %>
+                  <option
+                    value={id}
+                    selected={
+                      to_string(id) == to_string(Phoenix.HTML.Form.input_value(f, :county_id))
+                    }
+                  >
+                    {name}
+                  </option>
+                <% end %>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label for="item_city_id" class="block text-sm font-semibold">
+                {gettext("City")}
+              </label>
+              <select
+                name="item[city_id]"
+                id="item_city_id"
+                class="mt-1 block w-full border rounded px-2 py-1"
+              >
+                <option value="">{gettext("Select City")}</option>
+                <%= for city <- @filtered_cities do %>
+                  <option
+                    value={city.id}
+                    selected={
+                      to_string(city.id) == to_string(Phoenix.HTML.Form.input_value(f, :city_id))
+                    }
+                  >
+                    {city.name}
+                  </option>
+                <% end %>
+              </select>
+            </div>
+
+            <.input
+              field={f[:ci_series]}
+              name="item[ci_series]"
+              label={gettext("CI Series")}
+              autocomplete="new-password"
+              style="text-transform: uppercase"
+              oninput="this.value = this.value.toUpperCase()"
+            />
+            <.input
+              field={f[:ci_number]}
+              name="item[ci_number]"
+              label={gettext("CI Number")}
+              autocomplete="new-password"
+            />
+
+            <div class="col-span-2">
+              <label for="item_insurance_house_id" class="block text-sm font-semibold">
+                {gettext("Insurance House")}
+              </label>
+              <select
+                name="item[insurance_house_id]"
+                id="item_insurance_house_id"
+                class="mt-1 block w-full border rounded px-2 py-1"
+              >
+                <option value="">
+                  {gettext("Select Insurance House")}
+                </option>
+                <%= for {name, id} <- @insurance_houses do %>
+                  <option
+                    value={id}
+                    selected={
+                      to_string(id) ==
+                        to_string(Phoenix.HTML.Form.input_value(f, :insurance_house_id))
+                    }
+                  >
+                    {name}
+                  </option>
+                <% end %>
+              </select>
+            </div>
+            <.input
+              field={f[:address]}
+              name="item[address]"
+              label={gettext("Address")}
+              autocomplete="new-password"
+            />
+
+            <.input
+              field={f[:phone]}
+              name="item[phone]"
+              label={gettext("Phone")}
+              autocomplete="new-password"
+            />
+            <.input
+              name="item[cid]"
+              label={gettext("CID")}
+              value={f[:cid].value}
+              autocomplete="new-password"
+            />
+          </div>
+        </:form_fields>
+
+        <:form_actions :let={_f}>
+          <div class="mt-8 flex justify-start space-x-3">
+            <.link
+              type="button"
+              patch={@patch_return_to}
+              class="px-4 py-2 rounded-md font-semibold text-sm shadow-sm bg-gray-200 text-gray-800 hover:bg-gray-300"
+            >
+              {gettext("Cancel")}
+            </.link>
+            <.button
+              phx-disable-with="Saving..."
+              type="submit"
+              class="px-4 py-2 rounded-md font-semibold text-sm shadow-sm text-white bg-gray-800 hover:bg-gray-700"
+            >
+              {if @live_action == :new,
+                do: gettext("Create Patient"),
+                else: gettext("Save Changes")}
+            </.button>
+          </div>
+        </:form_actions>
+      </.live_component>
+    </.form>
+  </.modal>
+</div>

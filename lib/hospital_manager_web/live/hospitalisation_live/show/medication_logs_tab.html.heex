@@ -1,0 +1,124 @@
+<div>
+  <%= if @view_mode == :list do %>
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold text-slate-800 flex items-center">
+        <.icon name="hero-archive-box-arrow-down" class="w-6 h-6 mr-3 text-blue-500" />
+        {gettext("Issued Medication Logs")}
+      </h3>
+      <.button phx-click="new_log">
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
+        {gettext("New Log")}
+      </.button>
+    </div>
+
+    <.simple_form
+      :let={f}
+      for={@search_form}
+      id="search-logs-form"
+      phx-change="search"
+      phx-target={@myself}
+    >
+      <.data_grid
+        id="medication-logs-grid"
+        rows={@page.entries}
+        columns={log_list_columns(@myself)}
+        page={@page}
+        actions={log_list_actions()}
+        sort_by={@sort_by}
+        sort_direction={@sort_direction}
+        row_id={&"log-#{LiveViewHelpers.encrypt_id(&1.id)}"}
+        target={@myself}
+        current_path="#"
+        query_params={@query_params}
+        form={f}
+        filters={@filters}
+        dropdowns={@dropdowns}
+        on_clear_event="clear_search"
+        on_clear_path="#"
+        show_row_number={true}
+      >
+        <:empty>
+          <td
+            colspan={length(log_list_columns(@myself)) + 2}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No medication logs found.")}
+          </td>
+        </:empty>
+      </.data_grid>
+    </.simple_form>
+  <% else %>
+    <div class="mb-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800 flex items-center mb-2">
+            <.icon name="hero-document-text" class="w-6 h-6 mr-3 text-blue-500" />
+            {gettext("Log Items:")}
+            <span class="ml-2 font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded-md text-sm">
+              {@selected_log.number}
+            </span>
+          </h3>
+          <p class="text-sm text-slate-500">
+            {gettext("Status:")} <span class="font-semibold">{@selected_log.status}</span>
+            | {gettext("Date:")}
+            <span class="font-semibold">
+              {Calendar.strftime(@selected_log.inserted_at, "%d-%m-%Y %H:%M")}
+            </span>
+          </p>
+        </div>
+        <div class="flex items-center gap-2">
+          <.button
+            phx-click="show_list"
+            phx-target={@myself}
+            class="bg-gray-200 hover:bg-gray-300 text-gray-800"
+          >
+            <.icon name="hero-arrow-left" class="w-5 h-5 mr-2" />
+            {gettext("Back to List")}
+          </.button>
+          <.button
+            phx-click="add_drug"
+            phx-value-log-id={LiveViewHelpers.encrypt_id(@selected_log.id)}
+            class="bg-green-600 hover:bg-green-700 text-white"
+          >
+            <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
+            {gettext("Add Drug")}
+          </.button>
+        </div>
+      </div>
+    </div>
+
+    <.simple_form
+      :let={f}
+      for={@items_search_form}
+      id="search-log-items-form"
+      phx-change="search_items"
+      phx-target={@myself}
+    >
+      <.data_grid
+        id="log-items-grid"
+        rows={@items_page.entries}
+        columns={log_items_columns()}
+        actions={log_items_actions()}
+        page={@items_page}
+        row_id={&"item-#{LiveViewHelpers.encrypt_id(&1.id)}"}
+        target={@myself}
+        current_path="#"
+        show_row_number={true}
+        sort_by={@items_sort_by}
+        sort_direction={@items_sort_direction}
+        form={f}
+        filters={@items_filters}
+        on_clear_event="clear_items_search"
+        on_clear_path="#"
+      >
+        <:empty>
+          <tr>
+            <td colspan={length(log_items_columns()) + 2} class="text-center p-10">
+              <h3 class="font-semibold">{gettext("No Drugs in this Log")}</h3>
+            </td>
+          </tr>
+        </:empty>
+      </.data_grid>
+    </.simple_form>
+  <% end %>
+</div>

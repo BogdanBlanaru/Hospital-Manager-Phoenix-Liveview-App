@@ -1,0 +1,4382 @@
+## This file is a PO Template file.
+##
+## "msgid"s here are often extracted from source code.
+## Add new messages manually only if they're dynamic
+## messages that can't be statically extracted.
+##
+## Run "mix gettext.extract" to bring this file up to
+## date. Leave "msgstr"s empty as changing them here has no
+## effect: edit them in PO (.po) files instead.
+#
+msgid ""
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:483
+#: lib/hospital_manager_web/live/components/data_grid.ex:75
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:194
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:517
+#, elixir-autogen, elixir-format
+msgid "Actions"
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:161
+#, elixir-autogen, elixir-format
+msgid "Attempting to reconnect"
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:173
+#, elixir-autogen, elixir-format
+msgid "Hang in there while we get back on track"
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:151
+#, elixir-autogen, elixir-format
+msgid "Success!"
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:77
+#: lib/hospital_manager_web/components/core_components.ex:131
+#, elixir-autogen, elixir-format
+msgid "close"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "Don't have an account?"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_footer.ex:60
+#: lib/hospital_manager_web/live/auth/user_confirmation_instructions_live.ex:17
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:17
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:19
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:14
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:39
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:25
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:143
+#: lib/hospital_manager_web/live/patient/index.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "Email"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:10
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:25
+#, elixir-autogen, elixir-format
+msgid "Forgot your password?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:23
+#, elixir-autogen, elixir-format
+msgid "Keep me logged in"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:199
+#: lib/hospital_manager_web/live/auth/user_confirmation_instructions_live.ex:27
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:22
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:27
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:31
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:16
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:37
+#, elixir-autogen, elixir-format
+msgid "Log in"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:8
+#, elixir-autogen, elixir-format
+msgid "Log in to account"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:30
+#, elixir-autogen, elixir-format
+msgid "Logging in..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:20
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "Password"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:12
+#, elixir-autogen, elixir-format
+msgid "Sign up"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_login_live.ex:14
+#, elixir-autogen, elixir-format
+msgid "for an account now."
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:237
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:11
+#, elixir-autogen, elixir-format
+msgid "Account Settings"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:141
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:34
+#: lib/hospital_manager_web/live/patient/index.ex:403
+#: lib/hospital_manager_web/live/patient/index.html.heex:218
+#, elixir-autogen, elixir-format
+msgid "Address"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:14
+#, elixir-autogen, elixir-format
+msgid "Already registered?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:37
+#, elixir-autogen, elixir-format
+msgid "Change Email"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:80
+#, elixir-autogen, elixir-format
+msgid "Change Password"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:36
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:79
+#, elixir-autogen, elixir-format
+msgid "Changing..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:396
+#: lib/hospital_manager_web/live/patient/index.html.heex:154
+#, elixir-autogen, elixir-format
+msgid "City"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:9
+#, elixir-autogen, elixir-format
+msgid "Confirm Account"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:15
+#, elixir-autogen, elixir-format
+msgid "Confirm my account"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:25
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:67
+#, elixir-autogen, elixir-format
+msgid "Confirm new password"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:14
+#, elixir-autogen, elixir-format
+msgid "Confirming..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:398
+#: lib/hospital_manager_web/live/patient/index.html.heex:129
+#, elixir-autogen, elixir-format
+msgid "County"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:54
+#, elixir-autogen, elixir-format
+msgid "Create an account"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:53
+#, elixir-autogen, elixir-format
+msgid "Creating account..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:31
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:73
+#, elixir-autogen, elixir-format
+msgid "Current password"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:54
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:46
+#: lib/hospital_manager_web/live/patient/index.ex:360
+#: lib/hospital_manager_web/live/patient/index.ex:445
+#, elixir-autogen, elixir-format
+msgid "First Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:26
+#: lib/hospital_manager_web/live/patient/index.ex:378
+#: lib/hospital_manager_web/live/patient/index.html.heex:121
+#, elixir-autogen, elixir-format
+msgid "Gender"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:64
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:47
+#: lib/hospital_manager_web/live/patient/index.ex:366
+#: lib/hospital_manager_web/live/patient/index.ex:450
+#, elixir-autogen, elixir-format
+msgid "Last Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:13
+#, elixir-autogen, elixir-format
+msgid "Manage your account email address and password settings"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:21
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:61
+#, elixir-autogen, elixir-format
+msgid "New password"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_instructions_live.ex:10
+#, elixir-autogen, elixir-format
+msgid "No confirmation instructions received?"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_footer.ex:57
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:142
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:41
+#: lib/hospital_manager_web/live/patient/index.ex:404
+#: lib/hospital_manager_web/live/patient/index.html.heex:225
+#, elixir-autogen, elixir-format
+msgid "Phone"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:193
+#: lib/hospital_manager_web/live/auth/user_confirmation_instructions_live.ex:26
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:21
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:26
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:36
+#, elixir-autogen, elixir-format
+msgid "Register"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:12
+#, elixir-autogen, elixir-format
+msgid "Register for an account"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_instructions_live.ex:20
+#, elixir-autogen, elixir-format
+msgid "Resend confirmation instructions"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:9
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:30
+#, elixir-autogen, elixir-format
+msgid "Reset Password"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:29
+#, elixir-autogen, elixir-format
+msgid "Resetting..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:20
+#, elixir-autogen, elixir-format
+msgid "Send password reset instructions"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_instructions_live.ex:19
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:19
+#, elixir-autogen, elixir-format
+msgid "Sending..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_instructions_live.ex:12
+#, elixir-autogen, elixir-format
+msgid "We'll send a new confirmation link to your inbox"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:12
+#, elixir-autogen, elixir-format
+msgid "We'll send a password reset link to your inbox"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "to your account now."
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:182
+#, elixir-autogen, elixir-format
+msgid "Log out"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:146
+#, elixir-autogen, elixir-format
+msgid "Settings"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/auth/user_session_controller.ex:9
+#, elixir-autogen, elixir-format
+msgid "Account created successfully!"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/auth/user_session_controller.ex:40
+#, elixir-autogen, elixir-format
+msgid "Logged out successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/auth/user_session_controller.ex:15
+#, elixir-autogen, elixir-format
+msgid "Password updated successfully!"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/auth/user_session_controller.ex:19
+#, elixir-autogen, elixir-format
+msgid "Welcome back!"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_settings_live.ex:163
+#, elixir-autogen, elixir-format
+msgid "A link to confirm your email change has been sent to the new address."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_forgot_password_live.ex:46
+#, elixir-autogen, elixir-format
+msgid "If your email is in our system, you will receive instructions to reset your password shortly."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:40
+#, elixir-autogen, elixir-format
+msgid "User confirmed successfully."
+msgstr ""
+
+#: lib/hospital_manager/utils/user_utils.ex:25
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:89
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:29
+#, elixir-autogen, elixir-format
+msgid "Female"
+msgstr ""
+
+#: lib/hospital_manager/utils/user_utils.ex:24
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:83
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:28
+#, elixir-autogen, elixir-format
+msgid "Male"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:5
+#, elixir-autogen, elixir-format
+msgid "Manage your personal details"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:248
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:139
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Profile"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Account Information"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "Edit Profile"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Enter your first name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:67
+#, elixir-autogen, elixir-format
+msgid "Enter your last name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Role"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:73
+#, elixir-autogen, elixir-format
+msgid "Save Profile"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:72
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:123
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:107
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:277
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:179
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:256
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:223
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:164
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:277
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:336
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:429
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:461
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:227
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:187
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:281
+#, elixir-autogen, elixir-format
+msgid "Saving..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.html.heex:28
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:154
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:389
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:444
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:306
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:349
+#: lib/hospital_manager_web/live/hospitalisation_live/show/treatment_tab.html.heex:44
+#, elixir-autogen, elixir-format
+msgid "Status"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.ex:55
+#, elixir-autogen, elixir-format
+msgid "Profile updated successfully."
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:11
+#, elixir-autogen, elixir-format
+msgid "role.admin"
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:12
+#, elixir-autogen, elixir-format
+msgid "role.doctor"
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:13
+#, elixir-autogen, elixir-format
+msgid "role.patient"
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:10
+#, elixir-autogen, elixir-format
+msgid "role.sysadmin"
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:16
+#, elixir-autogen, elixir-format
+msgid "status.active"
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:19
+#, elixir-autogen, elixir-format
+msgid "status.deleted"
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:17
+#, elixir-autogen, elixir-format
+msgid "status.inactive"
+msgstr ""
+
+#: lib/hospital_manager/utils/translation_helpers.ex:18
+#, elixir-autogen, elixir-format
+msgid "status.locked"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:126
+#: lib/hospital_manager_web/live/patient/index.ex:310
+#: lib/hospital_manager_web/live/patient/index.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Add Patient"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:115
+#, elixir-autogen, elixir-format
+msgid "Birth date*"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:386
+#: lib/hospital_manager_web/live/patient/index.html.heex:186
+#, elixir-autogen, elixir-format
+msgid "CI Number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:380
+#: lib/hospital_manager_web/live/patient/index.html.heex:178
+#, elixir-autogen, elixir-format
+msgid "CI Series"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:554
+#: lib/hospital_manager_web/live/patient/index.ex:686
+#, elixir-autogen, elixir-format
+msgid "Edit Patient"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:94
+#, elixir-autogen, elixir-format
+msgid "First Name*"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:255
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:312
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:337
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:288
+#: lib/hospital_manager_web/live/doctors_live/index.ex:554
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:315
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:93
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:149
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:235
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:300
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:358
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:416
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:472
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:560
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:630
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:513
+#: lib/hospital_manager_web/live/patient/index.ex:434
+#: lib/hospital_manager_web/live/sequences_live/index.ex:486
+#, elixir-autogen, elixir-format
+msgid "Delete"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:91
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:237
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:295
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:317
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:259
+#: lib/hospital_manager_web/live/departments_live/index.ex:321
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:499
+#: lib/hospital_manager_web/live/doctors_live/index.ex:536
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:584
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:250
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:82
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:138
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:222
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:289
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:347
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:405
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:461
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:547
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:481
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:360
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:413
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:585
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.ex:422
+#: lib/hospital_manager_web/live/patient/index.ex:416
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:440
+#: lib/hospital_manager_web/live/sequences_live/index.ex:470
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:408
+#, elixir-autogen, elixir-format
+msgid "Edit"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Last Name*"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:106
+#, elixir-autogen, elixir-format
+msgid "PID*"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:50
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:73
+#: lib/hospital_manager_web/live/patient/index.ex:64
+#: lib/hospital_manager_web/live/patient/index.ex:555
+#, elixir-autogen, elixir-format
+msgid "Patients"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:461
+#, elixir-autogen, elixir-format
+msgid "All"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:58
+#, elixir-autogen, elixir-format
+msgid "Active Substance"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:216
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:265
+#: lib/hospital_manager_web/live/contracts/contract_types/index.html.heex:74
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:40
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:454
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:213
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:230
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:116
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:213
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:49
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:89
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:188
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:223
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:182
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:408
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:451
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:319
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:368
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:27
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:401
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:500
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:191
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:203
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:368
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:449
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:145
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:200
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:42
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:374
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:176
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:193
+#, elixir-autogen, elixir-format
+msgid "Code"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:51
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:91
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:196
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:374
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:451
+#, elixir-autogen, elixir-format
+msgid "Commercial Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:79
+#, elixir-autogen, elixir-format
+msgid "Company"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:65
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:203
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:383
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:399
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:456
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:191
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:203
+#, elixir-autogen, elixir-format
+msgid "Concentration"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:71
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:207
+#, elixir-autogen, elixir-format
+msgid "Pharmaceutical Form"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:85
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:240
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:520
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:207
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.ex:613
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:181
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:377
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:207
+#, elixir-autogen, elixir-format
+msgid "Valid From"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:100
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:218
+#, elixir-autogen, elixir-format
+msgid "ATC Code"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:96
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:200
+#, elixir-autogen, elixir-format
+msgid "Active Substance (DCI)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:263
+#: lib/hospital_manager_web/live/components/data_grid.ex:267
+#: lib/hospital_manager_web/live/components/data_grid.ex:290
+#: lib/hospital_manager_web/live/components/data_grid.ex:343
+#: lib/hospital_manager_web/live/components/data_grid.ex:345
+#: lib/hospital_manager_web/live/components/data_grid.ex:409
+#, elixir-autogen, elixir-format
+msgid "Next"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/import_modal.ex:107
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:144
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:136
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:141
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:136
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:130
+#, elixir-autogen, elixir-format
+msgid "Preparing..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:251
+#: lib/hospital_manager_web/live/components/data_grid.ex:255
+#: lib/hospital_manager_web/live/components/data_grid.ex:280
+#: lib/hospital_manager_web/live/components/data_grid.ex:320
+#: lib/hospital_manager_web/live/components/data_grid.ex:322
+#: lib/hospital_manager_web/live/components/data_grid.ex:379
+#, elixir-autogen, elixir-format
+msgid "Previous"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:299
+#, elixir-autogen, elixir-format
+msgid "of"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:300
+#, elixir-autogen, elixir-format
+msgid "results"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:100
+#, elixir-autogen, elixir-format
+msgid "ATC..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:542
+#, elixir-autogen, elixir-format
+msgid "Add New Drug"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Add a new drug"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Add drug"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:243
+#, elixir-autogen, elixir-format
+msgid "Additional Attributes"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:250
+#, elixir-autogen, elixir-format
+msgid "Bioequivalent?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:249
+#, elixir-autogen, elixir-format
+msgid "Brand?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/import_modal.ex:95
+#: lib/hospital_manager_web/live/components/selection_pop_up.html.heex:84
+#: lib/hospital_manager_web/live/contracts/contract_types/index.html.heex:93
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:119
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:119
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:161
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:120
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:130
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:274
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:173
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:288
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:127
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:266
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:218
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:160
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:273
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:332
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:388
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:425
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:457
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:528
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:582
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:614
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:132
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:239
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:127
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:197
+#: lib/hospital_manager_web/live/patient/index.html.heex:244
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:103
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:276
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:121
+#, elixir-autogen, elixir-format
+msgid "Cancel"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:216
+#: lib/hospital_manager_web/live/components/data_grid.ex:226
+#, elixir-autogen, elixir-format
+msgid "Clear Search"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:175
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:190
+#, elixir-autogen, elixir-format
+msgid "Code (CIM)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:40
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:89
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:410
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:321
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:449
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:42
+#, elixir-autogen, elixir-format
+msgid "Code..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:260
+#, elixir-autogen, elixir-format
+msgid "Create Drug"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:544
+#, elixir-autogen, elixir-format
+msgid "Drug Catalog"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:620
+#, elixir-autogen, elixir-format
+msgid "Drug not found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:388
+#, elixir-autogen, elixir-format
+msgid "Drug saved successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:543
+#, elixir-autogen, elixir-format
+msgid "Edit Drug"
+msgstr ""
+
+#: lib/hospital_manager/utils/live_view_helpers.ex:18
+#, elixir-autogen, elixir-format
+msgid "File is too large"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:313
+#: lib/hospital_manager_web/live/components/data_grid.ex:367
+#, elixir-autogen, elixir-format
+msgid "First"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:311
+#, elixir-autogen, elixir-format
+msgid "First Page"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:247
+#, elixir-autogen, elixir-format
+msgid "Fractional?"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:115
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:15
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:16
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:14
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:16
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "Import"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "Import Drugs from XML"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/import_modal.ex:42
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:13
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:13
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:12
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:13
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Import from XML"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:354
+#: lib/hospital_manager_web/live/components/data_grid.ex:421
+#, elixir-autogen, elixir-format
+msgid "Last"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:352
+#, elixir-autogen, elixir-format
+msgid "Last Page"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:157
+#, elixir-autogen, elixir-format
+msgid "Manage drug catalog entries."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:217
+#, elixir-autogen, elixir-format
+msgid "Manufacturer Country"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:216
+#, elixir-autogen, elixir-format
+msgid "Manufacturing Company"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:41
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:93
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:416
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:327
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:453
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:43
+#, elixir-autogen, elixir-format
+msgid "Name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:246
+#, elixir-autogen, elixir-format
+msgid "Narcotic?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:75
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:302
+#, elixir-autogen, elixir-format
+msgid "No drugs found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:221
+#, elixir-autogen, elixir-format
+msgid "Package & Price Details"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:239
+#, elixir-autogen, elixir-format
+msgid "Prescription Mode"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:213
+#, elixir-autogen, elixir-format
+msgid "Presentation Mode"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:224
+#, elixir-autogen, elixir-format
+msgid "Quantity/Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:228
+#, elixir-autogen, elixir-format
+msgid "Retail Price/Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.html.heex:86
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:129
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:112
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:154
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:113
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:280
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:260
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:339
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:464
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:233
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:191
+#: lib/hospital_manager_web/live/patient/index.html.heex:253
+#, elixir-autogen, elixir-format
+msgid "Save Changes"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:298
+#, elixir-autogen, elixir-format
+msgid "Showing page"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:248
+#, elixir-autogen, elixir-format
+msgid "Special?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/import_modal.ex:111
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:146
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:138
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:143
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:138
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:132
+#, elixir-autogen, elixir-format
+msgid "Start Import"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:98
+#, elixir-autogen, elixir-format
+msgid "Substance..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:234
+#, elixir-autogen, elixir-format
+msgid "Wholesale Price/Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.html.heex:191
+#, elixir-autogen, elixir-format
+msgid "e.g., W12345678"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:134
+#, elixir-autogen, elixir-format
+msgid "About Us"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_footer.ex:72
+#, elixir-autogen, elixir-format
+msgid "All rights reserved."
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_footer.ex:50
+#, elixir-autogen, elixir-format
+msgid "Contact"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:135
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:111
+#: lib/hospital_manager_web/live/departments_live/index.ex:39
+#, elixir-autogen, elixir-format
+msgid "Departments"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:176
+#: lib/hospital_manager/utils/link_definition.ex:136
+#: lib/hospital_manager_web/live/doctors_live/index.ex:36
+#, elixir-autogen, elixir-format
+msgid "Doctors"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:121
+#, elixir-autogen, elixir-format
+msgid "Document"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:142
+#: lib/hospital_manager/utils/select_options.ex:79
+#, elixir-autogen, elixir-format
+msgid "Emergency"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/language_dropdown.ex:29
+#, elixir-autogen, elixir-format
+msgid "English"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:109
+#, elixir-autogen, elixir-format
+msgid "Export"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:20
+#, elixir-autogen, elixir-format
+msgid "File"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:38
+#, elixir-autogen, elixir-format
+msgid "Finances"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:44
+#, elixir-autogen, elixir-format
+msgid "Help"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:85
+#, elixir-autogen, elixir-format
+msgid "Holiday"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:132
+#, elixir-autogen, elixir-format
+msgid "Hospital"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_footer.ex:72
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:57
+#: lib/hospital_manager_web/components/layouts/root.html.heex:7
+#, elixir-autogen, elixir-format
+msgid "HospitalManager"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:148
+#, elixir-autogen, elixir-format
+msgid "Legal"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:103
+#, elixir-autogen, elixir-format
+msgid "Medical"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:91
+#, elixir-autogen, elixir-format
+msgid "Menu"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:97
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:266
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:328
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:453
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:236
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:190
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:403
+#, elixir-autogen, elixir-format
+msgid "Notes"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:150
+#, elixir-autogen, elixir-format
+msgid "Privacy Policy"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:144
+#: lib/hospital_manager/utils/select_options.ex:54
+#, elixir-autogen, elixir-format
+msgid "Radiology"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:26
+#, elixir-autogen, elixir-format
+msgid "Reports"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:140
+#, elixir-autogen, elixir-format
+msgid "Services"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:79
+#, elixir-autogen, elixir-format
+msgid "Staff"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:143
+#, elixir-autogen, elixir-format
+msgid "Surgery"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:151
+#, elixir-autogen, elixir-format
+msgid "Terms of Use"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:73
+#, elixir-autogen, elixir-format
+msgid "User Doc"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:67
+#, elixir-autogen, elixir-format
+msgid "Users"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/language_dropdown.ex:33
+#, elixir-autogen, elixir-format
+msgid "Romanian"
+msgstr ""
+
+#: lib/hospital_manager_web/components/layouts/root.html.heex:7
+#, elixir-autogen, elixir-format
+msgid " · Hospital Manager"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:154
+#, elixir-autogen, elixir-format
+msgid "Admin Settings"
+msgstr ""
+
+#: lib/hospital_manager/utils/link_definition.ex:56
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:23
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:51
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:103
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:350
+#, elixir-autogen, elixir-format
+msgid "Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:170
+#, elixir-autogen, elixir-format
+msgid "Doctor Portal"
+msgstr ""
+
+#: lib/hospital_manager_web/components/custom_components/site_header.ex:161
+#, elixir-autogen, elixir-format
+msgid "Admin Panel"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:68
+#, elixir-autogen, elixir-format
+msgid "1. Find Drug in Nomenclature"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:86
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Add Item to Inventory"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:458
+#, elixir-autogen, elixir-format
+msgid "Concentration..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:308
+#, elixir-autogen, elixir-format
+msgid "Edit Inventory Item"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:423
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:159
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:235
+#, elixir-autogen, elixir-format
+msgid "Expiration Date"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:112
+#, elixir-autogen, elixir-format
+msgid "Fill in the inventory details."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:228
+#, elixir-autogen, elixir-format
+msgid "Inventory Details"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:294
+#, elixir-autogen, elixir-format
+msgid "Inventory item saved successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:411
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:460
+#, elixir-autogen, elixir-format
+msgid "Lot"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:155
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:231
+#, elixir-autogen, elixir-format
+msgid "Lot Number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:460
+#, elixir-autogen, elixir-format
+msgid "Lot..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "No inventory items found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:470
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:25
+#, elixir-autogen, elixir-format
+msgid "Pharmacy Inventory"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:382
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:387
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:164
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:240
+#, elixir-autogen, elixir-format
+msgid "Quantity"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:283
+#, elixir-autogen, elixir-format
+msgid "Save Item"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "Search by name or code..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:197
+#, elixir-autogen, elixir-format
+msgid "Selected Drug"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:417
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:461
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:175
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:251
+#, elixir-autogen, elixir-format
+msgid "Store"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:393
+#, elixir-autogen, elixir-format
+msgid "Unit Price"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:184
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:260
+#, elixir-autogen, elixir-format
+msgid "Unit of Measure"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:405
+#, elixir-autogen, elixir-format
+msgid "UoM"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:169
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:245
+#, elixir-autogen, elixir-format
+msgid "Unit Price (RON)"
+msgstr ""
+
+#: lib/hospital_manager/pharmacy/inventory_item.ex:62
+#, elixir-autogen, elixir-format
+msgid "Is not a valid store location"
+msgstr ""
+
+#: lib/hospital_manager/pharmacy/inventory_item.ex:64
+#, elixir-autogen, elixir-format
+msgid "Is not a valid unit of measure"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:26
+#, elixir-autogen, elixir-format
+msgid "BOX"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:30
+#, elixir-autogen, elixir-format
+msgid "BUC"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:14
+#, elixir-autogen, elixir-format
+msgid "Emergency Kit"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:31
+#, elixir-autogen, elixir-format
+msgid "FLACON"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:29
+#, elixir-autogen, elixir-format
+msgid "MG"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:28
+#, elixir-autogen, elixir-format
+msgid "ML"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:13
+#, elixir-autogen, elixir-format
+msgid "Main Warehouse"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:24
+#, elixir-autogen, elixir-format
+msgid "PCS"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:12
+#, elixir-autogen, elixir-format
+msgid "Pharmacy"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:27
+#, elixir-autogen, elixir-format
+msgid "TABLET"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:25
+#, elixir-autogen, elixir-format
+msgid "VIAL"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:102
+#, elixir-autogen, elixir-format
+msgid "Add Item Manually"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:12
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "Add Manually"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:41
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:621
+#, elixir-autogen, elixir-format
+msgid "Drug"
+msgstr ""
+
+#: lib/hospital_manager/pharmacy/inventory_item.ex:66
+#, elixir-autogen, elixir-format
+msgid "Is not a valid type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:141
+#, elixir-autogen, elixir-format
+msgid "Manual Entry Details"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:42
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:622
+#, elixir-autogen, elixir-format
+msgid "Medical Supplies"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:217
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:266
+#: lib/hospital_manager_web/live/contracts/contract_types/index.html.heex:75
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:246
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:139
+#: lib/hospital_manager_web/live/departments_live/index.ex:373
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:99
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:41
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:459
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:241
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:196
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:212
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:194
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:28
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:402
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:510
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:206
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:144
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:43
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:375
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:200
+#, elixir-autogen, elixir-format
+msgid "Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:29
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:57
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:146
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:147
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:205
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:217
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:299
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:348
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:381
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:150
+#, elixir-autogen, elixir-format
+msgid "Type"
+msgstr ""
+
+#: lib/hospital_manager/pharmacy/inventory_item.ex:76
+#, elixir-autogen, elixir-format
+msgid "Expiration date must be in the future"
+msgstr ""
+
+#: lib/hospital_manager/pharmacy/inventory_item.ex:60
+#, elixir-autogen, elixir-format
+msgid "must be zero or positive"
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:23
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:155
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:217
+#, elixir-autogen, elixir-format
+msgid "Add Speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:21
+#, elixir-autogen, elixir-format
+msgid "Add a new speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:155
+#, elixir-autogen, elixir-format
+msgid "Edit Speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:70
+#, elixir-autogen, elixir-format
+msgid "Import Specialities XML"
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:157
+#, elixir-autogen, elixir-format
+msgid "Manage specialities."
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:59
+#, elixir-autogen, elixir-format
+msgid "No specialities found."
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:76
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Specialities"
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:216
+#, elixir-autogen, elixir-format
+msgid "Update Speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.html.heex:74
+#, elixir-autogen, elixir-format
+msgid "Upload a valid XML file to import or update specialities. Existing records will be updated."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:373
+#, elixir-autogen, elixir-format
+msgid "Birth Date"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:53
+#: lib/hospital_manager_web/live/patient/index.ex:392
+#: lib/hospital_manager_web/live/patient/index.ex:459
+#: lib/hospital_manager_web/live/patient/index.html.heex:192
+#, elixir-autogen, elixir-format
+msgid "Insurance House"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:371
+#: lib/hospital_manager_web/live/patient/index.ex:454
+#, elixir-autogen, elixir-format
+msgid "PID"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Fill in the patient's details"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:161
+#, elixir-autogen, elixir-format
+msgid "Select City"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:138
+#, elixir-autogen, elixir-format
+msgid "Select County"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:200
+#, elixir-autogen, elixir-format
+msgid "Select Insurance House"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:230
+#, elixir-autogen, elixir-format
+msgid "CID"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:375
+#, elixir-autogen, elixir-format
+msgid "Administer medical specialities."
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:39
+#: lib/hospital_manager/utils/link_definition.ex:32
+#: lib/hospital_manager/utils/link_definition.ex:50
+#, elixir-autogen, elixir-format
+msgid "Backoffice"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:13
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:57
+#, elixir-autogen, elixir-format
+msgid "Backoffice Portal"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:237
+#, elixir-autogen, elixir-format
+msgid "Drugs Nomenclature"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:464
+#, elixir-autogen, elixir-format
+msgid "Inventories"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:238
+#, elixir-autogen, elixir-format
+msgid "Manage the catalog of medical drugs."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:231
+#, elixir-autogen, elixir-format
+msgid "Nomenclatures"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:471
+#, elixir-autogen, elixir-format
+msgid "Oversee the pharmacy stock levels."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:374
+#, elixir-autogen, elixir-format
+msgid "Specialities Nomenclature"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:61
+#, elixir-autogen, elixir-format
+msgid "Welcome, Administrator. Manage your platform from this central hub."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:585
+#, elixir-autogen, elixir-format
+msgid "Entries"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:259
+#, elixir-autogen, elixir-format
+msgid "Brand"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:478
+#, elixir-autogen, elixir-format
+msgid "Breakdown by Store"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:245
+#, elixir-autogen, elixir-format
+msgid "Breakdown by Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:265
+#, elixir-autogen, elixir-format
+msgid "Fractional"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:493
+#, elixir-autogen, elixir-format
+msgid "Items expiring in next 30 days"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:247
+#, elixir-autogen, elixir-format
+msgid "Narcotic"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:120
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:324
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:383
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:400
+#, elixir-autogen, elixir-format
+msgid "No detailed chart available for this section."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:253
+#, elixir-autogen, elixir-format
+msgid "Special"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:591
+#, elixir-autogen, elixir-format
+msgid "Toggle details"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:626
+#, elixir-autogen, elixir-format
+msgid "Total"
+msgstr ""
+
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Add a new doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:25
+#, elixir-autogen, elixir-format
+msgid "Add doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:191
+#, elixir-autogen, elixir-format
+msgid "Create Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:391
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.ex:50
+#, elixir-autogen, elixir-format
+msgid "Doctors Nomenclature"
+msgstr ""
+
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Import Doctors XML"
+msgstr ""
+
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:157
+#, elixir-autogen, elixir-format
+msgid "Manage doctor catalog entries."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:392
+#, elixir-autogen, elixir-format
+msgid "Manage the catalog of doctors."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:57
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:318
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "No doctors found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:80
+#, elixir-autogen, elixir-format
+msgid "Upload a valid XML file to import or update doctors. Existing records will be updated."
+msgstr ""
+
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Doctor Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:41
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:53
+#, elixir-autogen, elixir-format
+msgid "Filter by name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:502
+#: lib/hospital_manager_web/live/doctors_live/index.ex:565
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:94
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:44
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:10
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.ex:608
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:179
+#, elixir-autogen, elixir-format
+msgid "Full Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:508
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:95
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:58
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.html.heex:180
+#, elixir-autogen, elixir-format
+msgid "Stencil"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/page_html/home.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Hospital Manager"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:553
+#, elixir-autogen, elixir-format
+msgid "Add New Patient"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:81
+#, elixir-autogen, elixir-format
+msgid "Breakdown by Gender"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:252
+#, elixir-autogen, elixir-format
+msgid "Create Patient"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:645
+#, elixir-autogen, elixir-format
+msgid "Error deleting patient."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:447
+#, elixir-autogen, elixir-format
+msgid "First Name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:452
+#, elixir-autogen, elixir-format
+msgid "Last Name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:74
+#, elixir-autogen, elixir-format
+msgid "Manage patient records and demographics."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "No patients found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:454
+#, elixir-autogen, elixir-format
+msgid "PID..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:67
+#, elixir-autogen, elixir-format
+msgid "Patient Management"
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:202
+#, elixir-autogen, elixir-format
+msgid "Patient created successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:641
+#, elixir-autogen, elixir-format
+msgid "Patient deleted successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:634
+#: lib/hospital_manager_web/live/patient/index.ex:654
+#, elixir-autogen, elixir-format
+msgid "Patient not found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:292
+#, elixir-autogen, elixir-format
+msgid "Patient saved successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:217
+#, elixir-autogen, elixir-format
+msgid "Patient updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:95
+#, elixir-autogen, elixir-format
+msgid "Top 5 Insurance Houses"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:254
+#, elixir-autogen, elixir-format
+msgid "1. Find Doctor in Nomenclature"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:26
+#: lib/hospital_manager_web/live/doctors_live/index.ex:191
+#: lib/hospital_manager_web/live/doctors_live/index.ex:718
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Add Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:207
+#, elixir-autogen, elixir-format
+msgid "Add Doctor Manually"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:552
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this doctor?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:448
+#, elixir-autogen, elixir-format
+msgid "Breakdown by Speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:126
+#, elixir-autogen, elixir-format
+msgid "Clear"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:204
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:219
+#, elixir-autogen, elixir-format
+msgid "Clear Selection"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:132
+#: lib/hospital_manager_web/live/doctors_live/index.ex:382
+#, elixir-autogen, elixir-format
+msgid "Doctor created successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:346
+#, elixir-autogen, elixir-format
+msgid "Doctor removed from employment successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:175
+#, elixir-autogen, elixir-format
+msgid "Doctor saved successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:174
+#, elixir-autogen, elixir-format
+msgid "Doctor updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:692
+#, elixir-autogen, elixir-format
+msgid "Edit Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:440
+#, elixir-autogen, elixir-format
+msgid "Employed Doctors"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:434
+#, elixir-autogen, elixir-format
+msgid "Employed Staff"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:140
+#, elixir-autogen, elixir-format
+msgid "Failed to create doctor. Please check your input."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:69
+#, elixir-autogen, elixir-format
+msgid "Fill in the doctor details."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:116
+#, elixir-autogen, elixir-format
+msgid "Full name is required"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:23
+#, elixir-autogen, elixir-format
+msgid "Hospital Employed Doctors"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:441
+#, elixir-autogen, elixir-format
+msgid "Manage hospital-employed doctors."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:182
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:298
+#, elixir-autogen, elixir-format
+msgid "Save Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:225
+#, elixir-autogen, elixir-format
+msgid "Search Speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:262
+#, elixir-autogen, elixir-format
+msgid "Search by name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:232
+#, elixir-autogen, elixir-format
+msgid "Search by speciality..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:138
+#, elixir-autogen, elixir-format
+msgid "Search for speciality..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:567
+#, elixir-autogen, elixir-format
+msgid "Search full name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:572
+#, elixir-autogen, elixir-format
+msgid "Search speciality code..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:577
+#, elixir-autogen, elixir-format
+msgid "Search speciality name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:195
+#, elixir-autogen, elixir-format
+msgid "Selected Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:211
+#, elixir-autogen, elixir-format
+msgid "Selected Speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:105
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:50
+#, elixir-autogen, elixir-format
+msgid "Speciality"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:514
+#: lib/hospital_manager_web/live/doctors_live/index.ex:570
+#, elixir-autogen, elixir-format
+msgid "Speciality Code"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:520
+#: lib/hospital_manager_web/live/doctors_live/index.ex:575
+#, elixir-autogen, elixir-format
+msgid "Speciality Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:122
+#, elixir-autogen, elixir-format
+msgid "Speciality selection is required"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:119
+#, elixir-autogen, elixir-format
+msgid "Stencil is required"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:296
+#, elixir-autogen, elixir-format
+msgid "Update Doctor"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:117
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:315
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:21
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:172
+#, elixir-autogen, elixir-format
+msgid "Contract Types"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:316
+#, elixir-autogen, elixir-format
+msgid "Manage billing and payment agreements."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:170
+#: lib/hospital_manager_web/live/contracts/contract_types/index.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Add Contract Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:253
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this contract type?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:128
+#, elixir-autogen, elixir-format
+msgid "Contract Type saved successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:70
+#, elixir-autogen, elixir-format
+msgid "Contract type deleted successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:219
+#: lib/hospital_manager_web/live/contracts/contract_types/index.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Description"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:171
+#, elixir-autogen, elixir-format
+msgid "Edit Contract Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.html.heex:58
+#, elixir-autogen, elixir-format
+msgid "Manage contract type entries"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:25
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "Add Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Add a new diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:417
+#, elixir-autogen, elixir-format
+msgid "Breakdown by Entity Level"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:279
+#, elixir-autogen, elixir-format
+msgid "Create Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:408
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:513
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Diagnoses Nomenclature"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:522
+#, elixir-autogen, elixir-format
+msgid "Diagnosis created successfully"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:242
+#, elixir-autogen, elixir-format
+msgid "Diagnosis name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:540
+#, elixir-autogen, elixir-format
+msgid "Diagnosis updated successfully"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:193
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:175
+#, elixir-autogen, elixir-format
+msgid "Edit Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:195
+#, elixir-autogen, elixir-format
+msgid "Enter diagnosis details below"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:466
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:251
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:252
+#, elixir-autogen, elixir-format
+msgid "Entity Level"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:531
+#, elixir-autogen, elixir-format
+msgid "Error creating diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:549
+#, elixir-autogen, elixir-format
+msgid "Error updating diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:68
+#, elixir-autogen, elixir-format
+msgid "Import Diagnoses XML"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:163
+#, elixir-autogen, elixir-format
+msgid "Import in progress"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:421
+#, elixir-autogen, elixir-format
+msgid "Level %{level}"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:409
+#, elixir-autogen, elixir-format
+msgid "Manage the catalog of medical diagnoses."
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:193
+#, elixir-autogen, elixir-format
+msgid "New Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:58
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:616
+#, elixir-autogen, elixir-format
+msgid "No diagnoses found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:472
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:260
+#, elixir-autogen, elixir-format
+msgid "Parent Code"
+msgstr ""
+
+#: lib/hospital_manager/utils/live_view_helpers.ex:20
+#, elixir-autogen, elixir-format
+msgid "Too many files"
+msgstr ""
+
+#: lib/hospital_manager/utils/live_view_helpers.ex:19
+#, elixir-autogen, elixir-format
+msgid "Unacceptable file type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:421
+#, elixir-autogen, elixir-format
+msgid "Unknown"
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Upload a valid XML file to import or update diagnoses. Existing records will be updated."
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:329
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:273
+#, elixir-autogen, elixir-format
+msgid "XML import for '%{filename}' started. Please wait..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.html.heex:168
+#, elixir-autogen, elixir-format
+msgid "Your file is being processed in the background. You can continue using the application while the import completes."
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:124
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:322
+#, elixir-autogen, elixir-format
+msgid "diagnoses"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "Add Service"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:33
+#, elixir-autogen, elixir-format
+msgid "Add a new service"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:284
+#, elixir-autogen, elixir-format
+msgid "Breakdown by Property"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:299
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:219
+#, elixir-autogen, elixir-format
+msgid "Has Formula"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:287
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:217
+#, elixir-autogen, elixir-format
+msgid "High Level"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:81
+#, elixir-autogen, elixir-format
+msgid "Import Laboratory Services XML"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:305
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:220
+#, elixir-autogen, elixir-format
+msgid "In Clinic"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:275
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:47
+#, elixir-autogen, elixir-format
+msgid "Laboratory Services"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:165
+#, elixir-autogen, elixir-format
+msgid "Manage laboratory services."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:276
+#, elixir-autogen, elixir-format
+msgid "Manage laboratory tests and services."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "No services found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:293
+#, elixir-autogen, elixir-format
+msgid "Rec. by PC"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:218
+#, elixir-autogen, elixir-format
+msgid "Recommended by PC"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:552
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:212
+#, elixir-autogen, elixir-format
+msgid "Service Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:85
+#, elixir-autogen, elixir-format
+msgid "Upload a valid XML file to import or update laboratory services. Existing records will be updated."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:536
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:208
+#, elixir-autogen, elixir-format
+msgid "Valid To"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:31
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:154
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Admission Date"
+msgstr ""
+
+#: lib/hospital_manager/hospitalisations.ex:296
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:562
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Continuous"
+msgstr ""
+
+#: lib/hospital_manager/hospitalisations.ex:295
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:561
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Day"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:37
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:62
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:159
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:26
+#, elixir-autogen, elixir-format
+msgid "Department"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:53
+#, elixir-autogen, elixir-format
+msgid "Doctor name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:268
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:347
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:81
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:28
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:55
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:137
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:288
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:336
+#, elixir-autogen, elixir-format
+msgid "Number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:55
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:290
+#, elixir-autogen, elixir-format
+msgid "Number..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:17
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:46
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Patient"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:48
+#, elixir-autogen, elixir-format
+msgid "Patient name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:226
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:167
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:280
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:432
+#, elixir-autogen, elixir-format
+msgid "Save"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:59
+#, elixir-autogen, elixir-format
+msgid "Type (day/continuous)..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "Admission Number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:27
+#, elixir-autogen, elixir-format
+msgid "Admitted on:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:38
+#, elixir-autogen, elixir-format
+msgid "Attending Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:57
+#, elixir-autogen, elixir-format
+msgid "CID Number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:67
+#, elixir-autogen, elixir-format
+msgid "Clinical History"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/history_tab.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Clinical History Timeline"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:64
+#, elixir-autogen, elixir-format
+msgid "Contact (mock)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Date of Birth"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/treatment_tab.html.heex:23
+#, elixir-autogen, elixir-format
+msgid "Dosage"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/treatment_tab.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Drug Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/treatment_tab.html.heex:37
+#, elixir-autogen, elixir-format
+msgid "Duration"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/treatment_tab.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "Frequency"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:49
+#, elixir-autogen, elixir-format
+msgid "Insurance"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:30
+#, elixir-autogen, elixir-format
+msgid "Not specified"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:47
+#, elixir-autogen, elixir-format
+msgid "Overview"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:52
+#, elixir-autogen, elixir-format
+msgid "Patient Details"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Patient Information"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Patient:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/patient_details_tab.html.heex:16
+#, elixir-autogen, elixir-format
+msgid "Personal Identification Number (PID)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/treatment_tab.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Prescribed Medication"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "Treatment & Drugs"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:210
+#, elixir-autogen, elixir-format
+msgid "Active Hospitalisations"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:87
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:9
+#, elixir-autogen, elixir-format
+msgid "Add Hospitalisation"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Back to Hospitalisations"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "Complete the details for the new hospitalisation."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:212
+#, elixir-autogen, elixir-format
+msgid "Continuous Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:221
+#, elixir-autogen, elixir-format
+msgid "Details on recent admissions could be displayed here."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:87
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Hospitalisation Details"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:17
+#, elixir-autogen, elixir-format
+msgid "Hospitalisation:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/overview_tab.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Hospitalisation Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:454
+#, elixir-autogen, elixir-format
+msgid "Hospitalisation added successfully."
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:187
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:198
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:202
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:85
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:3
+#, elixir-autogen, elixir-format
+msgid "Hospitalisations"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Manage patient hospitalisations."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "No hospitalisations found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:203
+#, elixir-autogen, elixir-format
+msgid "Overview and management of patient admissions."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:218
+#, elixir-autogen, elixir-format
+msgid "Recent Admissions"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:69
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:519
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:528
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:530
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:542
+#, elixir-autogen, elixir-format
+msgid "N/A"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:213
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Add Supplier"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:286
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this supplier?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:214
+#, elixir-autogen, elixir-format
+msgid "Edit Supplier"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Manage supplier entries"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:128
+#, elixir-autogen, elixir-format
+msgid "Manage suppliers and their details."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:144
+#, elixir-autogen, elixir-format
+msgid "Most Recently Added"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:135
+#, elixir-autogen, elixir-format
+msgid "Recent Activity"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:164
+#, elixir-autogen, elixir-format
+msgid "Search or let doctor auto-fill..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:70
+#, elixir-autogen, elixir-format
+msgid "Supplier deleted successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:180
+#, elixir-autogen, elixir-format
+msgid "Supplier saved successfully."
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:139
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:127
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:20
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:215
+#, elixir-autogen, elixir-format
+msgid "Suppliers"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:247
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:140
+#, elixir-autogen, elixir-format
+msgid "TIN"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:44
+#, elixir-autogen, elixir-format
+msgid "Confirm Password"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "No suppliers found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:141
+#, elixir-autogen, elixir-format
+msgid "Suppliers added in the last 30 days"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:176
+#, elixir-autogen, elixir-format
+msgid "A critical error occurred on our server. Our technical team has been notified."
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:184
+#, elixir-autogen, elixir-format
+msgid "Attempt to Return Home"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:75
+#: lib/hospital_manager_web/controllers/error_html.ex:98
+#, elixir-autogen, elixir-format
+msgid "Record Not Found"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:57
+#: lib/hospital_manager_web/controllers/error_html.ex:112
+#, elixir-autogen, elixir-format
+msgid "Return to Dashboard"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:170
+#, elixir-autogen, elixir-format
+msgid "System Emergency"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:130
+#, elixir-autogen, elixir-format
+msgid "System Unavailable"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:104
+#, elixir-autogen, elixir-format
+msgid "The specific resource or page you requested does not exist in our system."
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:38
+#: lib/hospital_manager_web/controllers/error_html.ex:46
+#, elixir-autogen, elixir-format
+msgid "Access Denied"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:203
+#: lib/hospital_manager_web/controllers/error_html.ex:211
+#, elixir-autogen, elixir-format
+msgid "Temporarily Unavailable"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:215
+#, elixir-autogen, elixir-format
+msgid "We're performing scheduled maintenance. Please check back soon."
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/error_html.ex:50
+#, elixir-autogen, elixir-format
+msgid "You do not have the necessary permissions to view this page."
+msgstr ""
+
+#: lib/hospital_manager_web/live/patient/index.ex:432
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this patient?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:703
+#, elixir-autogen, elixir-format
+msgid "Doctor not found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:316
+#, elixir-autogen, elixir-format
+msgid "Inventory item not found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:74
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:150
+#: lib/hospital_manager_web/live/departments_live/index.ex:168
+#: lib/hospital_manager_web/live/departments_live/index.ex:258
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:642
+#: lib/hospital_manager_web/live/doctors_live/index.ex:351
+#: lib/hospital_manager_web/live/doctors_live/index.ex:709
+#: lib/hospital_manager_web/live/drugs_live/drugs_nomenclature/index.ex:627
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.ex:239
+#: lib/hospital_manager_web/live/medical_doctors_live/medical_doctors_nomenclature/index.ex:359
+#: lib/hospital_manager_web/live/patient/index.ex:284
+#: lib/hospital_manager_web/live/patient/index.ex:697
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:322
+#: lib/hospital_manager_web/live/sequences_live/index.ex:237
+#: lib/hospital_manager_web/live/specialities_live/specialities_nomenclature/index.ex:450
+#, elixir-autogen, elixir-format
+msgid "Something went wrong. Please try again."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:84
+#, elixir-autogen, elixir-format
+msgid "Add Drug"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:210
+#, elixir-autogen, elixir-format
+msgid "Add Drug from Pharmacy"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:395
+#, elixir-autogen, elixir-format
+msgid "Add to Log"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:392
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:533
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:586
+#, elixir-autogen, elixir-format
+msgid "Adding..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:79
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Back to List"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:375
+#, elixir-autogen, elixir-format
+msgid "Consumable"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:344
+#, elixir-autogen, elixir-format
+msgid "Could not add drug."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:114
+#, elixir-autogen, elixir-format
+msgid "Create New Medication Log"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:432
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:343
+#, elixir-autogen, elixir-format
+msgid "Date"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:63
+#, elixir-autogen, elixir-format
+msgid "Date:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:329
+#, elixir-autogen, elixir-format
+msgid "Drug added to log successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:127
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:112
+#, elixir-autogen, elixir-format
+msgid "Failed to remove item."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Issued Medication Logs"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:107
+#, elixir-autogen, elixir-format
+msgid "Item removed from log."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:56
+#, elixir-autogen, elixir-format
+msgid "Log Items:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:72
+#, elixir-autogen, elixir-format
+msgid "Medication Logs"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:242
+#, elixir-autogen, elixir-format
+msgid "Medication log created successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "New Log"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:117
+#, elixir-autogen, elixir-format
+msgid "No Drugs in this Log"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:390
+#, elixir-autogen, elixir-format
+msgid "Requested"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:354
+#, elixir-autogen, elixir-format
+msgid "Search by drug name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:64
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:62
+#, elixir-autogen, elixir-format
+msgid "Status:"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:93
+#: lib/hospital_manager/utils/select_options.ex:119
+#, elixir-autogen, elixir-format
+msgid "Cancelled"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:92
+#, elixir-autogen, elixir-format
+msgid "Completed"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:80
+#: lib/hospital_manager/utils/select_options.ex:106
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:334
+#, elixir-autogen, elixir-format
+msgid "Discharge"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:90
+#, elixir-autogen, elixir-format
+msgid "Draft"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:91
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:397
+#, elixir-autogen, elixir-format
+msgid "Issued"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:78
+#, elixir-autogen, elixir-format
+msgid "Standard"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:392
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:309
+#, elixir-autogen, elixir-format
+msgid "All Statuses"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:208
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:302
+#, elixir-autogen, elixir-format
+msgid "All Types"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "No medication logs found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:325
+#, elixir-autogen, elixir-format
+msgid "Consumable Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:194
+#, elixir-autogen, elixir-format
+msgid "Edit Log Item"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:151
+#, elixir-autogen, elixir-format
+msgid "Edit Medication Log"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:315
+#, elixir-autogen, elixir-format
+msgid "Editing drug:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:327
+#, elixir-autogen, elixir-format
+msgid "Issued Quantity"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:356
+#, elixir-autogen, elixir-format
+msgid "Log item updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:240
+#, elixir-autogen, elixir-format
+msgid "Medication log updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:324
+#, elixir-autogen, elixir-format
+msgid "Requested Quantity"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:221
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:12
+#, elixir-autogen, elixir-format
+msgid "Add Contract"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:627
+#: lib/hospital_manager_web/live/hospitalisation_live/show/medication_logs_tab.ex:510
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this item?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:335
+#, elixir-autogen, elixir-format
+msgid "Are you sure?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:172
+#, elixir-autogen, elixir-format
+msgid "Contract %{number} created successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:170
+#, elixir-autogen, elixir-format
+msgid "Contract %{number} updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:280
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:354
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:92
+#, elixir-autogen, elixir-format
+msgid "Contract Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:118
+#, elixir-autogen, elixir-format
+msgid "Contract deleted."
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:150
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:158
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:25
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:223
+#, elixir-autogen, elixir-format
+msgid "Contracts"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:293
+#, elixir-autogen, elixir-format
+msgid "Default"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:222
+#, elixir-autogen, elixir-format
+msgid "Edit Contract"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:291
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:97
+#, elixir-autogen, elixir-format
+msgid "End Date"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:347
+#, elixir-autogen, elixir-format
+msgid "Filter by number..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:351
+#, elixir-autogen, elixir-format
+msgid "Filter by supplier name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:356
+#, elixir-autogen, elixir-format
+msgid "Filter by type name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:186
+#, elixir-autogen, elixir-format
+msgid "Invalid contract ID."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:101
+#, elixir-autogen, elixir-format
+msgid "Is this the default contract?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Manage contract entries"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:396
+#, elixir-autogen, elixir-format
+msgid "No"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:286
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:96
+#, elixir-autogen, elixir-format
+msgid "Start Date"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:274
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:349
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:85
+#, elixir-autogen, elixir-format
+msgid "Supplier"
+msgstr ""
+
+#: lib/hospital_manager/contracts/contract.ex:84
+#, elixir-autogen, elixir-format
+msgid "The contract period overlaps with an existing contract for the same supplier and type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.ex:394
+#, elixir-autogen, elixir-format
+msgid "Yes"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:172
+#, elixir-autogen, elixir-format
+msgid "Active"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:180
+#, elixir-autogen, elixir-format
+msgid "Expiring Soon"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:159
+#, elixir-autogen, elixir-format
+msgid "Manage supplier agreements and terms."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:185
+#, elixir-autogen, elixir-format
+msgid "Most Recently Added Contracts"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_live/index.html.heex:48
+#, elixir-autogen, elixir-format
+msgid "No contracts found."
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:203
+#, elixir-autogen, elixir-format
+msgid "Hospitalisation details #%{id}"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:106
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:57
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Diagnoses"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:61
+#, elixir-autogen, elixir-format
+msgid "Drugs"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:214
+#, elixir-autogen, elixir-format
+msgid "Inventory"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:91
+#, elixir-autogen, elixir-format
+msgid "Medical Doctors"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:379
+#, elixir-autogen, elixir-format
+msgid "(no prefix)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:534
+#, elixir-autogen, elixir-format
+msgid "Active sequences (in use)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:21
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:301
+#, elixir-autogen, elixir-format
+msgid "Add Sequence"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:19
+#, elixir-autogen, elixir-format
+msgid "Add a new sequence"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:484
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this sequence?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:411
+#, elixir-autogen, elixir-format
+msgid "Auto"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:518
+#, elixir-autogen, elixir-format
+msgid "Breakdown by Document Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:510
+#, elixir-autogen, elixir-format
+msgid "Configure automatic number generation for documents."
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:383
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:212
+#, elixir-autogen, elixir-format
+msgid "Current Value"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:217
+#, elixir-autogen, elixir-format
+msgid "Current position in sequence (will use initial value if empty)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:509
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:4
+#, elixir-autogen, elixir-format
+msgid "Document Sequences"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:49
+#: lib/hospital_manager_web/live/sequences_live/index.ex:371
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:81
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:145
+#, elixir-autogen, elixir-format
+msgid "Document Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:51
+#, elixir-autogen, elixir-format
+msgid "Document type..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:121
+#, elixir-autogen, elixir-format
+msgid "Edit Sequence"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:233
+#, elixir-autogen, elixir-format
+msgid "Error deleting sequence"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:215
+#, elixir-autogen, elixir-format
+msgid "Error generating number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:440
+#, elixir-autogen, elixir-format
+msgid "Generate next number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:202
+#, elixir-autogen, elixir-format
+msgid "Generated number: %{number}"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:189
+#, elixir-autogen, elixir-format
+msgid "How much to increase each time"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:403
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:184
+#, elixir-autogen, elixir-format
+msgid "Increment"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:398
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:171
+#, elixir-autogen, elixir-format
+msgid "Initial Value"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:123
+#, elixir-autogen, elixir-format
+msgid "Manage document number sequences."
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:121
+#, elixir-autogen, elixir-format
+msgid "New Sequence"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "Next Number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:390
+#, elixir-autogen, elixir-format
+msgid "Next Number Preview"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:186
+#, elixir-autogen, elixir-format
+msgid "Next number for %{doc_type} would be: %{number}"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:286
+#, elixir-autogen, elixir-format
+msgid "Next number will be"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "No sequences found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:408
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:199
+#, elixir-autogen, elixir-format
+msgid "Number Length"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:162
+#, elixir-autogen, elixir-format
+msgid "Optional prefix for generated numbers (leave empty for no prefix)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:204
+#, elixir-autogen, elixir-format
+msgid "Pad numbers with zeros to this length (optional)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:53
+#: lib/hospital_manager_web/live/sequences_live/index.ex:376
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:158
+#, elixir-autogen, elixir-format
+msgid "Prefix"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:53
+#, elixir-autogen, elixir-format
+msgid "Prefix..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:231
+#, elixir-autogen, elixir-format
+msgid "Preview"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:229
+#, elixir-autogen, elixir-format
+msgid "Sequence deleted successfully"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:174
+#: lib/hospital_manager_web/live/sequences_live/index.ex:211
+#, elixir-autogen, elixir-format
+msgid "Sequence not found for document type: %{doc_type}"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:254
+#, elixir-autogen, elixir-format
+msgid "Sequence saved successfully"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:176
+#, elixir-autogen, elixir-format
+msgid "Starting number for the sequence"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:503
+#, elixir-autogen, elixir-format
+msgid "System Administration"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:76
+#, elixir-autogen, elixir-format
+msgid "Test Number Generated"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:425
+#, elixir-autogen, elixir-format
+msgid "Test next number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:300
+#, elixir-autogen, elixir-format
+msgid "Update Sequence"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:159
+#, elixir-autogen, elixir-format
+msgid "e.g., INV-, PAT-, ORD-"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:278
+#: lib/hospital_manager_web/live/sequences_live/index.ex:11
+#, elixir-autogen, elixir-format
+msgid "Contract Number"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:13
+#, elixir-autogen, elixir-format
+msgid "Hospitalisation"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:10
+#, elixir-autogen, elixir-format
+msgid "Invoice"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:12
+#, elixir-autogen, elixir-format
+msgid "Order"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.html.heex:150
+#, elixir-autogen, elixir-format
+msgid "Select the type of document for this sequence."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:233
+#, elixir-autogen, elixir-format
+msgid "Could not save. Unexpected form state."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.html.heex:232
+#, elixir-autogen, elixir-format
+msgid "Create Service"
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:292
+#, elixir-autogen, elixir-format
+msgid "Failed to start XML import (Oban error) for '%{filename}'."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:265
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:27
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:401
+#, elixir-autogen, elixir-format
+msgid "Filter by code..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contract_types/index.ex:266
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:28
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:402
+#, elixir-autogen, elixir-format
+msgid "Filter by name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:257
+#, elixir-autogen, elixir-format
+msgid "Please select a valid XML file."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:207
+#, elixir-autogen, elixir-format
+msgid "Service created successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:223
+#, elixir-autogen, elixir-format
+msgid "Service updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/laboratory_service/index.ex:450
+#, elixir-autogen, elixir-format
+msgid "Invalid service ID"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:55
+#, elixir-autogen, elixir-format
+msgid "Functional explorations"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:53
+#, elixir-autogen, elixir-format
+msgid "Laboratory tests"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:56
+#, elixir-autogen, elixir-format
+msgid "Pathological anatomy"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:64
+#, elixir-autogen, elixir-format
+msgid "Department..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:423
+#, elixir-autogen, elixir-format
+msgid "Diagnosis created successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/diagnoses_live/diagnoses_nomenclature/index.ex:422
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:289
+#, elixir-autogen, elixir-format
+msgid "Diagnosis updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:299
+#, elixir-autogen, elixir-format
+msgid "Filter by Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:304
+#, elixir-autogen, elixir-format
+msgid "Filter by TIN"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:35
+#: lib/hospital_manager_web/live/components/data_grid.ex:162
+#, elixir-autogen, elixir-format
+msgid "Inserted by"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:128
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:272
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:82
+#, elixir-autogen, elixir-format
+msgid "Laboratory Service"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:301
+#, elixir-autogen, elixir-format
+msgid "Name…"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:225
+#, elixir-autogen, elixir-format
+msgid "Sequences"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:461
+#, elixir-autogen, elixir-format
+msgid "Store..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:306
+#, elixir-autogen, elixir-format
+msgid "TIN…"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:41
+#: lib/hospital_manager_web/live/components/data_grid.ex:167
+#, elixir-autogen, elixir-format
+msgid "Updated by"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/data_grid.ex:164
+#: lib/hospital_manager_web/live/components/data_grid.ex:169
+#, elixir-autogen, elixir-format
+msgid "User..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:210
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "Add Assignment"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:71
+#, elixir-autogen, elixir-format
+msgid "Assign a laboratory service to a contract and set a price."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:79
+#, elixir-autogen, elixir-format
+msgid "Assignment deleted successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:328
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:93
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:412
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:396
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:443
+#, elixir-autogen, elixir-format
+msgid "Contract"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:128
+#, elixir-autogen, elixir-format
+msgid "Create Assignment"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:211
+#, elixir-autogen, elixir-format
+msgid "Edit Assignment"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:83
+#, elixir-autogen, elixir-format
+msgid "Error deleting assignment."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:330
+#, elixir-autogen, elixir-format
+msgid "Filter by contract..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:325
+#, elixir-autogen, elixir-format
+msgid "Filter by service..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:189
+#, elixir-autogen, elixir-format
+msgid "Invalid assignment ID."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:51
+#, elixir-autogen, elixir-format
+msgid "No assignments found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:283
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:450
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:576
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:466
+#, elixir-autogen, elixir-format
+msgid "Price"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:103
+#, elixir-autogen, elixir-format
+msgid "Price*"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:94
+#, elixir-autogen, elixir-format
+msgid "Select Contract"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.html.heex:83
+#, elixir-autogen, elixir-format
+msgid "Select Service"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:323
+#, elixir-autogen, elixir-format
+msgid "Service"
+msgstr ""
+
+#: lib/hospital_manager/contracts/contract_laboratory_service.ex:44
+#, elixir-autogen, elixir-format
+msgid "This laboratory service is already assigned to the contract"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:356
+#, elixir-autogen, elixir-format
+msgid "Avg. Price"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:331
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:19
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:212
+#, elixir-autogen, elixir-format
+msgid "Contract Service Pricing"
+msgstr ""
+
+#: lib/hospital_manager/utils/breadcrumb_helper.ex:165
+#, elixir-autogen, elixir-format
+msgid "Contracts Laboratory Services"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:332
+#, elixir-autogen, elixir-format
+msgid "Manage prices for services on specific contracts."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:365
+#, elixir-autogen, elixir-format
+msgid "Max. Price"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:348
+#, elixir-autogen, elixir-format
+msgid "Min. Price"
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:339
+#, elixir-autogen, elixir-format
+msgid "Price Statistics"
+msgstr ""
+
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:11
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:13
+#, elixir-autogen, elixir-format
+msgid "Add department"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:310
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this assignment?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/contracts_laboratory_service_live/index.ex:167
+#, elixir-autogen, elixir-format
+msgid "Assignment saved successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:112
+#, elixir-autogen, elixir-format
+msgid "Create Department"
+msgstr ""
+
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:40
+#, elixir-autogen, elixir-format
+msgid "Department Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/departments_live/index.ex:348
+#, elixir-autogen, elixir-format
+msgid "Department saved successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:75
+#, elixir-autogen, elixir-format
+msgid "Manage department catalog entries."
+msgstr ""
+
+#: lib/hospital_manager_web/live/backoffice_live/index.ex:112
+#, elixir-autogen, elixir-format
+msgid "Manage hospital departments."
+msgstr ""
+
+#: lib/hospital_manager_web/live/departments_live/index.html.heex:53
+#, elixir-autogen, elixir-format
+msgid "No departments found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:88
+#, elixir-autogen, elixir-format
+msgid "Add Multiple Doctors"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:15
+#, elixir-autogen, elixir-format
+msgid "Add Multiple Doctors Manually"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:121
+#, elixir-autogen, elixir-format
+msgid "Add Multiple Drugs"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:20
+#, elixir-autogen, elixir-format
+msgid "Add Multiple Drugs Manually"
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/selection_pop_up.html.heex:94
+#, elixir-autogen, elixir-format
+msgid "Confirm Selection"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:253
+#, elixir-autogen, elixir-format
+msgid "Select Doctor"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:240
+#, elixir-autogen, elixir-format
+msgid "Select Patient"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:111
+#, elixir-autogen, elixir-format
+msgid "Select doctor..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.html.heex:80
+#, elixir-autogen, elixir-format
+msgid "Select patient..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/components/selection_pop_up.html.heex:60
+#, elixir-autogen, elixir-format
+msgid "Selected Items:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.ex:433
+#, elixir-autogen, elixir-format
+msgid "Successfully added %{count} doctor(s)."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.ex:277
+#, elixir-autogen, elixir-format
+msgid "Successfully added %{count} drug(s)."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:311
+#, elixir-autogen, elixir-format
+msgid "Search doctors..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:295
+#, elixir-autogen, elixir-format
+msgid "Search drugs..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/doctors_live/index.html.heex:310
+#, elixir-autogen, elixir-format
+msgid "Select Doctors"
+msgstr ""
+
+#: lib/hospital_manager_web/live/pharmacy_inventory_live/index.html.heex:294
+#, elixir-autogen, elixir-format
+msgid "Select Drugs"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:232
+#, elixir-autogen, elixir-format
+msgid "Could not generate hospitalisation number."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/index.ex:220
+#, elixir-autogen, elixir-format
+msgid "Department can't be blank"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:107
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:335
+#, elixir-autogen, elixir-format
+msgid "72 Hour"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:435
+#, elixir-autogen, elixir-format
+msgid "72 Hour Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:132
+#, elixir-autogen, elixir-format
+msgid "Add New Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:267
+#, elixir-autogen, elixir-format
+msgid "Additional notes..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:312
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:91
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:147
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:232
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:298
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:356
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:414
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:470
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:557
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to delete this diagnosis?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:505
+#, elixir-autogen, elixir-format
+msgid "Code 1"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:509
+#, elixir-autogen, elixir-format
+msgid "Code 2"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:250
+#, elixir-autogen, elixir-format
+msgid "Custom Code"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:257
+#, elixir-autogen, elixir-format
+msgid "Custom Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:216
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:229
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:186
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:513
+#, elixir-autogen, elixir-format
+msgid "Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:209
+#, elixir-autogen, elixir-format
+msgid "Diagnosis Type"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:291
+#, elixir-autogen, elixir-format
+msgid "Diagnosis added successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:190
+#, elixir-autogen, elixir-format
+msgid "Diagnosis code..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:196
+#, elixir-autogen, elixir-format
+msgid "Diagnosis name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:85
+#, elixir-autogen, elixir-format
+msgid "Diagnosis removed successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:377
+#, elixir-autogen, elixir-format
+msgid "Discharge Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:258
+#, elixir-autogen, elixir-format
+msgid "Enter diagnosis name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:90
+#, elixir-autogen, elixir-format
+msgid "Failed to remove diagnosis."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:22
+#, elixir-autogen, elixir-format
+msgid "Grouped"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:103
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:331
+#, elixir-autogen, elixir-format
+msgid "Internal"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:263
+#, elixir-autogen, elixir-format
+msgid "Internal Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:35
+#, elixir-autogen, elixir-format
+msgid "List"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:481
+#, elixir-autogen, elixir-format
+msgid "No 72-hour diagnosis added"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:425
+#, elixir-autogen, elixir-format
+msgid "No discharge diagnosis added"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:309
+#, elixir-autogen, elixir-format
+msgid "No internal diagnosis added"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:102
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:367
+#, elixir-autogen, elixir-format
+msgid "No principal diagnosis added"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:249
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:574
+#, elixir-autogen, elixir-format
+msgid "No secondary diagnoses added"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:158
+#, elixir-autogen, elixir-format
+msgid "No secondary principal diagnosis added"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:104
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:332
+#, elixir-autogen, elixir-format
+msgid "Principal"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:105
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:333
+#, elixir-autogen, elixir-format
+msgid "Principal 2"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:54
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:319
+#, elixir-autogen, elixir-format
+msgid "Principal Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:112
+#, elixir-autogen, elixir-format
+msgid "Principal Diagnosis 2"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:108
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.ex:336
+#, elixir-autogen, elixir-format
+msgid "Secondary"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:168
+#: lib/hospital_manager_web/live/hospitalisation_live/show/diagnoses_tab.html.heex:491
+#, elixir-autogen, elixir-format
+msgid "Secondary Diagnoses"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:293
+#, elixir-autogen, elixir-format
+msgid "Select Diagnosis"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:228
+#, elixir-autogen, elixir-format
+msgid "Select diagnosis..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:32
+#, elixir-autogen, elixir-format
+msgid "Type:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:251
+#, elixir-autogen, elixir-format
+msgid "e.g., M47.20"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:201
+#, elixir-autogen, elixir-format
+msgid "Enter Custom"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:193
+#, elixir-autogen, elixir-format
+msgid "Select Existing"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:311
+#, elixir-autogen, elixir-format
+msgid "Failed to save diagnosis. Please check the form for errors."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:309
+#, elixir-autogen, elixir-format
+msgid "This diagnosis type already exists for this hospitalization."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:317
+#, elixir-autogen, elixir-format
+msgid "API configuration error"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:321
+#, elixir-autogen, elixir-format
+msgid "API rate limit exceeded. Try again later."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:127
+#, elixir-autogen, elixir-format
+msgid "Company found: %{name}"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:138
+#, elixir-autogen, elixir-format
+msgid "Company information retrieved successfully"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:315
+#, elixir-autogen, elixir-format
+msgid "Company not found with this CUI"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Enter CUI (e.g., 14837428)"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:92
+#, elixir-autogen, elixir-format
+msgid "Enter a Romanian CUI to automatically retrieve company information"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:326
+#, elixir-autogen, elixir-format
+msgid "Failed to retrieve company information"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:318
+#, elixir-autogen, elixir-format
+msgid "Invalid API key"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:316
+#, elixir-autogen, elixir-format
+msgid "Invalid CUI format"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:117
+#, elixir-autogen, elixir-format
+msgid "Loading..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:114
+#, elixir-autogen, elixir-format
+msgid "Lookup"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:324
+#, elixir-autogen, elixir-format
+msgid "Network error. Please check your connection."
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:153
+#, elixir-autogen, elixir-format
+msgid "Please enter a valid CUI"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:273
+#, elixir-autogen, elixir-format
+msgid "Refresh from API"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.html.heex:89
+#, elixir-autogen, elixir-format
+msgid "Romanian Company Lookup"
+msgstr ""
+
+#: lib/hospital_manager_web/live/contracts/supplier_live/index.ex:165
+#, elixir-autogen, elixir-format
+msgid "Supplier data refreshed successfully from API"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:503
+#, elixir-autogen, elixir-format
+msgid "Add Individual Procedure"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:534
+#, elixir-autogen, elixir-format
+msgid "Add Laboratory Service"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:491
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:536
+#, elixir-autogen, elixir-format
+msgid "Add Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:87
+#, elixir-autogen, elixir-format
+msgid "Add Procedure"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:589
+#, elixir-autogen, elixir-format
+msgid "Add to Test"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:399
+#, elixir-autogen, elixir-format
+msgid "All Contracts"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:588
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to cancel this lab test?"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:592
+#, elixir-autogen, elixir-format
+msgid "Are you sure you want to reactivate this lab test?"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:131
+#, elixir-autogen, elixir-format
+msgid "CNAS"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:595
+#, elixir-autogen, elixir-format
+msgid "Cannot modify this test"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:141
+#, elixir-autogen, elixir-format
+msgid "Cardiology Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:65
+#, elixir-autogen, elixir-format
+msgid "Contract:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:642
+#, elixir-autogen, elixir-format
+msgid "Could not add service."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:484
+#, elixir-autogen, elixir-format
+msgid "Create New Lab Test"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:117
+#, elixir-autogen, elixir-format
+msgid "Created"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:66
+#, elixir-autogen, elixir-format
+msgid "Data:"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:142
+#, elixir-autogen, elixir-format
+msgid "Diabetes Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:499
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:703
+#, elixir-autogen, elixir-format
+msgid "Edit Lab Test"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:515
+#, elixir-autogen, elixir-format
+msgid "Edit Test Item"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:444
+#, elixir-autogen, elixir-format
+msgid "Editing procedure:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:301
+#, elixir-autogen, elixir-format
+msgid "Failed to cancel lab test."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:318
+#, elixir-autogen, elixir-format
+msgid "Failed to reactivate lab test."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:378
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:425
+#, elixir-autogen, elixir-format
+msgid "ID"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:380
+#, elixir-autogen, elixir-format
+msgid "ID..."
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:129
+#, elixir-autogen, elixir-format
+msgid "IDS"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:122
+#, elixir-autogen, elixir-format
+msgid "Item removed from test."
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:144
+#, elixir-autogen, elixir-format
+msgid "Kidney Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/sequences_live/index.ex:14
+#, elixir-autogen, elixir-format
+msgid "Lab Test"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:77
+#, elixir-autogen, elixir-format
+msgid "Lab Tests"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:296
+#, elixir-autogen, elixir-format
+msgid "Lab test cancelled successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:589
+#, elixir-autogen, elixir-format
+msgid "Lab test created successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:313
+#, elixir-autogen, elixir-format
+msgid "Lab test reactivated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:587
+#, elixir-autogen, elixir-format
+msgid "Lab test updated successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:55
+#, elixir-autogen, elixir-format
+msgid "Laboratory Request:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:6
+#, elixir-autogen, elixir-format
+msgid "Laboratory Requests"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:143
+#, elixir-autogen, elixir-format
+msgid "Liver Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:10
+#, elixir-autogen, elixir-format
+msgid "New Request"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:45
+#, elixir-autogen, elixir-format
+msgid "No lab tests found."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:136
+#, elixir-autogen, elixir-format
+msgid "No procedures in this test"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:420
+#, elixir-autogen, elixir-format
+msgid "Optional package name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:438
+#, elixir-autogen, elixir-format
+msgid "Package"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:419
+#, elixir-autogen, elixir-format
+msgid "Package Name"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:559
+#, elixir-autogen, elixir-format
+msgid "Package functionality will be implemented in the future."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:512
+#, elixir-autogen, elixir-format
+msgid "Package:"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:130
+#, elixir-autogen, elixir-format
+msgid "Private"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:414
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:458
+#, elixir-autogen, elixir-format
+msgid "Procedure"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.ex:614
+#, elixir-autogen, elixir-format
+msgid "Reactivate"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:452
+#, elixir-autogen, elixir-format
+msgid "Reference Values"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:100
+#, elixir-autogen, elixir-format
+msgid "Requests"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:451
+#, elixir-autogen, elixir-format
+msgid "Result"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show/lab_tests_tab.html.heex:104
+#, elixir-autogen, elixir-format
+msgid "Results"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:547
+#, elixir-autogen, elixir-format
+msgid "Search by service name..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:478
+#, elixir-autogen, elixir-format
+msgid "Select Option:"
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.html.heex:518
+#, elixir-autogen, elixir-format
+msgid "Select package..."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:627
+#, elixir-autogen, elixir-format
+msgid "Service added to test successfully."
+msgstr ""
+
+#: lib/hospital_manager_web/live/hospitalisation_live/show.ex:654
+#, elixir-autogen, elixir-format
+msgid "Test item updated successfully."
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:145
+#, elixir-autogen, elixir-format
+msgid "Thyroid Package"
+msgstr ""
+
+#: lib/hospital_manager/utils/select_options.ex:118
+#, elixir-autogen, elixir-format
+msgid "With Result"
+msgstr ""

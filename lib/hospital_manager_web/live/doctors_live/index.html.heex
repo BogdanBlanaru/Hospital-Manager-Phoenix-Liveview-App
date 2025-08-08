@@ -1,0 +1,320 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <.button phx-click="show_add_modal" class="bg-blue-600 hover:bg-blue-700">
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Doctor")}
+      </.button>
+      <.button phx-click="show_manual_add_modal" class="bg-green-600 hover:bg-green-700">
+        <.icon name="hero-pencil-square" class="w-5 h-5 mr-2" /> {gettext("Add Manually")}
+      </.button>
+      <.button phx-click="show_multiple_add_modal" class="bg-black hover:bg-zinc-900 text-white">
+        <.icon name="hero-arrow-up-on-square-stack" class="w-5 h-5 mr-2" /> {gettext(
+          "Add Multiple Doctors Manually"
+        )}
+      </.button>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-doctors-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="doctors-grid"
+      rows={@doctors}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={fn doctor -> "doctor-#{doctor.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters}
+      on_clear_path={~p"/backoffice/doctors"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={
+              length(@columns) +
+                if(@show_row_number, do: 1, else: 0) +
+                if @actions != [], do: 1, else: 0
+            }
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No doctors found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <.modal :if={@show_modal} id="doctor-modal" show on_cancel={JS.push("hide_modal")}>
+    <%= if @live_action == :manual do %>
+      <!-- Manual Doctor Entry Modal -->
+      <div class="p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">{@modal_title}</h2>
+        <p class="text-sm text-gray-600 mb-6">{gettext("Fill in the doctor details.")}</p>
+
+        <.live_component
+          module={ModalFormComponent}
+          id="manual-doctor-form"
+          title=""
+          subtitle=""
+          item={@doctor}
+          changeset={Doctors.change_doctor_manual(@manual_form_data)}
+          current_user={@current_user}
+          validate_changeset={
+            fn _item, params, _user ->
+              send(self(), {:update_manual_form_data, params})
+              Doctors.change_doctor_manual(params)
+            end
+          }
+          save_item={
+            fn _, params ->
+              send(self(), {:update_manual_form_data, params})
+              {:ok, %{}}
+            end
+          }
+        >
+          <:form_fields :let={f}>
+            <div class="space-y-3">
+              <.input field={f[:full_name]} type="text" label={gettext("Full Name")} required />
+              <.input field={f[:stencil]} type="text" label={gettext("Stencil")} required />
+            </div>
+          </:form_fields>
+
+          <:form_actions :let={_f}></:form_actions>
+        </.live_component>
+        
+<!-- Speciality Selection Section - Styled to match form fields -->
+        <div class="space-y-1">
+          <label class="block text-sm font-medium leading-6 text-zinc-800">
+            {gettext("Speciality")} <span class="text-red-500">*</span>
+          </label>
+
+          <%= if @selected_speciality do %>
+            <!-- Selected Speciality Display -->
+            <div class="flex rounded-md shadow-sm">
+              <div class="relative flex flex-grow items-stretch focus-within:z-10">
+                <div class="block w-full rounded-none rounded-l-md border-0 py-2.5 pl-3 text-zinc-900 ring-1 ring-inset ring-zinc-300 placeholder:text-zinc-400 focus:ring-2 focus:ring-inset focus:ring-zinc-800 sm:text-sm sm:leading-6 bg-zinc-50">
+                  <div>
+                    <p class="font-medium text-zinc-900">{@selected_speciality.name}</p>
+                    <p class="text-xs text-zinc-500 mt-0.5">
+                      {gettext("Code")}: {@selected_speciality.code}
+                    </p>
+                  </div>
+                </div>
+              </div>
+              <button
+                type="button"
+                phx-click="clear_selected_speciality"
+                class="relative -ml-px inline-flex items-center gap-x-1.5 rounded-r-md px-3 py-2 text-sm font-semibold text-white bg-red-500 hover:bg-red-600 ring-1 ring-inset ring-red-500"
+              >
+                {gettext("Clear")}
+              </button>
+            </div>
+          <% else %>
+            <!-- Speciality Search Input -->
+            <div class="relative">
+              <form phx-change="search_speciality" phx-submit="search_speciality">
+                <input
+                  type="text"
+                  name="speciality_query"
+                  phx-debounce="300"
+                  autocomplete="off"
+                  placeholder={gettext("Search for speciality...")}
+                  class="block w-full rounded-md border-0 py-2 px-3 text-zinc-900 shadow-sm ring-1 ring-inset ring-zinc-300 placeholder:text-zinc-400 focus:ring-2 focus:ring-inset focus:ring-zinc-800 sm:text-sm sm:leading-6"
+                />
+              </form>
+              
+<!-- Speciality Search Results -->
+              <%= if @speciality_search_results && @speciality_search_results != [] do %>
+                <div class="absolute z-10 mt-1 max-h-40 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm">
+                  <%= for spec <- @speciality_search_results do %>
+                    <div
+                      class="relative cursor-pointer select-none py-2 pl-3 pr-9 text-zinc-900 hover:bg-zinc-50"
+                      phx-click="select_speciality"
+                      phx-value-id={spec.id}
+                    >
+                      <div class="flex items-center">
+                        <span class="font-normal truncate">{spec.name}</span>
+                      </div>
+                      <span class="text-zinc-500 absolute inset-y-0 right-0 flex items-center pr-4 text-xs">
+                        {spec.code}
+                      </span>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+          <% end %>
+        </div>
+        
+<!-- Action Buttons -->
+        <div class="flex justify-end space-x-2 mt-4 pt-3">
+          <.button
+            type="button"
+            phx-click="hide_modal"
+            class="bg-gray-200 hover:bg-gray-300 text-gray-800"
+          >
+            {gettext("Cancel")}
+          </.button>
+          <.button
+            type="button"
+            phx-click="save_manual_doctor"
+            class="bg-green-600 hover:bg-green-700 disabled:opacity-50 disabled:cursor-not-allowed"
+            phx-disable-with={gettext("Saving...")}
+            disabled={!@selected_speciality}
+          >
+            {gettext("Save Doctor")}
+          </.button>
+        </div>
+      </div>
+    <% else %>
+      <!-- Nomenclature-based Doctor Selection Modal -->
+      <.form :let={_f} for={@changeset} phx-submit="save_doctor">
+        <div class="p-6">
+          <h2 class="text-xl font-semibold text-gray-800 mb-4">{@modal_title}</h2>
+
+          <%= if @doctor_selected and @selected_doctor do %>
+            <!-- Selected Doctor preview -->
+            <div class="p-4 border mb-6 bg-gray-100 rounded">
+              <h2 class="text-lg font-semibold mb-2">{gettext("Selected Doctor")}:</h2>
+              <p><strong>{gettext("Name")}:</strong> {@selected_doctor.full_name}</p>
+              <p><strong>ID:</strong> {@selected_doctor.id}</p>
+              <%= if @live_action != :edit do %>
+                <.button
+                  type="button"
+                  phx-click="clear_selected_doctor"
+                  class="mt-3 bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+                >
+                  {gettext("Clear Selection")}
+                </.button>
+              <% end %>
+            </div>
+
+            <%= if @selected_speciality do %>
+              <div class="p-4 border mb-6 bg-gray-100 rounded">
+                <h2 class="text-lg font-semibold mb-2">{gettext("Selected Speciality")}:</h2>
+                <p><strong>{gettext("Name")}:</strong> {@selected_speciality.name}</p>
+                <p><strong>{gettext("Code")}:</strong> {@selected_speciality.code}</p>
+                <.button
+                  type="button"
+                  phx-click="clear_selected_speciality"
+                  class="mt-3 bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded"
+                >
+                  {gettext("Clear Selection")}
+                </.button>
+              </div>
+            <% else %>
+              <!-- Speciality Search -->
+              <div class="mt-6 border-t pt-4">
+                <h3 class="font-medium text-gray-700 mb-2">{gettext("Search Speciality")}</h3>
+                <input
+                  type="text"
+                  name="speciality_query"
+                  phx-change="search_speciality"
+                  phx-debounce="300"
+                  class="block w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-green-500 focus:ring-green-500"
+                  placeholder={gettext("Search by speciality...")}
+                  autocomplete="off"
+                />
+                <%= if @speciality_search_results && @speciality_search_results != [] do %>
+                  <ul class="mt-2 border border-gray-300 rounded-md bg-white max-h-40 overflow-y-auto">
+                    <%= for spec <- @speciality_search_results do %>
+                      <li
+                        class="p-2 border-b text-gray-700 cursor-pointer hover:bg-green-100"
+                        phx-click="select_speciality"
+                        phx-value-id={spec.id}
+                      >
+                        {spec.name}
+                      </li>
+                    <% end %>
+                  </ul>
+                <% end %>
+              </div>
+            <% end %>
+          <% else %>
+            <!-- Doctor Search -->
+            <div class="p-4 border rounded-md bg-gray-50 mb-4">
+              <h3 class="font-medium text-gray-700">
+                {gettext("1. Find Doctor in Nomenclature")}
+              </h3>
+              <input
+                type="text"
+                name="query"
+                phx-change="search_doctor"
+                phx-debounce="300"
+                class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+                placeholder={gettext("Search by name...")}
+                autocomplete="off"
+              />
+              <%= if @doctor_search_results != [] do %>
+                <ul class="mt-2 border border-gray-300 rounded-md bg-white max-h-60 overflow-y-auto">
+                  <%= for doc <- @doctor_search_results do %>
+                    <li
+                      phx-click="select_doctor"
+                      phx-value-id={doc.id}
+                      class="cursor-pointer p-2 hover:bg-blue-100 border-b"
+                    >
+                      <div class="font-semibold text-gray-800">{doc.full_name}</div>
+                    </li>
+                  <% end %>
+                </ul>
+              <% end %>
+            </div>
+          <% end %>
+          
+<!-- Action Buttons -->
+          <div class="flex justify-end mt-6 space-x-4">
+            <.button
+              type="button"
+              phx-click="hide_modal"
+              class="bg-gray-200 hover:bg-gray-300 text-gray-800"
+            >
+              {gettext("Cancel")}
+            </.button>
+            <.button
+              type="submit"
+              class="bg-blue-600 hover:bg-blue-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={!(@doctor_selected and @selected_speciality)}
+            >
+              <%= if @live_action == :edit do %>
+                {gettext("Update Doctor")}
+              <% else %>
+                {gettext("Save Doctor")}
+              <% end %>
+            </.button>
+          </div>
+        </div>
+      </.form>
+    <% end %>
+  </.modal>
+  <.live_component
+    module={HospitalManagerWeb.Live.Components.SelectionPopUp}
+    id="selection-popup"
+    show_modal={@show_selection_popup}
+    title={gettext("Select Doctors")}
+    placeholder={gettext("Search doctors...")}
+    selection_mode={:multiple}
+    display_template={fn doctor -> "#{doctor.name} (#{doctor.stencil})" end}
+    search_function={&HospitalManager.Doctors.search_medical_doctors_for_selection/2}
+    target={self()}
+    on_cancel_event="close_popup"
+    selected_items={MapSet.new(@selected_doctors)}
+    empty_message={gettext("No doctors found.")}
+  />
+</div>

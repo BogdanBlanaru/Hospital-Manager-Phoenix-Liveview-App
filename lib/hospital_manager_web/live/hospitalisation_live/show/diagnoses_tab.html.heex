@@ -1,0 +1,623 @@
+<div>
+  <div class="flex justify-between items-center mb-6">
+    <h3 class="text-lg font-bold text-slate-800 flex items-center">
+      <.icon name="hero-clipboard-document-list" class="w-6 h-6 mr-3 text-green-500" /> {gettext(
+        "Diagnoses"
+      )}
+    </h3>
+    
+    <div class="flex items-center gap-3">
+      <!-- View Toggle -->
+      <div class="flex bg-gray-100 rounded-lg p-1">
+        <button
+          phx-click="toggle_view"
+          phx-value-mode="grouped"
+          phx-target={@myself}
+          class={"px-3 py-1 text-sm font-medium rounded-md transition-colors duration-200 #{
+            if @view_mode == :grouped, 
+              do: "bg-white text-blue-600 shadow-sm", 
+              else: "text-gray-600 hover:text-gray-900"
+          }"}
+        >
+          <.icon name="hero-squares-2x2" class="w-4 h-4 mr-1" /> {gettext("Grouped")}
+        </button>
+        
+        <button
+          phx-click="toggle_view"
+          phx-value-mode="list"
+          phx-target={@myself}
+          class={"px-3 py-1 text-sm font-medium rounded-md transition-colors duration-200 #{
+            if @view_mode == :list, 
+              do: "bg-white text-blue-600 shadow-sm", 
+              else: "text-gray-600 hover:text-gray-900"
+          }"}
+        >
+          <.icon name="hero-list-bullet" class="w-4 h-4 mr-1" /> {gettext("List")}
+        </button>
+      </div>
+      
+      <.button phx-click="new_diagnosis" class="bg-green-600 hover:bg-green-700 text-white">
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Diagnosis")}
+      </.button>
+    </div>
+  </div>
+  
+  <%= if @view_mode == :grouped do %>
+    <!-- Grouped View Based on Hospitalisation Type -->
+    <%= if @hospitalisation.type == :day do %>
+      <!-- Day Hospitalisation Layout -->
+      <div class="space-y-6">
+        <!-- Principal Diagnosis -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-green-50 px-4 py-3 border-b border-green-200">
+            <h4 class="font-semibold text-green-800 flex items-center">
+              <.icon name="hero-star-solid" class="w-5 h-5 mr-2" /> {gettext(
+                "Principal Diagnosis"
+              )}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if diagnosis = Map.get(@diagnoses_by_type, "principal", []) |> List.first() do %>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded inline-block">
+                    {display_code(diagnosis)}
+                  </div>
+                  
+                  <div class="font-medium text-gray-900 mt-1">
+                    {display_name(diagnosis)}
+                  </div>
+                  
+                  <%= if diagnosis.notes do %>
+                    <div class="text-sm text-gray-600 mt-1">{diagnosis.notes}</div>
+                  <% end %>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                  <.link
+                    phx-click="edit_diagnosis"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    class="text-blue-500 hover:text-blue-700"
+                    title={gettext("Edit")}
+                  >
+                    <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                  </.link>
+                  
+                  <.link
+                    phx-click="delete"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    phx-target={@myself}
+                    data-confirm={gettext("Are you sure you want to delete this diagnosis?")}
+                    class="text-red-500 hover:text-red-700"
+                    title={gettext("Delete")}
+                  >
+                    <.icon name="hero-trash-solid" class="w-4 h-4" />
+                  </.link>
+                </div>
+              </div>
+            <% else %>
+              <div class="text-center py-8 text-gray-500">
+                <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                <p>{gettext("No principal diagnosis added")}</p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+<!-- Principal Diagnosis 2 -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-green-50 px-4 py-3 border-b border-green-200">
+            <h4 class="font-semibold text-green-800 flex items-center">
+              <.icon name="hero-star" class="w-5 h-5 mr-2" /> {gettext("Principal Diagnosis 2")}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if diagnosis = Map.get(@diagnoses_by_type, "principal_2", []) |> List.first() do %>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded inline-block">
+                    {display_code(diagnosis)}
+                  </div>
+                  
+                  <div class="font-medium text-gray-900 mt-1">
+                    {display_name(diagnosis)}
+                  </div>
+                  
+                  <%= if diagnosis.notes do %>
+                    <div class="text-sm text-gray-600 mt-1">{diagnosis.notes}</div>
+                  <% end %>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                  <.link
+                    phx-click="edit_diagnosis"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    class="text-blue-500 hover:text-blue-700"
+                    title={gettext("Edit")}
+                  >
+                    <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                  </.link>
+                  
+                  <.link
+                    phx-click="delete"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    phx-target={@myself}
+                    data-confirm={gettext("Are you sure you want to delete this diagnosis?")}
+                    class="text-red-500 hover:text-red-700"
+                    title={gettext("Delete")}
+                  >
+                    <.icon name="hero-trash-solid" class="w-4 h-4" />
+                  </.link>
+                </div>
+              </div>
+            <% else %>
+              <div class="text-center py-8 text-gray-500">
+                <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                <p>{gettext("No secondary principal diagnosis added")}</p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+<!-- Secondary Diagnoses -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-blue-50 px-4 py-3 border-b border-blue-200">
+            <h4 class="font-semibold text-blue-800 flex items-center">
+              <.icon name="hero-document-text" class="w-5 h-5 mr-2" /> {gettext(
+                "Secondary Diagnoses"
+              )}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if secondary_diagnoses = Map.get(@diagnoses_by_type, "secondary", []) do %>
+              <%= if Enum.any?(secondary_diagnoses) do %>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Code")}
+                        </th>
+                        
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Diagnosis")}
+                        </th>
+                        
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Notes")}
+                        </th>
+                        
+                        <th class="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Actions")}
+                        </th>
+                      </tr>
+                    </thead>
+                    
+                    <tbody class="divide-y divide-gray-200">
+                      <%= for diagnosis <- secondary_diagnoses do %>
+                        <tr class="hover:bg-gray-50">
+                          <td class="px-3 py-2">
+                            <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded">
+                              {display_code(diagnosis)}
+                            </div>
+                          </td>
+                          
+                          <td class="px-3 py-2 font-medium text-gray-900">
+                            {display_name(diagnosis)}
+                          </td>
+                          
+                          <td class="px-3 py-2 text-sm text-gray-600">
+                            {diagnosis.notes || "-"}
+                          </td>
+                          
+                          <td class="px-3 py-2 text-center">
+                            <div class="flex items-center justify-center space-x-2">
+                              <.link
+                                phx-click="edit_diagnosis"
+                                phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                                class="text-blue-500 hover:text-blue-700"
+                                title={gettext("Edit")}
+                              >
+                                <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                              </.link>
+                              
+                              <.link
+                                phx-click="delete"
+                                phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                                phx-target={@myself}
+                                data-confirm={
+                                  gettext("Are you sure you want to delete this diagnosis?")
+                                }
+                                class="text-red-500 hover:text-red-700"
+                                title={gettext("Delete")}
+                              >
+                                <.icon name="hero-trash-solid" class="w-4 h-4" />
+                              </.link>
+                            </div>
+                          </td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              <% else %>
+                <div class="text-center py-8 text-gray-500">
+                  <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                  <p>{gettext("No secondary diagnoses added")}</p>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% else %>
+      <!-- Continuous Hospitalisation Layout -->
+      <div class="space-y-6">
+        <!-- Internal Diagnosis -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-blue-50 px-4 py-3 border-b border-blue-200">
+            <h4 class="font-semibold text-blue-800 flex items-center">
+              <.icon name="hero-home" class="w-5 h-5 mr-2" /> {gettext("Internal Diagnosis")}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if diagnosis = Map.get(@diagnoses_by_type, "internal", []) |> List.first() do %>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded inline-block">
+                    {display_code(diagnosis)}
+                  </div>
+                  
+                  <div class="font-medium text-gray-900 mt-1">
+                    {display_name(diagnosis)}
+                  </div>
+                  
+                  <%= if diagnosis.notes do %>
+                    <div class="text-sm text-gray-600 mt-1">{diagnosis.notes}</div>
+                  <% end %>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                  <.link
+                    phx-click="edit_diagnosis"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    class="text-blue-500 hover:text-blue-700"
+                    title={gettext("Edit")}
+                  >
+                    <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                  </.link>
+                  
+                  <.link
+                    phx-click="delete"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    phx-target={@myself}
+                    data-confirm={gettext("Are you sure you want to delete this diagnosis?")}
+                    class="text-red-500 hover:text-red-700"
+                    title={gettext("Delete")}
+                  >
+                    <.icon name="hero-trash-solid" class="w-4 h-4" />
+                  </.link>
+                </div>
+              </div>
+            <% else %>
+              <div class="text-center py-8 text-gray-500">
+                <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                <p>{gettext("No internal diagnosis added")}</p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+<!-- Principal Diagnosis -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-green-50 px-4 py-3 border-b border-green-200">
+            <h4 class="font-semibold text-green-800 flex items-center">
+              <.icon name="hero-star-solid" class="w-5 h-5 mr-2" /> {gettext(
+                "Principal Diagnosis"
+              )}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if diagnosis = Map.get(@diagnoses_by_type, "principal", []) |> List.first() do %>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded inline-block">
+                    {display_code(diagnosis)}
+                  </div>
+                  
+                  <div class="font-medium text-gray-900 mt-1">
+                    {display_name(diagnosis)}
+                  </div>
+                  
+                  <%= if diagnosis.notes do %>
+                    <div class="text-sm text-gray-600 mt-1">{diagnosis.notes}</div>
+                  <% end %>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                  <.link
+                    phx-click="edit_diagnosis"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    class="text-blue-500 hover:text-blue-700"
+                    title={gettext("Edit")}
+                  >
+                    <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                  </.link>
+                  
+                  <.link
+                    phx-click="delete"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    phx-target={@myself}
+                    data-confirm={gettext("Are you sure you want to delete this diagnosis?")}
+                    class="text-red-500 hover:text-red-700"
+                    title={gettext("Delete")}
+                  >
+                    <.icon name="hero-trash-solid" class="w-4 h-4" />
+                  </.link>
+                </div>
+              </div>
+            <% else %>
+              <div class="text-center py-8 text-gray-500">
+                <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                <p>{gettext("No principal diagnosis added")}</p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+<!-- Discharge Diagnosis -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-purple-50 px-4 py-3 border-b border-purple-200">
+            <h4 class="font-semibold text-purple-800 flex items-center">
+              <.icon name="hero-arrow-right-on-rectangle" class="w-5 h-5 mr-2" /> {gettext(
+                "Discharge Diagnosis"
+              )}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if diagnosis = Map.get(@diagnoses_by_type, "discharge", []) |> List.first() do %>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded inline-block">
+                    {display_code(diagnosis)}
+                  </div>
+                  
+                  <div class="font-medium text-gray-900 mt-1">
+                    {display_name(diagnosis)}
+                  </div>
+                  
+                  <%= if diagnosis.notes do %>
+                    <div class="text-sm text-gray-600 mt-1">{diagnosis.notes}</div>
+                  <% end %>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                  <.link
+                    phx-click="edit_diagnosis"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    class="text-blue-500 hover:text-blue-700"
+                    title={gettext("Edit")}
+                  >
+                    <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                  </.link>
+                  
+                  <.link
+                    phx-click="delete"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    phx-target={@myself}
+                    data-confirm={gettext("Are you sure you want to delete this diagnosis?")}
+                    class="text-red-500 hover:text-red-700"
+                    title={gettext("Delete")}
+                  >
+                    <.icon name="hero-trash-solid" class="w-4 h-4" />
+                  </.link>
+                </div>
+              </div>
+            <% else %>
+              <div class="text-center py-8 text-gray-500">
+                <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                <p>{gettext("No discharge diagnosis added")}</p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+<!-- 72 Hour Diagnosis -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-orange-50 px-4 py-3 border-b border-orange-200">
+            <h4 class="font-semibold text-orange-800 flex items-center">
+              <.icon name="hero-clock" class="w-5 h-5 mr-2" /> {gettext("72 Hour Diagnosis")}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if diagnosis = Map.get(@diagnoses_by_type, "72_hour", []) |> List.first() do %>
+              <div class="flex items-center justify-between">
+                <div>
+                  <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded inline-block">
+                    {display_code(diagnosis)}
+                  </div>
+                  
+                  <div class="font-medium text-gray-900 mt-1">
+                    {display_name(diagnosis)}
+                  </div>
+                  
+                  <%= if diagnosis.notes do %>
+                    <div class="text-sm text-gray-600 mt-1">{diagnosis.notes}</div>
+                  <% end %>
+                </div>
+                
+                <div class="flex items-center space-x-2">
+                  <.link
+                    phx-click="edit_diagnosis"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    class="text-blue-500 hover:text-blue-700"
+                    title={gettext("Edit")}
+                  >
+                    <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                  </.link>
+                  
+                  <.link
+                    phx-click="delete"
+                    phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                    phx-target={@myself}
+                    data-confirm={gettext("Are you sure you want to delete this diagnosis?")}
+                    class="text-red-500 hover:text-red-700"
+                    title={gettext("Delete")}
+                  >
+                    <.icon name="hero-trash-solid" class="w-4 h-4" />
+                  </.link>
+                </div>
+              </div>
+            <% else %>
+              <div class="text-center py-8 text-gray-500">
+                <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                <p>{gettext("No 72-hour diagnosis added")}</p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+<!-- Secondary Diagnoses -->
+        <div class="bg-white rounded-lg border border-gray-200 shadow-sm">
+          <div class="bg-gray-50 px-4 py-3 border-b border-gray-200">
+            <h4 class="font-semibold text-gray-800 flex items-center">
+              <.icon name="hero-document-text" class="w-5 h-5 mr-2" /> {gettext(
+                "Secondary Diagnoses"
+              )}
+            </h4>
+          </div>
+          
+          <div class="p-4">
+            <%= if secondary_diagnoses = Map.get(@diagnoses_by_type, "secondary", []) do %>
+              <%= if Enum.any?(secondary_diagnoses) do %>
+                <div class="overflow-x-auto">
+                  <table class="min-w-full">
+                    <thead class="bg-gray-50">
+                      <tr>
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Code 1")}
+                        </th>
+                        
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Code 2")}
+                        </th>
+                        
+                        <th class="px-3 py-2 text-left text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Diagnosis")}
+                        </th>
+                        
+                        <th class="px-3 py-2 text-center text-xs font-medium text-gray-500 uppercase">
+                          {gettext("Actions")}
+                        </th>
+                      </tr>
+                    </thead>
+                    
+                    <tbody class="divide-y divide-gray-200">
+                      <%= for diagnosis <- secondary_diagnoses do %>
+                        <tr class="hover:bg-gray-50">
+                          <td class="px-3 py-2">
+                            <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded">
+                              {get_primary_code(diagnosis)}
+                            </div>
+                          </td>
+                          
+                          <td class="px-3 py-2">
+                            <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded">
+                              {get_secondary_code(diagnosis)}
+                            </div>
+                          </td>
+                          
+                          <td class="px-3 py-2 font-medium text-gray-900">
+                            {display_name(diagnosis)}
+                          </td>
+                          
+                          <td class="px-3 py-2 text-center">
+                            <div class="flex items-center justify-center space-x-2">
+                              <.link
+                                phx-click="edit_diagnosis"
+                                phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                                class="text-blue-500 hover:text-blue-700"
+                                title={gettext("Edit")}
+                              >
+                                <.icon name="hero-pencil-solid" class="w-4 h-4" />
+                              </.link>
+                              
+                              <.link
+                                phx-click="delete"
+                                phx-value-id={LiveViewHelpers.encrypt_id(diagnosis.id)}
+                                phx-target={@myself}
+                                data-confirm={
+                                  gettext("Are you sure you want to delete this diagnosis?")
+                                }
+                                class="text-red-500 hover:text-red-700"
+                                title={gettext("Delete")}
+                              >
+                                <.icon name="hero-trash-solid" class="w-4 h-4" />
+                              </.link>
+                            </div>
+                          </td>
+                        </tr>
+                      <% end %>
+                    </tbody>
+                  </table>
+                </div>
+              <% else %>
+                <div class="text-center py-8 text-gray-500">
+                  <.icon name="hero-document-plus" class="w-12 h-12 mx-auto mb-2 text-gray-300" />
+                  <p>{gettext("No secondary diagnoses added")}</p>
+                </div>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    <% end %>
+  <% else %>
+    <!-- List View -->
+    <.simple_form
+      :let={f}
+      for={@search_form}
+      id="search-diagnoses-form"
+      phx-change="search"
+      phx-target={@myself}
+    >
+      <.data_grid
+        id="diagnoses-grid"
+        rows={@page.entries}
+        columns={list_columns()}
+        page={@page}
+        actions={diagnosis_actions()}
+        sort_by={@sort_by}
+        sort_direction={@sort_direction}
+        row_id={&"diagnosis-#{LiveViewHelpers.encrypt_id(&1.id)}"}
+        target={@myself}
+        current_path="#"
+        query_params={@query_params}
+        form={f}
+        filters={@filters}
+        dropdowns={@dropdowns}
+        on_clear_event="clear_search"
+        on_clear_path="#"
+        show_row_number={true}
+      >
+        <:empty>
+          <tr>
+            <td
+              colspan={length(list_columns()) + 2}
+              class="px-4 py-10 text-center text-sm text-gray-500"
+            >
+              {gettext("No diagnoses found.")}
+            </td>
+          </tr>
+        </:empty>
+      </.data_grid>
+    </.simple_form>
+  <% end %>
+</div>

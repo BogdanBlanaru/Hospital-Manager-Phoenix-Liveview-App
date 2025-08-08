@@ -1,0 +1,126 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <.link
+        patch={~p"/backoffice/departments?action=new"}
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        title={gettext("Add department")}
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add department")}
+      </.link>
+    </div>
+  </header>
+  
+<!-- Filter Form + Data Grid -->
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-departments-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="departments-grid"
+      rows={@page.entries}
+      columns={@columns}
+      row_id={fn department -> "department-#{department.id}" end}
+      actions={@actions}
+      show_row_number={true}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={[
+        %{
+          field: :search_name,
+          label: gettext("Department Name"),
+          placeholder: gettext("Filter by name")
+        }
+      ]}
+      on_clear_path={~p"/backoffice/departments"}
+      on_clear_event="clear_search"
+      page={@page}
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td colspan={length(@columns) + 4} class="px-4 py-10 text-center text-sm text-gray-500">
+            {gettext("No departments found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+  
+<!-- Add/Edit Modal -->
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="department-modal"
+    show
+    on_cancel={JS.patch(@patch_return_to)}
+  >
+    <.live_component
+      module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+      id={
+        if @department && @department.id,
+          do: "department-form-#{@department.id}",
+          else: "department-form-new"
+      }
+      title={@page_title}
+      subtitle={gettext("Manage department catalog entries.")}
+      item={@department}
+      changeset={@changeset}
+      alias
+      Mix.Dep
+      validate_changeset={&Departments.change_department/3}
+      save_item={
+        fn item, params ->
+          case @live_action do
+            :new ->
+              HospitalManager.Departments.create_department(params, @current_user)
+
+            :edit ->
+              HospitalManager.Departments.update_department(
+                item,
+                params,
+                @current_user
+              )
+          end
+        end
+      }
+      current_user={@current_user}
+    >
+      <:form_fields :let={f}>
+        <.input field={f[:name]} type="text" label={gettext("Name")} required />
+        <%!-- <.input field={f[:stencil]} type="text" label={gettext("Stencil")} required />
+        <.input field={f[:valid_from]} type="date" label={gettext("Valid From")} /> --%>
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <div class="mt-8 flex justify-end space-x-3">
+          <.button
+            phx-disable-with={gettext("Saving...")}
+            type="submit"
+            class="bg-blue-500 hover:bg-blue-600 text-white"
+          >
+            {if @live_action == :new,
+              do: gettext("Create Department"),
+              else: gettext("Save Changes")}
+          </.button>
+
+          <.link
+            patch={@patch_return_to}
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            {gettext("Cancel")}
+          </.link>
+        </div>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

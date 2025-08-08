@@ -1,0 +1,222 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {gettext("Specialities")}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <!-- Import Button -->
+      <button
+        type="button"
+        phx-click="show_import_modal"
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+        title={gettext("Import from XML")}
+      >
+        <.icon name="hero-arrow-up-tray" class="w-5 h-5 mr-2" /> {gettext("Import")}
+      </button>
+
+      <.link
+        patch={~p"/backoffice/nomenclature/specialities?page=#{@page_number}&action=new"}
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        title={gettext("Add a new speciality")}
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Speciality")}
+      </.link>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id={@search_form.id || "search-specialities-form"}
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="specialities-table"
+      rows={@rows}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={@row_id}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters_config}
+      on_clear_path={@on_clear_path}
+      on_clear_event={@on_clear_event}
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={length(@columns) + (@show_row_number && 1) + (@actions != [] && 1)}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No specialities found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+  
+<!-- Import Modal -->
+  <.modal :if={@import_modal} id="import-modal" show on_cancel={JS.push("hide_import_modal")}>
+    <div class="p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-2">
+        {gettext("Import Specialities XML")}
+      </h2>
+
+      <p class="text-sm text-gray-600 mb-4">
+        {gettext(
+          "Upload a valid XML file to import or update specialities. Existing records will be updated."
+        )}
+      </p>
+
+      <% upload_config_name = @upload_ref %>
+      <% upload_config = @uploads[upload_config_name] %>
+
+      <% button_disabled =
+        is_nil(upload_config) ||
+          Enum.empty?(upload_config.entries) ||
+          Map.get(upload_config, :errors, []) != [] ||
+          Enum.any?(upload_config.entries, fn entry ->
+            !entry.valid? || !Enum.empty?(Map.get(entry, :errors, []))
+          end) ||
+          @import_processing ||
+          @background_import_active %>
+
+      <form phx-submit="upload_xml" class="space-y-4">
+        <div>
+          <.live_file_input upload={@uploads[upload_config_name]} phx-change="validate_upload" />
+        </div>
+
+        <%= if upload_config do %>
+          <%= for entry <- upload_config.entries do %>
+            <div class="mt-2">
+              <div class="flex justify-between text-sm font-medium text-gray-700">
+                <span class="truncate pr-2">{entry.client_name}</span>
+                <span>{entry.progress}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                <div class="bg-blue-600 h-2.5 rounded-full" style={"width: #{entry.progress}%"}>
+                </div>
+              </div>
+              <%= for err <- list_upload_errors(@uploads, upload_config_name, entry.ref) do %>
+                <p class="text-red-500 text-xs mt-1">{error_to_string(err)}</p>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+
+        <div class="flex justify-end space-x-2 pt-4">
+          <button
+            type="button"
+            phx-click="hide_import_modal"
+            class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+          >
+            {gettext("Cancel")}
+          </button>
+          <button
+            type="submit"
+            class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-md shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+            disabled={button_disabled}
+          >
+            <%= if @import_processing && !@background_import_active do %>
+              <.icon name="hero-arrow-path" class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" />
+              {gettext("Preparing...")}
+            <% else %>
+              {gettext("Start Import")}
+            <% end %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </.modal>
+  
+<!-- Add/Edit Modal -->
+  <.modal
+    :if={@modal_action in [:new, :edit]}
+    id="speciality-modal"
+    show
+    on_cancel={JS.patch("/backoffice/nomenclature/specialities?page=#{@page_number}")}
+  >
+    <.live_component
+      module={ModalFormComponent}
+      id={
+        if @modal_action == :edit,
+          do: "speciality-form-#{@modal_speciality.id}",
+          else: "speciality-form-new"
+      }
+      title={
+        if @modal_action == :edit, do: gettext("Edit Speciality"), else: gettext("Add Speciality")
+      }
+      subtitle={gettext("Manage specialities.")}
+      item={@modal_speciality}
+      changeset={@modal_changeset}
+      validate_changeset={&SpecialitiesNomenclature.change_speciality/3}
+      save_item={
+        fn
+          _, params when @modal_action == :new ->
+            SpecialitiesNomenclature.create_speciality(params, @current_user)
+
+          item, params when @modal_action == :edit ->
+            SpecialitiesNomenclature.update_speciality(item, params, @current_user)
+        end
+      }
+      current_user={@current_user}
+      phx_close="close_modal"
+    >
+      <:form_fields :let={f}>
+        <%= if @modal_action == :edit do %>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">{gettext("Code")}</label>
+            <p class="mt-1 text-md font-semibold text-gray-900 bg-gray-100 p-2 rounded-md">
+              {@modal_speciality.code}
+            </p>
+
+            <input
+              type="hidden"
+              name={Phoenix.HTML.Form.input_name(f, :code)}
+              id={Phoenix.HTML.Form.input_id(f, :code, "_hidden")}
+              value={Phoenix.HTML.Form.input_value(f, :code) || @modal_speciality.code}
+            />
+          </div>
+        <% else %>
+          <div class="mb-4">
+            <.input
+              field={f[:code]}
+              type="text"
+              label={gettext("Code")}
+              class="mt-1 block w-full"
+            />
+          </div>
+        <% end %>
+
+        <div class="mb-4">
+          <.input field={f[:name]} type="text" label={gettext("Name")} class="mt-1 block w-full" />
+        </div>
+
+        <div class="mb-4">
+          <.input
+            field={f[:valid_from]}
+            type="date"
+            label={gettext("Valid From")}
+            class="mt-1 block w-full"
+          />
+        </div>
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <.button type="submit" class="w-full bg-blue-600 text-white py-2 rounded">
+          {if @modal_action == :edit,
+            do: gettext("Update Speciality"),
+            else: gettext("Add Speciality")}
+        </.button>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

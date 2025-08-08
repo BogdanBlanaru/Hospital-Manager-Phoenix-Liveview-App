@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang={@conn.assigns[:locale] || "en"} class="[scrollbar-gutter:stable]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <.live_title default={gettext("HospitalManager")} suffix={gettext(" · Hospital Manager")}>
+      {assigns[:page_title]}
+    </.live_title>
+    <link phx-track-static rel="stylesheet" href={~p"/assets/app.css"} />
+    <script defer phx-track-static type="text/javascript" src={~p"/assets/app.js"}>
+    </script>
+  </head>
+  <body class="min-h-screen bg-gray-50 flex flex-col">
+    <.site_header current_user={@current_user} locale={@conn.assigns[:locale] || "en"}>
+      <:user_menu_items></:user_menu_items>
+    </.site_header>
+
+    <main class="flex-grow">
+      {@inner_content}
+    </main>
+
+    <.site_footer />
+  </body>
+</html>

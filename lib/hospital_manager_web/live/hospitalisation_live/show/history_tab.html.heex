@@ -1,0 +1,52 @@
+<div>
+  <h3 class="text-lg font-bold text-slate-800 flex items-center mb-6">
+    <.icon name="hero-clock" class="w-6 h-6 mr-3 text-blue-500" /> {gettext(
+      "Clinical History Timeline"
+    )}
+  </h3>
+
+  <div class="flow-root">
+    <ul role="list" class="-mb-8">
+      <%= for {note, index} <- Enum.with_index(@clinical_notes) do %>
+        <li>
+          <div class="relative pb-8">
+            <%= if index != Enum.count(@clinical_notes) - 1 do %>
+              <span
+                class="absolute left-4 top-4 -ml-px h-full w-0.5 bg-gray-200"
+                aria-hidden="true"
+              >
+              </span>
+            <% end %>
+
+            <div class="relative flex space-x-3">
+              <div>
+                <span class="h-8 w-8 rounded-full bg-blue-500 flex items-center justify-center ring-8 ring-white">
+                  <.icon name={note.icon} class="h-5 w-5 text-white" />
+                </span>
+              </div>
+
+              <div class="flex min-w-0 flex-1 justify-between space-x-4 pt-1.5">
+                <div>
+                  <p class="text-sm text-gray-500">
+                    <span class="font-medium text-gray-900">{note.description}</span>
+                    by <span class="font-medium">{note.author}</span>
+                  </p>
+
+                  <p class="mt-1 text-sm text-gray-700 bg-gray-50 p-3 rounded-md border">
+                    {note.notes}
+                  </p>
+                </div>
+
+                <div class="whitespace-nowrap text-right text-sm text-gray-500">
+                  <time datetime={note.occurred_at}>
+                    {Calendar.strftime(note.occurred_at, "%b %d, %I:%M %p")}
+                  </time>
+                </div>
+              </div>
+            </div>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  </div>
+</div>

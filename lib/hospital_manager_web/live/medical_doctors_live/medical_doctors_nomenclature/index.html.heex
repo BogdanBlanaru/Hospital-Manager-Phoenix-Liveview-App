@@ -1,0 +1,203 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <!-- Import Button -->
+      <button
+        type="button"
+        phx-click="show_import_modal"
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+        title={gettext("Import from XML")}
+      >
+        <.icon name="hero-arrow-up-tray" class="w-5 h-5 mr-2" />
+        {gettext("Import")}
+      </button>
+
+      <.link
+        patch={~p"/backoffice/nomenclature/doctors?action=new"}
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        title={gettext("Add a new doctor")}
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
+        {gettext("Add doctor")}
+      </.link>
+    </div>
+  </header>
+  
+<!-- Filter Form + Data Grid -->
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-doctors-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="doctors-grid"
+      rows={@page.entries}
+      columns={@columns}
+      row_id={fn doctor -> "doctor-#{doctor.id}" end}
+      actions={@actions}
+      show_row_number={true}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={[
+        %{
+          field: :search_full_name,
+          label: gettext("Doctor Name"),
+          placeholder: gettext("Filter by name")
+        }
+      ]}
+      on_clear_path={~p"/backoffice/nomenclature/doctors"}
+      on_clear_event="clear_search"
+      page={@page}
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td colspan={length(@columns) + 4} class="px-4 py-10 text-center text-sm text-gray-500">
+            {gettext("No doctors found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+  
+<!-- Import Modal -->
+  <.modal :if={@import_modal} id="import-modal" show on_cancel={JS.push("hide_import_modal")}>
+    <div class="p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-2">
+        {gettext("Import Doctors XML")}
+      </h2>
+
+      <p class="text-sm text-gray-600 mb-4">
+        {gettext(
+          "Upload a valid XML file to import or update doctors. Existing records will be updated."
+        )}
+      </p>
+
+      <% upload_config_name = @upload_ref %>
+      <% upload_config = @uploads[upload_config_name] %>
+
+      <% button_disabled =
+        is_nil(upload_config) ||
+          Enum.empty?(upload_config.entries) ||
+          Map.get(upload_config, :errors, []) != [] ||
+          Enum.any?(upload_config.entries, fn entry ->
+            !entry.valid? || !Enum.empty?(Map.get(entry, :errors, []))
+          end) ||
+          @import_processing ||
+          @background_import_active %>
+
+      <form phx-submit="upload_xml" class="space-y-4">
+        <div>
+          <.live_file_input upload={@uploads[upload_config_name]} phx-change="validate_upload" />
+        </div>
+
+        <%= if upload_config do %>
+          <%= for entry <- upload_config.entries do %>
+            <div class="mt-2">
+              <div class="flex justify-between text-sm font-medium text-gray-700">
+                <span class="truncate pr-2">{entry.client_name}</span>
+                <span>{entry.progress}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                <div class="bg-blue-600 h-2.5 rounded-full" style={"width: #{entry.progress}%"}>
+                </div>
+              </div>
+              <%= for err <- list_upload_errors(@uploads, upload_config_name, entry.ref) do %>
+                <p class="text-red-500 text-xs mt-1">{error_to_string(err)}</p>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+
+        <div class="flex justify-end space-x-2 pt-4">
+          <button
+            type="button"
+            phx-click="hide_import_modal"
+            class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+          >
+            {gettext("Cancel")}
+          </button>
+          <button
+            type="submit"
+            class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-md shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+            disabled={button_disabled}
+          >
+            <%= if @import_processing && !@background_import_active do %>
+              <.icon name="hero-arrow-path" class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" />
+              {gettext("Preparing...")}
+            <% else %>
+              {gettext("Start Import")}
+            <% end %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </.modal>
+  
+<!-- Add/Edit Modal -->
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="doctor-modal"
+    show
+    on_cancel={JS.patch(@patch_return_to)}
+  >
+    <.live_component
+      module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+      id={if @doctor && @doctor.id, do: "doctor-form-#{@doctor.id}", else: "doctor-form-new"}
+      title={@page_title}
+      subtitle={gettext("Manage doctor catalog entries.")}
+      item={@doctor}
+      changeset={@changeset}
+      validate_changeset={&MedicalDoctorsNomenclature.change_doctor/3}
+      save_item={
+        fn item, params ->
+          case @live_action do
+            :new ->
+              HospitalManager.MedicalDoctorsNomenclature.create_doctor(params, @current_user)
+
+            :edit ->
+              HospitalManager.MedicalDoctorsNomenclature.update_doctor(
+                item,
+                params,
+                @current_user
+              )
+          end
+        end
+      }
+      current_user={@current_user}
+    >
+      <:form_fields :let={f}>
+        <.input field={f[:full_name]} type="text" label={gettext("Full Name")} required />
+        <.input field={f[:stencil]} type="text" label={gettext("Stencil")} required />
+        <.input field={f[:valid_from]} type="date" label={gettext("Valid From")} />
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <div class="mt-8 flex justify-end space-x-3">
+          <.button
+            phx-disable-with={gettext("Saving...")}
+            type="submit"
+            class="bg-blue-500 hover:bg-blue-600 text-white"
+          >
+            {if @live_action == :new, do: gettext("Create Doctor"), else: gettext("Save Changes")}
+          </.button>
+          <.link
+            patch={@patch_return_to}
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            {gettext("Cancel")}
+          </.link>
+        </div>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

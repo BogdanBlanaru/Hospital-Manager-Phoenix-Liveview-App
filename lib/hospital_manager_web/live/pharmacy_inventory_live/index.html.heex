@@ -1,0 +1,304 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <.button phx-click="show_add_modal" class="bg-blue-600 hover:bg-blue-700">
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
+        {gettext("Add Item to Inventory")}
+      </.button>
+
+      <.button phx-click="show_manual_add_modal" class="bg-green-600 hover:bg-green-700">
+        <.icon name="hero-pencil-square" class="w-5 h-5 mr-2" />
+        {gettext("Add Manually")}
+      </.button>
+
+      <.button phx-click="show_multiple_add_modal" class="bg-green-600 hover:bg-green-700">
+        <.icon name="hero-arrow-up-on-square-stack" class="w-5 h-5 mr-2" />
+        {gettext("Add Multiple Drugs Manually")}
+      </.button>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-inventory-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="inventory-grid"
+      rows={@inventory_items}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={fn item -> "item-#{item.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters}
+      on_clear_path={~p"/backoffice/pharmacy/inventory"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={length(@columns) + (@show_row_number && 1) + (@actions != [] && 1)}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No inventory items found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <.modal :if={@show_modal} id="inventory-item-modal" show on_cancel={JS.push("hide_modal")}>
+    <%= if @live_action == :new and (@changeset && is_nil(get_field(@changeset, :drug_code))) do %>
+      <div class="p-6">
+        <h2 class="text-xl font-semibold text-gray-800 mb-4">{@modal_title}</h2>
+        <div class="p-4 border rounded-md bg-gray-50 mb-4">
+          <h3 class="font-medium text-gray-700">{gettext("1. Find Drug in Nomenclature")}</h3>
+
+          <form phx-change="search_drug" phx-debounce="300">
+            <input
+              type="text"
+              name="query"
+              class="mt-1 block w-full rounded-lg border-gray-300 text-sm shadow-sm focus:border-blue-500 focus:ring-blue-500"
+              placeholder={gettext("Search by name or code...")}
+              autocomplete="off"
+            />
+          </form>
+
+          <%= if @drug_search_results != [] do %>
+            <ul class="mt-2 border border-gray-300 rounded-md bg-white max-h-60 overflow-y-auto">
+              <%= for drug <- @drug_search_results do %>
+                <li
+                  phx-click="select_drug"
+                  phx-value-id={drug.id}
+                  class="cursor-pointer p-2 hover:bg-blue-100 border-b"
+                >
+                  <div class="font-semibold">{drug.name} ({drug.code})</div>
+                  <div class="text-sm text-gray-600">
+                    {drug.active_substance} - {drug.concentration}
+                  </div>
+                </li>
+              <% end %>
+            </ul>
+          <% end %>
+        </div>
+        <div class="flex justify-end">
+          <.button
+            type="button"
+            phx-click="hide_modal"
+            class="bg-gray-200 hover:bg-gray-300 text-gray-800"
+          >
+            {gettext("Cancel")}
+          </.button>
+        </div>
+      </div>
+    <% else %>
+      <.live_component
+        module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+        id="inventory-item-form-comp"
+        title={@modal_title}
+        subtitle={gettext("Fill in the inventory details.")}
+        item={@inventory_item}
+        changeset={@changeset}
+        validate_changeset={
+          fn item, params, _user ->
+            Pharmacy.change_inventory_item(item, params, @current_user)
+          end
+        }
+        save_item={
+          case @live_action do
+            :new ->
+              fn _, params -> Pharmacy.create_inventory_item(params, @current_user) end
+
+            :new_manual ->
+              fn _, params -> Pharmacy.create_inventory_item(params, @current_user) end
+
+            :edit ->
+              fn item, params -> Pharmacy.update_inventory_item(item, params, @current_user) end
+
+            _ ->
+              fn _, _, _ -> {:error, :invalid_action} end
+          end
+        }
+        current_user={@current_user}
+      >
+        <:form_fields :let={f}>
+          <%= if @live_action == :new_manual do %>
+            <div class="space-y-4">
+              <h3 class="font-medium text-gray-700 pt-4 border-t">
+                {gettext("Manual Entry Details")}
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <.input field={f[:drug_name]} type="text" label={gettext("Name")} required />
+                <.input field={f[:drug_code]} type="text" label={gettext("Code")} required />
+              </div>
+              <.input
+                field={f[:type]}
+                type="select"
+                label={gettext("Type")}
+                options={@type_options}
+                required
+              />
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <.input field={f[:lot_number]} type="text" label={gettext("Lot Number")} />
+                <.input
+                  field={f[:expiration_date]}
+                  type="date"
+                  label={gettext("Expiration Date")}
+                  required
+                />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <.input field={f[:quantity]} type="number" label={gettext("Quantity")} required />
+                <.input
+                  field={f[:unit_price]}
+                  type="number"
+                  step="any"
+                  label={gettext("Unit Price (RON)")}
+                  required
+                />
+                <.input
+                  field={f[:store]}
+                  type="select"
+                  label={gettext("Store")}
+                  options={@store_options}
+                  required
+                />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <.input
+                  field={f[:unit_of_measure]}
+                  type="select"
+                  label={gettext("Unit of Measure")}
+                  options={@uom_options}
+                  required
+                />
+                <.input
+                  field={f[:drug_concentration]}
+                  type="text"
+                  label={gettext("Concentration")}
+                />
+              </div>
+            </div>
+          <% else %>
+            <div class="p-4 border rounded-md bg-green-50 mb-4">
+              <h3 class="font-medium text-gray-700">{gettext("Selected Drug")}</h3>
+              <p class="font-bold text-lg">{Phoenix.HTML.Form.input_value(f, :drug_name)}</p>
+              <p class="text-sm">
+                {gettext("Code")}: {Phoenix.HTML.Form.input_value(f, :drug_code)}
+              </p>
+              <p class="text-sm">
+                {gettext("Concentration")}: {Phoenix.HTML.Form.input_value(f, :drug_concentration)}
+              </p>
+            </div>
+
+            <input
+              type="hidden"
+              name={Phoenix.HTML.Form.input_name(f, :drug_code)}
+              id={Phoenix.HTML.Form.input_id(f, :drug_code)}
+              value={Phoenix.HTML.Form.input_value(f, :drug_code)}
+            />
+            <input
+              type="hidden"
+              name={Phoenix.HTML.Form.input_name(f, :drug_name)}
+              id={Phoenix.HTML.Form.input_id(f, :drug_name)}
+              value={Phoenix.HTML.Form.input_value(f, :drug_name)}
+            />
+            <input
+              type="hidden"
+              name={Phoenix.HTML.Form.input_name(f, :drug_concentration)}
+              id={Phoenix.HTML.Form.input_id(f, :drug_concentration)}
+              value={Phoenix.HTML.Form.input_value(f, :drug_concentration)}
+            />
+
+            <div class="space-y-4">
+              <h3 class="font-medium text-gray-700 pt-4 border-t">
+                {gettext("Inventory Details")}
+              </h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <.input field={f[:lot_number]} type="text" label={gettext("Lot Number")} />
+                <.input
+                  field={f[:expiration_date]}
+                  type="date"
+                  label={gettext("Expiration Date")}
+                  required
+                />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <.input field={f[:quantity]} type="number" label={gettext("Quantity")} required />
+                <.input
+                  field={f[:unit_price]}
+                  type="number"
+                  step="any"
+                  label={gettext("Unit Price (RON)")}
+                  required
+                />
+                <.input
+                  field={f[:store]}
+                  type="select"
+                  label={gettext("Store")}
+                  options={@store_options}
+                  required
+                />
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <.input
+                  field={f[:unit_of_measure]}
+                  type="select"
+                  label={gettext("Unit of Measure")}
+                  options={@uom_options}
+                  required
+                />
+              </div>
+            </div>
+          <% end %>
+        </:form_fields>
+
+        <:form_actions :let={_f}>
+          <div class="flex justify-end space-x-2 pt-6">
+            <.button
+              type="button"
+              phx-click="hide_modal"
+              class="bg-gray-200 hover:bg-gray-300 text-gray-800"
+            >
+              {gettext("Cancel")}
+            </.button>
+            <.button
+              type="submit"
+              class="bg-green-600 hover:bg-green-700"
+              phx-disable-with={gettext("Saving...")}
+            >
+              {gettext("Save Item")}
+            </.button>
+          </div>
+        </:form_actions>
+      </.live_component>
+    <% end %>
+  </.modal>
+  <.live_component
+    module={HospitalManagerWeb.Live.Components.SelectionPopUp}
+    id="selection-popup"
+    show_modal={@show_selection_popup}
+    title={gettext("Select Drugs")}
+    placeholder={gettext("Search drugs...")}
+    selection_mode={:multiple}
+    display_template={fn item -> "#{item.name} (#{item.code})" end}
+    search_function={&HospitalManager.Pharmacy.search_drugs_for_selection/2}
+    target={self()}
+    on_cancel_event="close_popup"
+    selected_items={MapSet.new(@selected_drugs)}
+    empty_message={gettext("No drugs found.")}
+  />
+</div>

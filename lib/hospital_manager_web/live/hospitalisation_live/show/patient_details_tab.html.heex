@@ -1,0 +1,64 @@
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+  <div class="lg:col-span-2 bg-white p-6 rounded-lg border border-gray-200">
+    <h3 class="text-lg font-bold text-slate-800 flex items-center mb-4">
+      <.icon name="hero-identification" class="w-6 h-6 mr-3 text-blue-500" /> {gettext(
+        "Patient Information"
+      )}
+    </h3>
+
+    <dl class="divide-y divide-gray-200">
+      <.detail_item label={gettext("Full Name")}>
+        <span class="font-semibold text-gray-800">
+          {@patient.user.first_name} {@patient.user.last_name}
+        </span>
+      </.detail_item>
+
+      <.detail_item label={gettext("Personal Identification Number (PID)")}>
+        <span class="font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded-md text-sm">
+          {@patient.pid}
+        </span>
+      </.detail_item>
+
+      <.detail_item label={gettext("Date of Birth")}>
+        {Calendar.strftime(@patient.birth_date, "%B %d, %Y")}
+      </.detail_item>
+
+      <.detail_item label={gettext("Gender")}>
+        {case @patient.gender do
+          "M" -> gettext("Male")
+          "F" -> gettext("Female")
+          _ -> gettext("Not specified")
+        end}
+      </.detail_item>
+
+      <.detail_item label={gettext("Address")}>
+        {@patient.address || "-"} <br />
+        <span class="text-gray-600">
+          {@patient.city.name}, {@patient.county.name}
+        </span>
+      </.detail_item>
+
+      <.detail_item label={gettext("Phone")}>
+        {@patient.phone || "-"}
+      </.detail_item>
+    </dl>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg border border-gray-200">
+    <h3 class="text-lg font-bold text-slate-800 flex items-center mb-4">
+      <.icon name="hero-shield-check" class="w-6 h-6 mr-3 text-green-500" /> {gettext("Insurance")}
+    </h3>
+
+    <dl class="divide-y divide-gray-200">
+      <.detail_item label={gettext("Insurance House")}>
+        {@patient.insurance_house.name}
+      </.detail_item>
+
+      <.detail_item label={gettext("CID Number")}>
+        <span class="font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded-md text-sm">
+          {@patient.cid || "N/A"}
+        </span>
+      </.detail_item>
+    </dl>
+  </div>
+</div>

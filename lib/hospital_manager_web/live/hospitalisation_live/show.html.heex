@@ -1,0 +1,598 @@
+<div
+  id={"hospitalisation-show-#{LiveViewHelpers.encrypt_id(@hospitalisation.id)}"}
+  class="px-4 sm:px-6 lg:px-8 py-8 w-full max-w-7xl mx-auto"
+>
+  <div class="mb-8 animate-fade-in-up">
+    <div class="mb-4">
+      <.link
+        navigate={~p"/backoffice/hospitalisations"}
+        class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors duration-200"
+      >
+        <.icon name="hero-arrow-left" class="w-4 h-4 mr-2" />
+        {gettext("Back to Hospitalisations")}
+      </.link>
+    </div>
+
+    <h1 class="text-3xl md:text-4xl text-slate-800 font-bold">
+      {gettext("Hospitalisation:")}
+      <span class="text-blue-600">#{@hospitalisation.number}</span>
+    </h1>
+
+    <p class="text-slate-500 mt-1">
+      {gettext("Patient:")}
+      <span class="font-semibold text-slate-600">
+        {@hospitalisation.patient.user.first_name} {@hospitalisation.patient.user.last_name}
+      </span>
+      <span class="text-slate-300 mx-2">|</span>
+      {gettext("Admitted on:")}
+      <span class="font-semibold text-slate-600">
+        {Calendar.strftime(@hospitalisation.admission_date, "%B %d, %Y")}
+      </span>
+      <span class="text-slate-300 mx-2">|</span>
+      {gettext("Type:")}
+      <span class={"inline-flex items-center px-2 py-1 rounded-full text-xs font-medium #{
+        if @hospitalisation.type == :day,
+          do: "bg-blue-100 text-blue-800",
+          else: "bg-green-100 text-green-800"
+      }"}>
+        {if @hospitalisation.type == :day, do: gettext("Day"), else: gettext("Continuous")}
+      </span>
+    </p>
+  </div>
+
+  <div :if={@hospitalisation} class="animate-fade-in-up animation-delay-200">
+    <.tabs active_tab={@active_tab} on_change="change_tab">
+      <:tab id={:overview}>
+        <.icon name="hero-information-circle" class="w-5 h-5" />
+        {gettext("Overview")}
+      </:tab>
+
+      <:tab id={:patient_details}>
+        <.icon name="hero-user-circle" class="w-5 h-5" />
+        {gettext("Patient Details")}
+      </:tab>
+
+      <:tab id={:diagnoses}>
+        <.icon name="hero-clipboard-document-list" class="w-5 h-5" />
+        {gettext("Diagnoses")}
+      </:tab>
+
+      <:tab id={:treatment}>
+        <.icon name="hero-beaker" class="w-5 h-5" />
+        {gettext("Treatment & Drugs")}
+      </:tab>
+
+      <:tab id={:history}>
+        <.icon name="hero-clock" class="w-5 h-5" />
+        {gettext("Clinical History")}
+      </:tab>
+
+      <:tab id={:medication_logs}>
+        <.icon name="hero-archive-box" class="w-5 h-5" />
+        {gettext("Medication Logs")}
+      </:tab>
+
+      <:tab id={:lab_tests}>
+        <.icon name="hero-beaker" class="w-5 h-5" />
+        {gettext("Lab Tests")}
+      </:tab>
+
+      <:content>
+        <div class="transition-all duration-300 ease-in-out">
+          <%= case @active_tab do %>
+            <% :diagnoses -> %>
+              <.live_component
+                module={HospitalManagerWeb.HospitalisationLive.Show.DiagnosesTab}
+                id={@diagnoses_tab_id}
+                hospitalisation={@hospitalisation}
+                current_user={@current_user}
+                patch_return_to={@patch_return_to}
+              />
+            <% :medication_logs -> %>
+              <.live_component
+                module={HospitalManagerWeb.HospitalisationLive.Show.MedicationLogsTab}
+                id={@medication_logs_tab_id}
+                hospitalisation={@hospitalisation}
+                current_user={@current_user}
+                patch_return_to={@patch_return_to}
+              />
+            <% :lab_tests -> %>
+              <.live_component
+                module={HospitalManagerWeb.HospitalisationLive.Show.LabTestsTab}
+                id={@lab_tests_tab_id}
+                hospitalisation={@hospitalisation}
+                current_user={@current_user}
+                patch_return_to={@patch_return_to}
+              />
+            <% :overview -> %>
+              <.live_component
+                module={HospitalManagerWeb.HospitalisationLive.Show.OverviewTab}
+                id="overview-tab"
+                hospitalisation={@hospitalisation}
+              />
+            <% :patient_details -> %>
+              <.live_component
+                module={HospitalManagerWeb.HospitalisationLive.Show.PatientDetailsTab}
+                id="patient-details-tab"
+                patient={@hospitalisation.patient}
+              />
+            <% :treatment -> %>
+              <.live_component
+                module={HospitalManagerWeb.HospitalisationLive.Show.TreatmentTab}
+                id="treatment-tab"
+                prescribed_drugs={@prescribed_drugs}
+              />
+            <% :history -> %>
+              <.live_component
+                module={HospitalManagerWeb.HospitalisationLive.Show.HistoryTab}
+                id="history-tab"
+                clinical_notes={@clinical_notes}
+              />
+          <% end %>
+        </div>
+      </:content>
+    </.tabs>
+  </div>
+
+  <.modal :if={@show_modal} id="modal" show>
+    <div phx-click-away="close_modal" id="modal-wrapper" phx-target="#modal-wrapper">
+      <%= if @modal_type == :log_form do %>
+        <.simple_form :let={f} for={@changeset} phx-submit="save_log">
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-slate-800 mb-4">{@modal_title}</h3>
+
+            <.input
+              field={f[:type]}
+              type="select"
+              label={gettext("Type")}
+              options={SelectOptions.translated_medication_log_type_options()}
+              required
+            />
+            <.input
+              field={f[:status]}
+              type="select"
+              label={gettext("Status")}
+              options={SelectOptions.translated_medication_log_status_options()}
+              required
+            />
+            <div class="flex justify-end gap-3 w-full mt-6">
+              <.button type="button" phx-click="close_modal">
+                {gettext("Cancel")}
+              </.button>
+              <.button
+                type="submit"
+                phx-disable-with={gettext("Saving...")}
+                class="bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                {gettext("Save")}
+              </.button>
+            </div>
+          </div>
+        </.simple_form>
+      <% end %>
+
+      <%= if @modal_type == :diagnosis_form do %>
+        <.simple_form
+          :let={f}
+          for={@changeset}
+          as={:hospitalisation_diagnosis}
+          phx-submit="save_diagnosis"
+          phx-change="validate_diagnosis"
+        >
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-slate-800 mb-4">{@modal_title}</h3>
+
+            <div class="mb-4">
+              <div class="flex bg-gray-100 rounded-lg p-1 w-full">
+                <button
+                  type="button"
+                  phx-click="toggle_diagnosis_input_mode"
+                  phx-value-mode="existing"
+                  class={"w-1/2 px-3 py-1.5 text-sm font-medium rounded-md transition-colors duration-200 #{if @diagnosis_input_mode == :existing, do: "bg-white text-blue-600 shadow-sm", else: "text-gray-600 hover:text-gray-900"}"}
+                >
+                  {gettext("Select Existing")}
+                </button>
+                <button
+                  type="button"
+                  phx-click="toggle_diagnosis_input_mode"
+                  phx-value-mode="custom"
+                  class={"w-1/2 px-3 py-1.5 text-sm font-medium rounded-md transition-colors duration-200 #{if @diagnosis_input_mode == :custom, do: "bg-white text-blue-600 shadow-sm", else: "text-gray-600 hover:text-gray-900"}"}
+                >
+                  {gettext("Enter Custom")}
+                </button>
+              </div>
+            </div>
+
+            <.input
+              field={f[:diagnosis_type]}
+              type="select"
+              label={gettext("Diagnosis Type")}
+              options={SelectOptions.translated_diagnosis_type_options()}
+              required
+            />
+
+            <div :if={@diagnosis_input_mode == :existing} class="mt-4">
+              <div class="space-y-1 relative">
+                <.label for="diagnosis_search">{gettext("Diagnosis")}</.label>
+                <div class="flex items-center gap-2">
+                  <input
+                    id="diagnosis_search"
+                    type="text"
+                    class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm bg-white"
+                    value={
+                      if @selected_diagnosis_id,
+                        do: get_selected_diagnosis_display(@selected_diagnosis_id),
+                        else: ""
+                    }
+                    readonly
+                    placeholder={gettext("Select diagnosis...")}
+                  />
+                  <button
+                    type="button"
+                    phx-click="open_diagnosis_popup"
+                    class="inline-flex items-center px-2 py-1 border border-gray-300 rounded-md bg-white hover:bg-gray-100 focus:outline-none"
+                  >
+                    <.icon name="hero-magnifying-glass" class="w-4 h-4" />
+                  </button>
+                </div>
+                <input
+                  type="hidden"
+                  name="hospitalisation_diagnosis[diagnosis_id]"
+                  value={@selected_diagnosis_id}
+                />
+              </div>
+            </div>
+
+            <div :if={@diagnosis_input_mode == :custom} class="mt-4 space-y-4">
+              <.input
+                field={f[:custom_code]}
+                type="text"
+                label={gettext("Custom Code")}
+                placeholder={gettext("e.g., M47.20")}
+              />
+
+              <.input
+                field={f[:custom_name]}
+                type="text"
+                label={gettext("Custom Name")}
+                placeholder={gettext("Enter diagnosis name...")}
+              />
+            </div>
+
+            <div class="mt-4">
+              <.input
+                field={f[:notes]}
+                type="textarea"
+                label={gettext("Notes")}
+                placeholder={gettext("Additional notes...")}
+              />
+            </div>
+
+            <div class="flex justify-end gap-3 w-full mt-6">
+              <.button type="button" phx-click="close_modal">
+                {gettext("Cancel")}
+              </.button>
+              <.button
+                type="submit"
+                phx-disable-with={gettext("Saving...")}
+                class="bg-green-600 hover:bg-green-700 text-white"
+              >
+                {gettext("Save")}
+              </.button>
+            </div>
+          </div>
+        </.simple_form>
+
+        <%!-- The popup container is now inside the click-away element --%>
+        <div id="diagnosis-popup-selection-modal-container">
+          <.live_component
+            :if={@show_diagnosis_popup}
+            module={HospitalManagerWeb.Live.Components.SelectionPopUp}
+            id="diagnosis-selection-popup"
+            show_modal={@show_diagnosis_popup}
+            title={gettext("Select Diagnosis")}
+            selection_mode={:single}
+            search_function={
+              &HospitalManager.HospitalisationDiagnoses.search_diagnoses_for_selection/2
+            }
+            display_template={fn item -> "#{item.code} - #{item.name}" end}
+            on_cancel_event="close_diagnosis_popup"
+            target={self()}
+          />
+        </div>
+      <% end %>
+
+      <%= if @modal_type == :edit_log_item do %>
+        <.simple_form
+          :let={f}
+          for={@changeset}
+          as={:medication_log_item}
+          phx-submit="update_log_item"
+        >
+          <div class="p-6">
+            <h3 class="text-xl font-bold text-slate-800 mb-4">{@modal_title}</h3>
+            <p class="mb-4 text-gray-600">
+              {gettext("Editing drug:")}
+              <strong class="text-gray-800">
+                {@selected_log_item_for_modal.pharmacy_item.drug_name}
+              </strong>
+            </p>
+
+            <.input
+              field={f[:requested_quantity]}
+              type="number"
+              label={gettext("Requested Quantity")}
+              required
+            />
+            <.input field={f[:issued_quantity]} type="number" label={gettext("Issued Quantity")} />
+            <.input field={f[:notes]} type="textarea" label={gettext("Notes")} />
+
+            <div class="flex justify-end gap-3 w-full mt-6">
+              <.button type="button" phx-click="close_modal">
+                {gettext("Cancel")}
+              </.button>
+              <.button
+                type="submit"
+                phx-disable-with={gettext("Saving...")}
+                class="bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                {gettext("Save Changes")}
+              </.button>
+            </div>
+          </div>
+        </.simple_form>
+      <% end %>
+
+      <%= if @modal_type == :add_drug do %>
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-800 mb-4">{@modal_title}</h3>
+          <.simple_form :let={f} for={%{}} as={:search} phx-change="search_pharmacy">
+            <.input
+              field={f[:query]}
+              type="search"
+              value={@search_query}
+              placeholder={gettext("Search by drug name...")}
+            />
+          </.simple_form>
+
+          <ul class="mt-4 border rounded-md max-h-72 overflow-y-auto">
+            <%= for item <- @pharmacy_items do %>
+              <li
+                class={"p-3 cursor-pointer hover:bg-blue-50 #{if @selected_pharmacy_item_id == item.id, do: "bg-blue-100"}"}
+                phx-click="select_pharmacy_item"
+                phx-value-id={item.id}
+              >
+                <span>
+                  {item.drug_name} ({item.drug_concentration}) - Stock: {item.quantity}
+                </span>
+              </li>
+            <% end %>
+          </ul>
+
+          <%= if @selected_pharmacy_item_id do %>
+            <.simple_form for={%{}} as={:item} phx-submit="save_log_item">
+              <input
+                type="hidden"
+                name="item[pharmacy_item_id]"
+                value={@selected_pharmacy_item_id}
+              />
+              <.input
+                name="item[requested_quantity]"
+                type="number"
+                label={gettext("Quantity")}
+                value={@quantity_to_add}
+                required
+              />
+              <div class="flex justify-end gap-3 w-full mt-6">
+                <.button type="button" phx-click="close_modal">
+                  {gettext("Cancel")}
+                </.button>
+                <.button
+                  type="submit"
+                  phx-disable-with={gettext("Adding...")}
+                  class="bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  {gettext("Add to Log")}
+                </.button>
+              </div>
+            </.simple_form>
+          <% end %>
+        </div>
+      <% end %>
+    </div>
+
+    <%= if @modal_type == :test_form do %>
+      <.simple_form :let={f} for={@changeset} phx-submit="save_test">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-800 mb-4">{@modal_title}</h3>
+
+          <.input
+            field={f[:contract]}
+            type="select"
+            label={gettext("Contract")}
+            options={SelectOptions.translated_lab_test_contract_options()}
+            required
+          />
+          <.input
+            field={f[:packet_name]}
+            type="text"
+            label={gettext("Package Name")}
+            placeholder={gettext("Optional package name...")}
+          />
+
+          <div class="flex justify-end gap-3 w-full mt-6">
+            <.button type="button" phx-click="close_modal">
+              {gettext("Cancel")}
+            </.button>
+            <.button
+              type="submit"
+              phx-disable-with={gettext("Saving...")}
+              class="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              {gettext("Save")}
+            </.button>
+          </div>
+        </div>
+      </.simple_form>
+    <% end %>
+
+    <%= if @modal_type == :edit_test_item do %>
+      <.simple_form :let={f} for={@changeset} as={:lab_test_item} phx-submit="update_test_item">
+        <div class="p-6">
+          <h3 class="text-xl font-bold text-slate-800 mb-4">{@modal_title}</h3>
+          <p class="mb-4 text-gray-600">
+            {gettext("Editing procedure:")}
+            <strong class="text-gray-800">
+              {@selected_test_item_for_modal.laboratory_service.name}
+            </strong>
+          </p>
+
+          <.input field={f[:price]} type="number" step="0.01" label={gettext("Price")} required />
+          <.input field={f[:result]} type="text" label={gettext("Result")} />
+          <.input field={f[:reference_values]} type="text" label={gettext("Reference Values")} />
+          <.input field={f[:notes]} type="textarea" label={gettext("Notes")} />
+
+          <div class="flex justify-end gap-3 w-full mt-6">
+            <.button type="button" phx-click="close_modal">
+              {gettext("Cancel")}
+            </.button>
+            <.button
+              type="submit"
+              phx-disable-with={gettext("Saving...")}
+              class="bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              {gettext("Save Changes")}
+            </.button>
+          </div>
+        </div>
+      </.simple_form>
+    <% end %>
+
+    <%= if @modal_type == :add_service do %>
+      <div class="p-6">
+        <h3 class="text-xl font-bold text-slate-800 mb-4">{@modal_title}</h3>
+        
+<!-- Package Selection -->
+        <div class="mb-4">
+          <label class="block text-sm font-medium text-gray-700 mb-2">
+            {gettext("Select Option:")}
+          </label>
+          <div class="space-y-2">
+            <label class="flex items-center">
+              <input
+                type="radio"
+                name="add_type"
+                value="package"
+                phx-click="select_add_type"
+                phx-value-type="package"
+                class="mr-2"
+                checked={@add_type == "package"}
+              />
+              {gettext("Add Package")}
+            </label>
+            <label class="flex items-center">
+              <input
+                type="radio"
+                name="add_type"
+                value="individual"
+                phx-click="select_add_type"
+                phx-value-type="individual"
+                class="mr-2"
+                checked={@add_type == "individual"}
+              />
+              {gettext("Add Individual Procedure")}
+            </label>
+          </div>
+        </div>
+
+        <%= if @add_type == "package" do %>
+          <!-- Package Selection Dropdown -->
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700 mb-2">
+              {gettext("Package:")}
+            </label>
+            <select
+              class="w-full bg-white border border-gray-300 rounded-md px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
+              phx-change="select_package"
+            >
+              <option value="">{gettext("Select package...")}</option>
+              <%= for {label, value} <- SelectOptions.translated_lab_test_package_options() do %>
+                <option value={value}>{label}</option>
+              <% end %>
+            </select>
+          </div>
+
+          <%= if @selected_package do %>
+            <div class="flex justify-end gap-3 w-full mt-6">
+              <.button type="button" phx-click="close_modal">
+                {gettext("Cancel")}
+              </.button>
+              <.button
+                type="button"
+                phx-click="save_package"
+                phx-disable-with={gettext("Adding...")}
+                class="bg-blue-600 hover:bg-blue-700 text-white"
+              >
+                {gettext("Add Package")}
+              </.button>
+            </div>
+          <% end %>
+        <% else %>
+          <!-- Individual Service Selection -->
+          <.simple_form :let={f} for={%{}} as={:search} phx-change="search_laboratory_services">
+            <.input
+              field={f[:query]}
+              type="search"
+              value={@services_search_query}
+              placeholder={gettext("Search by service name...")}
+            />
+          </.simple_form>
+
+          <ul class="mt-4 border rounded-md max-h-72 overflow-y-auto">
+            <%= for service <- @laboratory_services do %>
+              <li
+                class={"p-3 cursor-pointer hover:bg-blue-50 #{if @selected_service_id == service.id, do: "bg-blue-100"}"}
+                phx-click="select_service"
+                phx-value-id={service.id}
+              >
+                <span>
+                  {service.name} ({service.code})
+                </span>
+              </li>
+            <% end %>
+          </ul>
+
+          <%= if @selected_service_id do %>
+            <.simple_form for={%{}} as={:item} phx-submit="save_test_item">
+              <input
+                type="hidden"
+                name="item[laboratory_service_id]"
+                value={@selected_service_id}
+              />
+              <.input
+                name="item[price]"
+                type="number"
+                step="0.01"
+                label={gettext("Price")}
+                value=""
+                required
+              />
+              <div class="flex justify-end gap-3 w-full mt-6">
+                <.button type="button" phx-click="close_modal">
+                  {gettext("Cancel")}
+                </.button>
+                <.button
+                  type="submit"
+                  phx-disable-with={gettext("Adding...")}
+                  class="bg-blue-600 hover:bg-blue-700 text-white"
+                >
+                  {gettext("Add to Test")}
+                </.button>
+              </div>
+            </.simple_form>
+          <% end %>
+        <% end %>
+      </div>
+    <% end %>
+  </.modal>
+</div>

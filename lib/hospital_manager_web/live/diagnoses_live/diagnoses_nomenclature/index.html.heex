@@ -1,0 +1,286 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {gettext("Diagnoses Nomenclature")}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <!-- Import Button -->
+      <button
+        type="button"
+        phx-click="show_import_modal"
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+        title={gettext("Import from XML")}
+      >
+        <.icon name="hero-arrow-up-tray" class="w-5 h-5 mr-2" /> {gettext("Import")}
+      </button>
+
+      <.link
+        patch={
+          ~p"/backoffice/nomenclature/diagnoses?#{Map.merge(@query_params, %{"action" => "new"})}"
+        }
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        title={gettext("Add a new diagnosis")}
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Diagnosis")}
+      </.link>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={_f}
+    for={@search_form}
+    id={@search_form.id || "search-diagnoses-form"}
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="diagnoses-grid"
+      rows={@rows}
+      columns={@columns}
+      page={@page}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={@search_form}
+      filters={@filters_config}
+      on_clear_path={~p"/backoffice/nomenclature/diagnoses"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+      actions={@actions}
+      row_id={@row_id}
+      show_row_number={@show_row_number}
+    >
+      <:empty>
+        <tr>
+          <td colspan="10" class="text-center p-4">
+            {gettext("No diagnoses found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <.modal :if={@import_modal} id="import-modal" show on_cancel={JS.push("hide_import_modal")}>
+    <div class="p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-2">
+        {gettext("Import Diagnoses XML")}
+      </h2>
+
+      <p class="text-sm text-gray-600 mb-4">
+        {gettext(
+          "Upload a valid XML file to import or update diagnoses. Existing records will be updated."
+        )}
+      </p>
+      <% upload_config_name = @upload_ref %>
+      <% upload_config = @uploads[upload_config_name] %>
+      <% button_disabled =
+        is_nil(upload_config) ||
+          Enum.empty?(upload_config.entries) ||
+          Map.get(upload_config, :errors, []) != [] ||
+          Enum.any?(upload_config.entries, fn entry ->
+            !entry.valid? || !Enum.empty?(Map.get(entry, :errors, []))
+          end) ||
+          @import_processing ||
+          @background_import_active %>
+      <form phx-submit="upload_xml" class="space-y-4">
+        <div>
+          <.live_file_input upload={@uploads[upload_config_name]} phx-change="validate_upload" />
+        </div>
+
+        <%= if upload_config do %>
+          <%= for entry <- upload_config.entries do %>
+            <div class="mt-2">
+              <div class="flex justify-between text-sm font-medium text-gray-700">
+                <span class="truncate pr-2">{entry.client_name}</span>
+                <span>{entry.progress}%</span>
+              </div>
+
+              <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                <div class="bg-blue-600 h-2.5 rounded-full" style={"width: #{entry.progress}%"}>
+                </div>
+              </div>
+
+              <%= for error <- list_upload_errors(@uploads, upload_config_name, entry.ref) do %>
+                <div class="mt-1 text-sm text-red-600">
+                  {error_to_string(error)}
+                </div>
+              <% end %>
+
+              <button
+                type="button"
+                phx-click="cancel_upload"
+                phx-value-ref={entry.ref}
+                aria-label="Cancel upload"
+                class="absolute top-1 -right-4 text-gray-500 hover:text-gray-700"
+              >
+                <.icon name="hero-x-mark-solid" class="w-4 h-4" />
+              </button>
+            </div>
+          <% end %>
+        <% end %>
+
+        <div class="mt-4 flex justify-end">
+          <button
+            type="button"
+            phx-click="hide_import_modal"
+            class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-gray-700 bg-gray-100 hover:bg-gray-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400"
+          >
+            {gettext("Cancel")}
+          </button>
+
+          <button
+            type="submit"
+            disabled={button_disabled}
+            class={"ml-3 inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white #{
+              if button_disabled,
+                do: "bg-green-300 cursor-not-allowed",
+                else: "bg-green-600 hover:bg-green-700"
+            } focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"}
+          >
+            <%= if @import_processing && !@background_import_active do %>
+              <.icon name="hero-arrow-path" class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" />
+              {gettext("Preparing...")}
+            <% else %>
+              {gettext("Start Import")}
+            <% end %>
+          </button>
+        </div>
+      </form>
+
+      <div
+        :if={@background_import_active}
+        class="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-md"
+      >
+        <div class="flex items-center">
+          <div class="flex-shrink-0">
+            <.icon name="hero-clock" class="h-5 w-5 text-yellow-600" />
+          </div>
+
+          <div class="ml-3">
+            <h3 class="text-sm font-medium text-yellow-800">
+              {gettext("Import in progress")}
+            </h3>
+
+            <div class="mt-2 text-sm text-yellow-700">
+              <p>
+                {gettext(
+                  "Your file is being processed in the background. You can continue using the application while the import completes."
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </.modal>
+
+  <.modal
+    :if={@modal_action}
+    id="diagnosis-modal"
+    show
+    on_cancel={
+      JS.patch(
+        ~p"/backoffice/nomenclature/diagnoses?#{Map.drop(@query_params, ["action", "id"])}"
+      )
+    }
+  >
+    <.live_component
+      module={ModalFormComponent}
+      id="diagnosis-form"
+      title={
+        if @modal_action == :new, do: gettext("New Diagnosis"), else: gettext("Edit Diagnosis")
+      }
+      subtitle={gettext("Enter diagnosis details below")}
+      item={@modal_diagnosis}
+      changeset={@modal_changeset}
+      validate_changeset={&DiagnosesNomenclature.change_diagnosis/3}
+      save_item={
+        fn
+          _, params when @modal_action == :new ->
+            DiagnosesNomenclature.create_diagnosis(params, @current_user)
+
+          item, params when @modal_action == :edit ->
+            DiagnosesNomenclature.update_diagnosis(item, params, @current_user)
+        end
+      }
+      current_user={@current_user}
+    >
+      <:form_fields :let={f}>
+        <%= if @modal_action == :edit do %>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-gray-700">{gettext("Code")}</label>
+            <p class="mt-1 text-md font-semibold text-gray-900 bg-gray-100 p-2 rounded-md">
+              {@modal_diagnosis.code}
+            </p>
+
+            <input
+              type="hidden"
+              name={Phoenix.HTML.Form.input_name(f, :code)}
+              id={Phoenix.HTML.Form.input_id(f, :code, "_hidden")}
+              value={Phoenix.HTML.Form.input_value(f, :code) || @modal_diagnosis.code}
+            />
+          </div>
+        <% else %>
+          <div class="mb-4">
+            <.input
+              type="text"
+              field={f[:code]}
+              label={gettext("Code")}
+              placeholder="e.g., 21_210_Z96.5"
+              required
+            />
+          </div>
+        <% end %>
+
+        <div class="mb-4">
+          <.input
+            type="text"
+            field={f[:name]}
+            label={gettext("Name")}
+            placeholder={gettext("Diagnosis name")}
+            required
+          />
+        </div>
+
+        <div class="mb-4">
+          <.input
+            type="number"
+            field={f[:entity_level]}
+            label={gettext("Entity Level")}
+            placeholder={gettext("Entity Level")}
+          />
+        </div>
+
+        <div class="mb-4">
+          <.input
+            type="text"
+            field={f[:parent_code]}
+            label={gettext("Parent Code")}
+            placeholder="e.g., 21_210"
+          />
+        </div>
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <div class="flex justify-end space-x-3">
+          <.link
+            patch={
+              ~p"/backoffice/nomenclature/diagnoses?#{Map.drop(@query_params, ["action", "id"])}"
+            }
+            class="px-4 py-2 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-800"
+          >
+            {gettext("Cancel")}
+          </.link>
+
+          <.button type="submit" phx-disable-with={gettext("Saving...")}>
+            {if @modal_action == :new,
+              do: gettext("Create Diagnosis"),
+              else: gettext("Save Changes")}
+          </.button>
+        </div>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

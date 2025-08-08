@@ -1,0 +1,167 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <.link
+        patch={~p"/backoffice/suppliers?#{Map.merge(@query_params, %{action: "new"})}"}
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Supplier")}
+      </.link>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-suppliers-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="suppliers-grid"
+      rows={@suppliers}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={fn s -> "s-#{s.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters}
+      on_clear_path={~p"/backoffice/suppliers"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={length(@columns) + (@show_row_number && 1) + (@actions != [] && 1)}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No suppliers found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="supplier-modal"
+    show
+    on_cancel={JS.patch(@patch_return_to)}
+  >
+    <.live_component
+      module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+      id={if @supplier && @supplier.id, do: "s-form-#{@supplier.id}", else: "s-form-new"}
+      title={@page_title}
+      subtitle={gettext("Manage supplier entries")}
+      item={@supplier}
+      changeset={@changeset}
+      validate_changeset={&Suppliers.change_supplier/3}
+      save_item={
+        case @live_action do
+          :new ->
+            fn _, params -> Suppliers.create_supplier(params, @current_user) end
+
+          :edit ->
+            fn item, params -> Suppliers.update_supplier(item, params, @current_user) end
+        end
+      }
+      current_user={@current_user}
+    >
+      <:form_fields :let={f}>
+        <!-- CUI Lookup Section -->
+        <div
+          :if={@live_action == :new}
+          class="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-200"
+          id="cui-lookup-section"
+          phx-hook="CUILookup"
+        >
+          <h3 class="text-sm font-medium text-blue-900 mb-3">
+            {gettext("Romanian Company Lookup")}
+          </h3>
+          <p class="text-xs text-blue-700 mb-3">
+            {gettext("Enter a Romanian CUI to automatically retrieve company information")}
+          </p>
+
+          <div class="flex items-center space-x-3">
+            <div class="flex-1">
+              <input
+                id="cui-input-field"
+                type="text"
+                placeholder={gettext("Enter CUI (e.g., 14837428)")}
+                class="block w-full text-sm border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500"
+                disabled={@cui_loading}
+              />
+            </div>
+            <button
+              type="button"
+              id="cui-lookup-button"
+              phx-click="cui_lookup_direct"
+              phx-value-cui=""
+              class="inline-flex items-center px-3 py-2 text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 disabled:opacity-50"
+              disabled={@cui_loading}
+            >
+              <span :if={!@cui_loading}>
+                {gettext("Lookup")}
+              </span>
+              <span :if={@cui_loading}>
+                {gettext("Loading...")}
+              </span>
+            </button>
+          </div>
+          
+<!-- Status Messages -->
+          <div
+            :if={@api_data}
+            class="mt-3 p-2 bg-green-50 border border-green-200 rounded text-sm text-green-800"
+          >
+            {gettext("Company found: %{name}", name: @api_data["name"])}
+          </div>
+
+          <div
+            :if={@cui_error}
+            class="mt-3 p-2 bg-red-50 border border-red-200 rounded text-sm text-red-800"
+          >
+            {@cui_error}
+          </div>
+        </div>
+        
+<!-- Form Fields -->
+        <.input field={f[:name]} type="text" label={gettext("Name")} required />
+        <.input field={f[:tin]} type="text" label={gettext("TIN")} required />
+        <.input field={f[:address]} type="textarea" label={gettext("Address")} />
+        <.input field={f[:phone]} type="text" label={gettext("Phone")} />
+        <.input field={f[:email]} type="email" label={gettext("Email")} />
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <div class="mt-8 flex justify-end space-x-3">
+          <.button
+            phx-disable-with="Saving..."
+            type="submit"
+            class="bg-blue-500 hover:bg-blue-600 text-white"
+            disabled={@cui_loading}
+          >
+            {gettext("Save Changes")}
+          </.button>
+
+          <.link
+            patch={@patch_return_to}
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            {gettext("Cancel")}
+          </.link>
+        </div>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

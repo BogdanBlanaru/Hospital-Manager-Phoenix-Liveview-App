@@ -1,0 +1,266 @@
+<div id="hospitalisations-index">
+  <.header>
+    {gettext("Hospitalisations")}
+    <:subtitle>{gettext("Manage patient hospitalisations.")}</:subtitle>
+  </.header>
+
+  <div class="mb-4">
+    <.button phx-click="new">
+      <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Hospitalisation")}
+    </.button>
+  </div>
+
+  <.simple_form :let={_f} for={@search_form} phx-change="search" id="search-hospitalisations-form">
+    <.data_grid
+      id="hospitalisations-grid"
+      rows={@hospitalisations}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={fn hosp -> "hospitalisation-#{hosp.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={@search_form}
+      filters={@filters_config}
+      on_clear_path={@on_clear_path}
+      on_clear_event={@on_clear_event}
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={
+              length(@columns) + if(@show_row_number, do: 1, else: 0) +
+                if @actions != [], do: 1, else: 0
+            }
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No hospitalisations found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <div id="hospitalisation-modal-container">
+    <.modal :if={@show_modal} id="hospitalisation-modal" show>
+      <div id="modal-wrapper">
+        <div phx-click-away="close_modal" id="modal-a" phx-target="#modal-a">
+          <.form
+            for={@changeset}
+            as={:item}
+            phx-submit="save_modal"
+            phx-change="validate_modal"
+            phx-target="#hospitalisations-index"
+          >
+            <.live_component
+              module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+              id="hospitalisation-form-component"
+              title={@modal_title}
+              subtitle={gettext("Complete the details for the new hospitalisation.")}
+              modal_item={%HospitalManager.Hospitalisations.Hospitalisation{}}
+              changeset={@changeset}
+              modal_action={@live_action || :new}
+              validate_changeset={&HospitalManager.Hospitalisations.change_hospitalisation/3}
+              current_user={@current_user}
+              parent={self()}
+            >
+              <:form_fields :let={f}>
+                <div class="space-y-1 relative">
+                  <.label for="patient_search">{gettext("Patient")}</.label>
+                  <div class="flex items-center gap-2">
+                    <input
+                      id="patient_search"
+                      type="text"
+                      class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm bg-white"
+                      value={@selected_patient_name || ""}
+                      readonly
+                      placeholder={gettext("Select patient...")}
+                    />
+                    <button
+                      type="button"
+                      phx-click="open_patient_pop_up"
+                      class="inline-flex items-center px-2 py-1 border border-gray-300 rounded-md bg-white hover:bg-gray-100 focus:outline-none"
+                    >
+                      <.icon name="hero-magnifying-glass" class="w-4 h-4" />
+                    </button>
+                  </div>
+                  <%= if error = error_for_field(@changeset, :patient_id) do %>
+                    <p class="phx-no-feedback:hidden text-sm text-red-600">
+                      {error}
+                    </p>
+                  <% end %>
+                  <input
+                    type="hidden"
+                    name="item[patient_id]"
+                    value={Phoenix.HTML.Form.input_value(f, :patient_id)}
+                  />
+                </div>
+
+                <div class="space-y-1 relative">
+                  <.label for="doctor_search">{gettext("Doctor")}</.label>
+                  <div class="flex items-center gap-2">
+                    <input
+                      id="doctor_search"
+                      type="text"
+                      class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm bg-white"
+                      value={@selected_doctor_name || ""}
+                      readonly
+                      placeholder={gettext("Select doctor...")}
+                    />
+                    <button
+                      type="button"
+                      phx-click="open_doctor_pop_up"
+                      class="inline-flex items-center px-2 py-1 border border-gray-300 rounded-md bg-white hover:bg-gray-100 focus:outline-none"
+                    >
+                      <.icon name="hero-magnifying-glass" class="w-4 h-4" />
+                    </button>
+                  </div>
+                  <%= if error = error_for_field(@changeset, :doctor_id) do %>
+                    <p class="phx-no-feedback:hidden text-sm text-red-600">
+                      {error}
+                    </p>
+                  <% end %>
+                  <input
+                    type="hidden"
+                    name="item[doctor_id]"
+                    value={Phoenix.HTML.Form.input_value(f, :doctor_id)}
+                  />
+                </div>
+
+                <.input
+                  field={f[:number]}
+                  name="item[number]"
+                  type="text"
+                  label={gettext("Number")}
+                  placeholder="Ex: 12345"
+                  required
+                  readonly
+                />
+                <.input
+                  field={f[:type]}
+                  name="item[type]"
+                  type="select"
+                  label={gettext("Type")}
+                  options={@type_options}
+                  required
+                />
+                <.input
+                  field={f[:admission_date]}
+                  name="item[admission_date]"
+                  type="date"
+                  label={gettext("Admission Date")}
+                  required
+                />
+
+                <div class="space-y-1 relative">
+                  <.label for="department_search">{gettext("Department")}</.label>
+                  <input
+                    id="department_search"
+                    type="text"
+                    class="block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm"
+                    placeholder={gettext("Search or let doctor auto-fill...")}
+                    value={@selected_department_name || ""}
+                    autocomplete="off"
+                    phx-hook="SearchInput"
+                    data-target="#hospitalisations-index"
+                    data-event="search-departments"
+                  />
+                  <input
+                    type="hidden"
+                    name="item[department_id]"
+                    value={Phoenix.HTML.Form.input_value(f, :department_id)}
+                  />
+
+                  <%= if @changeset.action do %>
+                    <%= if error = error_for_field(@changeset, :department_id) do %>
+                      <p class="phx-no-feedback:hidden text-sm text-red-600">
+                        {error}
+                      </p>
+                    <% end %>
+                  <% end %>
+
+                  <div
+                    :if={@department_search_results != []}
+                    class="absolute z-10 w-full mt-1 bg-white border rounded-md shadow-lg max-h-48 overflow-y-auto"
+                  >
+                    <ul>
+                      <li
+                        :for={result <- @department_search_results}
+                        phx-click="select-department"
+                        phx-value-name={result.name}
+                        phx-target="#hospitalisations-index"
+                        class="px-3 py-2 text-sm hover:bg-gray-100 cursor-pointer border-b department-option"
+                        onclick="
+                          const form = this.closest('form');
+                          const departmentInput = document.getElementById('department_search');
+                          const hiddenInput = document.querySelector('input[name='item[department_id]']');
+                          if (departmentInput && hiddenInput && form) {
+                            departmentInput.value = '#{result.name}';
+                            hiddenInput.value = '#{result.id}';
+                            const event = new Event('input', { bubbles: true });
+                            departmentInput.dispatchEvent(event);
+                          }
+                        "
+                      >
+                        {result.name}
+                      </li>
+                    </ul>
+                  </div>
+                </div>
+              </:form_fields>
+
+              <:form_actions :let={_f}>
+                <div class="flex justify-end gap-3 w-full">
+                  <.button type="button" phx-click="close_modal">
+                    {gettext("Cancel")}
+                  </.button>
+
+                  <.button
+                    type="submit"
+                    phx-disable-with={gettext("Saving...")}
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 px-4 rounded-md shadow-sm"
+                  >
+                    {gettext("Save")}
+                  </.button>
+                </div>
+              </:form_actions>
+            </.live_component>
+          </.form>
+
+          <%!-- The popup container is now inside the click-away element --%>
+          <div id="popup-selection-modal-container">
+            <.live_component
+              :if={@show_patient_pop_up}
+              module={HospitalManagerWeb.Live.Components.SelectionPopUp}
+              id="patient-selection-pop-up"
+              show_modal={@show_patient_pop_up}
+              title={gettext("Select Patient")}
+              selection_mode={:single}
+              search_function={&HospitalManager.Patients.search_patients_for_selection/2}
+              initial_selected_id={@selected_patient_id}
+              display_template={fn item -> item.name end}
+              on_cancel_event="close_popup"
+              target={self()}
+            />
+            <.live_component
+              :if={@show_doctor_pop_up}
+              module={HospitalManagerWeb.Live.Components.SelectionPopUp}
+              id="doctor-selection-pop-up"
+              show_modal={@show_doctor_pop_up}
+              title={gettext("Select Doctor")}
+              search_function={&HospitalManager.Doctors.search_doctors_for_selection/2}
+              selection_mode={:single}
+              initial_selected_id={@selected_doctor_id}
+              display_template={fn item -> "#{item.name} (#{item.stencil})" end}
+              on_cancel_event="close_popup"
+              target={self()}
+            />
+          </div>
+        </div>
+      </div>
+    </.modal>
+  </div>
+</div>

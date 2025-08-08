@@ -1,0 +1,143 @@
+<div>
+  <%= if @view_mode == :list do %>
+    <div class="flex justify-between items-center mb-4">
+      <h3 class="text-lg font-bold text-slate-800 flex items-center">
+        <.icon name="hero-beaker" class="w-6 h-6 mr-3 text-blue-500" />
+        {gettext("Laboratory Requests")}
+      </h3>
+      <.button phx-click="new_test">
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
+        {gettext("New Request")}
+      </.button>
+    </div>
+
+    <.simple_form
+      :let={f}
+      for={@search_form}
+      id="search-tests-form"
+      phx-change="search"
+      phx-target={@myself}
+    >
+      <.data_grid
+        id="lab-tests-grid"
+        rows={@page.entries}
+        columns={test_list_columns(@myself)}
+        page={@page}
+        actions={test_list_actions()}
+        sort_by={@sort_by}
+        sort_direction={@sort_direction}
+        row_id={&"test-#{LiveViewHelpers.encrypt_id(&1.id)}"}
+        target={@myself}
+        current_path="#"
+        query_params={@query_params}
+        form={f}
+        filters={@filters}
+        dropdowns={@dropdowns}
+        on_clear_event="clear_search"
+        on_clear_path="#"
+        show_row_number={true}
+      >
+        <:empty>
+          <td
+            colspan={length(test_list_columns(@myself)) + 2}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No lab tests found.")}
+          </td>
+        </:empty>
+      </.data_grid>
+    </.simple_form>
+  <% else %>
+    <div class="mb-4">
+      <div class="flex justify-between items-start">
+        <div>
+          <h3 class="text-lg font-bold text-slate-800 flex items-center mb-2">
+            <.icon name="hero-document-text" class="w-6 h-6 mr-3 text-blue-500" /> {gettext(
+              "Laboratory Request:"
+            )}
+            <span class="ml-2 font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded-md text-sm">
+              {@selected_test.number}
+            </span>
+          </h3>
+
+          <p class="text-sm text-slate-500">
+            {gettext("Status:")} <span class="font-semibold">{@selected_test.status}</span>
+            | {gettext("Contract:")} <span class="font-semibold">{@selected_test.contract}</span>
+            | {gettext("Data:")}
+            <span class="font-semibold">
+              {Calendar.strftime(@selected_test.inserted_at, "%d-%m-%Y %H:%M")}
+            </span>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <.button
+            phx-click="show_list"
+            phx-target={@myself}
+            class="bg-gray-200 hover:bg-gray-300 text-gray-800"
+          >
+            <.icon name="hero-arrow-left" class="w-5 h-5 mr-2" /> {gettext("Back to List")}
+          </.button>
+
+          <.button
+            phx-click="add_service"
+            phx-value-test-id={LiveViewHelpers.encrypt_id(@selected_test.id)}
+            class="bg-green-600 hover:bg-green-700 text-white"
+          >
+            <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Procedure")}
+          </.button>
+        </div>
+      </div>
+    </div>
+    
+<!-- Tabs for Requests and Results -->
+    <div class="mb-4">
+      <nav class="flex space-x-8" aria-label="Tabs">
+        <button
+          class="whitespace-nowrap py-2 px-1 border-b-2 border-blue-500 text-blue-600 font-medium text-sm"
+          aria-current="page"
+        >
+          {gettext("Requests")}
+        </button>
+
+        <button class="whitespace-nowrap py-2 px-1 border-b-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 font-medium text-sm">
+          {gettext("Results")}
+        </button>
+      </nav>
+    </div>
+
+    <.simple_form
+      :let={f}
+      for={@items_search_form}
+      id="search-test-items-form"
+      phx-change="search_items"
+      phx-target={@myself}
+    >
+      <.data_grid
+        id="test-items-grid"
+        rows={@items_page.entries}
+        columns={test_items_columns()}
+        actions={test_items_actions()}
+        page={@items_page}
+        row_id={&"item-#{LiveViewHelpers.encrypt_id(&1.id)}"}
+        target={@myself}
+        current_path="#"
+        show_row_number={true}
+        sort_by={@items_sort_by}
+        sort_direction={@items_sort_direction}
+        form={f}
+        filters={@items_filters}
+        on_clear_event="clear_items_search"
+        on_clear_path="#"
+      >
+        <:empty>
+          <tr>
+            <td colspan={length(test_items_columns()) + 2} class="text-center p-10">
+              <h3 class="font-semibold">{gettext("No procedures in this test")}</h3>
+            </td>
+          </tr>
+        </:empty>
+      </.data_grid>
+    </.simple_form>
+  <% end %>
+</div>

@@ -1,0 +1,262 @@
+## This is a PO Template file.
+##
+## `msgid`s here are often extracted from source code.
+## Add new translations manually only if they're dynamic
+## translations that can't be statically extracted.
+##
+## Run `mix gettext.extract` to bring this file up to
+## date. Leave `msgstr`s empty as changing them here has no
+## effect: edit them in PO (`.po`) files instead.
+## From Ecto.Changeset.cast/4
+msgid "can't be blank"
+msgstr ""
+
+## From Ecto.Changeset.unique_constraint/3
+msgid "has already been taken"
+msgstr ""
+
+## From Ecto.Changeset.put_change/3
+msgid "is invalid"
+msgstr ""
+
+## From Ecto.Changeset.validate_acceptance/3
+msgid "must be accepted"
+msgstr ""
+
+## From Ecto.Changeset.validate_format/3
+msgid "has invalid format"
+msgstr ""
+
+## From Ecto.Changeset.validate_subset/3
+msgid "has an invalid entry"
+msgstr ""
+
+## From Ecto.Changeset.validate_exclusion/3
+msgid "is reserved"
+msgstr ""
+
+## From Ecto.Changeset.validate_confirmation/3
+msgid "does not match confirmation"
+msgstr ""
+
+## From Ecto.Changeset.no_assoc_constraint/3
+msgid "is still associated with this entry"
+msgstr ""
+
+msgid "are still associated with this entry"
+msgstr ""
+
+## From Ecto.Changeset.validate_length/3
+msgid "should have %{count} item(s)"
+msgid_plural "should have %{count} item(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should be %{count} character(s)"
+msgid_plural "should be %{count} character(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should be %{count} byte(s)"
+msgid_plural "should be %{count} byte(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should have at least %{count} item(s)"
+msgid_plural "should have at least %{count} item(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should be at least %{count} character(s)"
+msgid_plural "should be at least %{count} character(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should be at least %{count} byte(s)"
+msgid_plural "should be at least %{count} byte(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should have at most %{count} item(s)"
+msgid_plural "should have at most %{count} item(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should be at most %{count} character(s)"
+msgid_plural "should be at most %{count} character(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "should be at most %{count} byte(s)"
+msgid_plural "should be at most %{count} byte(s)"
+msgstr[0] ""
+msgstr[1] ""
+
+## From Ecto.Changeset.validate_number/3
+msgid "must be less than %{number}"
+msgstr ""
+
+msgid "must be greater than %{number}"
+msgstr ""
+
+msgid "must be less than or equal to %{number}"
+msgstr ""
+
+msgid "must be greater than or equal to %{number}"
+msgstr ""
+
+msgid "must be equal to %{number}"
+msgstr ""
+
+#: lib/hospital_manager/accounts/user.ex:105
+#, elixir-autogen, elixir-format
+msgid "did not change"
+msgstr ""
+
+#: lib/hospital_manager/accounts/user.ex:71
+#: lib/hospital_manager/accounts/user.ex:124
+#, elixir-autogen, elixir-format
+msgid "does not match password"
+msgstr ""
+
+#: lib/hospital_manager/accounts/user.ex:161
+#, elixir-autogen, elixir-format
+msgid "is not valid"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:36
+#, elixir-autogen, elixir-format
+msgid "can contain only letters, dashes and spaces"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:91
+#, elixir-autogen, elixir-format
+msgid "must be a valid email format"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:104
+#, elixir-autogen, elixir-format
+msgid "must contain at least one digit"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:98
+#, elixir-autogen, elixir-format
+msgid "must contain at least one lowercase letter"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:107
+#, elixir-autogen, elixir-format
+msgid "must contain at least one special character"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:101
+#, elixir-autogen, elixir-format
+msgid "must contain at least one uppercase letter"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:45
+#, elixir-autogen, elixir-format
+msgid "must contain exactly 13 digits"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:84
+#, elixir-autogen, elixir-format
+msgid "must contain exactly six digits"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:62
+#, elixir-autogen, elixir-format
+msgid "must have the following pattern: (0|+40|0040)123456789"
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:152
+#, elixir-autogen, elixir-format
+msgid "Error!"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:36
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Oops, something went wrong! Please check the errors below."
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:85
+#, elixir-autogen, elixir-format
+msgid "Reset password link is invalid or it has expired."
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:168
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "User confirmation link is invalid or it has expired."
+msgstr ""
+
+#: lib/hospital_manager_web/components/core_components.ex:156
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr ""
+
+#: lib/hospital_manager_web/controllers/auth/user_session_controller.ex:32
+#, elixir-autogen, elixir-format
+msgid "Invalid email or password"
+msgstr ""
+
+#: lib/hospital_manager_web/auth/user_auth.ex:173
+#: lib/hospital_manager_web/auth/user_auth.ex:223
+#, elixir-autogen, elixir-format
+msgid "You must log in to access this page."
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:143
+#, elixir-autogen, elixir-format
+msgid "must be a valid cnp"
+msgstr ""
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.ex:62
+#, elixir-autogen, elixir-format
+msgid "Profile failed to update."
+msgstr ""
+
+#: lib/hospital_manager/patients/patient.ex:50
+#, elixir-autogen, elixir-format
+msgid "CI Number must be numeric"
+msgstr ""
+
+#: lib/hospital_manager/patients/patient.ex:47
+#, elixir-autogen, elixir-format
+msgid "CI Series must be 1-2 uppercase letters"
+msgstr ""
+
+#: lib/hospital_manager/patients/patient.ex:44
+#, elixir-autogen, elixir-format
+msgid "Gender must be M or F"
+msgstr ""
+
+#: lib/hospital_manager/patients/patient.ex:59
+#, elixir-autogen, elixir-format
+msgid "Invalid insurance house"
+msgstr ""
+
+#: lib/hospital_manager/patients/patient.ex:56
+#, elixir-autogen, elixir-format
+msgid "The combination of PID, CI Series and CI Number must be unique"
+msgstr ""
+
+#: lib/hospital_manager/patients/patient.ex:65
+#, elixir-autogen, elixir-format
+msgid "Invalid city"
+msgstr ""
+
+#: lib/hospital_manager/patients/patient.ex:62
+#, elixir-autogen, elixir-format
+msgid "Invalid county"
+msgstr ""
+
+#: lib/hospital_manager/common_validators.ex:195
+#, elixir-autogen, elixir-format
+msgid "is not a valid TIN"
+msgstr ""

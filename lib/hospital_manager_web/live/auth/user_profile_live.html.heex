@@ -1,0 +1,80 @@
+<div class="min-h-screen bg-gray-50 py-8 px-4">
+  <div class="mx-auto max-w-5xl">
+    <.header class="text-center mb-8">
+      {gettext("Profile")}
+      <:subtitle>{gettext("Manage your personal details")}</:subtitle>
+    </.header>
+
+    <div class="grid grid-cols-1 gap-8 md:grid-cols-2">
+      <div class="rounded-lg bg-white p-6 shadow">
+        <h2 class="text-lg font-semibold mb-4 border-b pb-2">{gettext("Account Information")}</h2>
+
+        <dl class="divide-y divide-gray-200">
+          <div class="py-3 flex justify-between">
+            <dt class="text-sm text-gray-500">{gettext("Email")}</dt>
+
+            <dd class="text-sm text-gray-900">{@current_user.email}</dd>
+          </div>
+
+          <div class="py-3 flex justify-between">
+            <dt class="text-sm text-gray-500">{gettext("Role")}</dt>
+
+            <dd class="text-sm text-gray-900">
+              {HospitalManager.Utils.TranslationHelpers.translate_user_role(@current_user.role)}
+            </dd>
+          </div>
+
+          <div class="py-3 flex justify-between">
+            <dt class="text-sm text-gray-500">{gettext("Status")}</dt>
+
+            <dd class="text-sm text-gray-900">
+              {HospitalManager.Utils.TranslationHelpers.translate_user_status(
+                @current_user.status
+              )}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="rounded-lg bg-white p-6 shadow">
+        <h2 class="text-lg font-semibold mb-4 border-b pb-2">{gettext("Edit Profile")}</h2>
+
+        <.simple_form
+          for={@profile_form}
+          id="profile_form"
+          phx-change="validate_profile"
+          phx-submit="update_profile"
+        >
+          <div class="grid grid-cols-1 gap-4">
+            <.input
+              field={@profile_form[:first_name]}
+              type="text"
+              label={
+                Phoenix.HTML.raw(
+                  gettext("First Name") <> " <span class=\"text-red-500\">*</span>"
+                )
+              }
+              required
+              placeholder={gettext("Enter your first name")}
+            />
+            <.input
+              field={@profile_form[:last_name]}
+              type="text"
+              label={
+                Phoenix.HTML.raw(gettext("Last Name") <> " <span class=\"text-red-500\">*</span>")
+              }
+              required
+              placeholder={gettext("Enter your last name")}
+            />
+          </div>
+
+          <:actions>
+            <.button phx-disable-with={gettext("Saving...")} class="w-full mt-4">
+              {gettext("Save Profile")}
+            </.button>
+          </:actions>
+        </.simple_form>
+      </div>
+    </div>
+  </div>
+</div>

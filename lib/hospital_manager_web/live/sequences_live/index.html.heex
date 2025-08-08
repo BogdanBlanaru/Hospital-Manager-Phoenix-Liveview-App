@@ -1,0 +1,306 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {gettext("Document Sequences")}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <% add_params =
+        Map.merge(@filters, %{
+          "page" => to_string(@page_number),
+          "action" => "new",
+          "sort_by" => Atom.to_string(@sort_by),
+          "sort_direction" => Atom.to_string(@sort_direction)
+        }) %>
+
+      <.link
+        patch={~p"/backoffice/admin/sequences?#{add_params}"}
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        title={gettext("Add a new sequence")}
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Sequence")}
+      </.link>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id={@search_form.id || "search-sequences-form"}
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="sequences-table"
+      rows={@rows}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={@row_id}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters_config}
+      on_clear_path={@on_clear_path}
+      on_clear_event={@on_clear_event}
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={
+              length(@columns) + if(@show_row_number, do: 1, else: 0) +
+                if @actions != [], do: 1, else: 0
+            }
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No sequences found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <%= if @test_number_result do %>
+    <div class="mt-4 p-4 bg-green-50 border border-green-200 rounded-md">
+      <div class="flex">
+        <div class="flex-shrink-0">
+          <.icon name="hero-check-circle" class="h-5 w-5 text-green-400" />
+        </div>
+
+        <div class="ml-3">
+          <h3 class="text-sm font-medium text-green-800">
+            {gettext("Test Number Generated")}
+          </h3>
+
+          <div class="mt-2 text-sm text-green-700">
+            <p>
+              {gettext("Document Type")}: <strong>{@test_number_result.doc_type}</strong>
+              <br /> {gettext("Next Number")}:
+              <strong class="font-mono text-lg">{@test_number_result.number}</strong>
+            </p>
+          </div>
+        </div>
+
+        <div class="ml-auto pl-3">
+          <div class="-mx-1.5 -my-1.5">
+            <button
+              type="button"
+              phx-click={JS.hide(to: ".bg-green-50") |> JS.push("clear_test_result")}
+              class="inline-flex bg-green-50 rounded-md p-1.5 text-green-500 hover:bg-green-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-offset-green-50 focus:ring-green-600"
+            >
+              <.icon name="hero-x-mark" class="h-5 w-5" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<%= if @modal_action in [:new, :edit] do %>
+  <% cancel_params =
+    Map.merge(@filters, %{
+      "page" => to_string(@page_number),
+      "sort_by" => Atom.to_string(@sort_by),
+      "sort_direction" => Atom.to_string(@sort_direction)
+    }) %>
+
+  <.modal
+    id="sequence-modal"
+    show
+    on_cancel={JS.patch(~p"/backoffice/admin/sequences?#{cancel_params}")}
+  >
+    <.live_component
+      module={ModalFormComponent}
+      id="sequence-form"
+      title={
+        if @modal_action == :new, do: gettext("New Sequence"), else: gettext("Edit Sequence")
+      }
+      subtitle={gettext("Manage document number sequences.")}
+      item={@modal_sequence}
+      changeset={@modal_changeset}
+      current_user={@current_user}
+      validate_changeset={&Sequences.change_sequence/3}
+      save_item={
+        fn
+          _, params when @modal_action == :new ->
+            Sequences.create_sequence(params, @current_user)
+
+          item, params when @modal_action == :edit ->
+            Sequences.update_sequence(item, params, @current_user)
+        end
+      }
+    >
+      >
+      <:form_fields :let={f}>
+        <div class="space-y-6">
+          <div>
+            <.input
+              field={f[:doc_type]}
+              type="select"
+              label={gettext("Document Type")}
+              options={doc_types()}
+              required
+            />
+            <p class="mt-1 text-sm text-gray-500">
+              {gettext("Select the type of document for this sequence.")}
+            </p>
+          </div>
+
+          <div>
+            <.input
+              field={f[:prefix]}
+              type="text"
+              label={gettext("Prefix")}
+              placeholder={gettext("e.g., INV-, PAT-, ORD-")}
+            />
+            <p class="mt-1 text-sm text-gray-500">
+              {gettext("Optional prefix for generated numbers (leave empty for no prefix)")}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <.input
+                field={f[:initial_value]}
+                type="number"
+                label={gettext("Initial Value")}
+                min="1"
+                step="1"
+              />
+              <p class="mt-1 text-sm text-gray-500">
+                {gettext("Starting number for the sequence")}
+              </p>
+            </div>
+
+            <div>
+              <.input
+                field={f[:increment]}
+                type="number"
+                label={gettext("Increment")}
+                min="1"
+                step="1"
+              />
+              <p class="mt-1 text-sm text-gray-500">
+                {gettext("How much to increase each time")}
+              </p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <div>
+              <.input
+                field={f[:num_length]}
+                type="number"
+                label={gettext("Number Length")}
+                min="1"
+                step="1"
+              />
+              <p class="mt-1 text-sm text-gray-500">
+                {gettext("Pad numbers with zeros to this length (optional)")}
+              </p>
+            </div>
+
+            <div>
+              <.input
+                field={f[:current_value]}
+                type="number"
+                label={gettext("Current Value")}
+                min="1"
+                step="1"
+              />
+              <p class="mt-1 text-sm text-gray-500">
+                {gettext("Current position in sequence (will use initial value if empty)")}
+              </p>
+            </div>
+          </div>
+
+          <%= if @modal_changeset.data.id do %>
+            <div class="bg-blue-50 border border-blue-200 rounded-md p-4">
+              <div class="flex">
+                <div class="flex-shrink-0">
+                  <.icon name="hero-information-circle" class="h-5 w-5 text-blue-400" />
+                </div>
+
+                <div class="ml-3">
+                  <h3 class="text-sm font-medium text-blue-800">
+                    {gettext("Preview")}
+                  </h3>
+
+                  <div class="mt-2 text-sm text-blue-700">
+                    <% prefix = Phoenix.HTML.Form.input_value(f, :prefix) || "" %>
+                    <% initial_val_raw = Phoenix.HTML.Form.input_value(f, :initial_value) || "1" %>
+                    <% current_val_raw = Phoenix.HTML.Form.input_value(f, :current_value) %>
+                    <% increment_raw = Phoenix.HTML.Form.input_value(f, :increment) || "1" %>
+                    <% num_length_raw = Phoenix.HTML.Form.input_value(f, :num_length) %>
+
+                    <% initial_val =
+                      case Integer.parse(to_string(initial_val_raw)) do
+                        {int, _} -> int
+                        :error -> 1
+                      end %>
+                    <% current_val =
+                      case current_val_raw do
+                        nil ->
+                          initial_val
+
+                        "" ->
+                          initial_val
+
+                        val ->
+                          case Integer.parse(to_string(val)) do
+                            {int, _} -> int
+                            :error -> initial_val
+                          end
+                      end %>
+                    <% increment =
+                      case Integer.parse(to_string(increment_raw)) do
+                        {int, _} -> int
+                        :error -> 1
+                      end %>
+                    <% num_length =
+                      case num_length_raw do
+                        nil ->
+                          nil
+
+                        "" ->
+                          nil
+
+                        val ->
+                          case Integer.parse(to_string(val)) do
+                            {int, _} -> int
+                            :error -> nil
+                          end
+                      end %>
+                    <% next_val = current_val + increment %>
+                    <% formatted =
+                      if num_length,
+                        do:
+                          "#{prefix}#{String.pad_leading(to_string(next_val), num_length, "0")}",
+                        else: "#{prefix}#{next_val}" %>
+                    <p>
+                      {gettext("Next number will be")}:
+                      <strong class="font-mono">{formatted}</strong>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <.button type="submit" class="w-full bg-blue-600 text-white py-2 rounded">
+          {if @modal_action == :edit,
+            do: gettext("Update Sequence"),
+            else: gettext("Add Sequence")}
+        </.button>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+<% end %>

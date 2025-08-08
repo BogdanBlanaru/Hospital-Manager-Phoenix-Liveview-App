@@ -1,0 +1,99 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <.link
+        patch={~p"/backoffice/contract-types?#{Map.merge(@query_params, %{action: "new"})}"}
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Contract Type")}
+      </.link>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-contract-types-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="contract-types-grid"
+      rows={@contract_types}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={fn ct -> "ct-#{ct.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters}
+      on_clear_path={~p"/backoffice/contract-types"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+    />
+  </.simple_form>
+
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="contract-type-modal"
+    show
+    on_cancel={JS.patch(@patch_return_to)}
+  >
+    <.live_component
+      module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+      id={
+        if @contract_type && @contract_type.id,
+          do: "ct-form-#{@contract_type.id}",
+          else: "ct-form-new"
+      }
+      title={@page_title}
+      subtitle={gettext("Manage contract type entries")}
+      item={@contract_type}
+      changeset={@changeset}
+      validate_changeset={&ContractTypes.change_contract_type/3}
+      save_item={
+        case @live_action do
+          :new ->
+            fn _, params -> ContractTypes.create_contract_type(params, @current_user) end
+
+          :edit ->
+            fn item, params -> ContractTypes.update_contract_type(item, params, @current_user) end
+        end
+      }
+      current_user={@current_user}
+    >
+      <:form_fields :let={f}>
+        <.input field={f[:code]} type="text" label={gettext("Code")} required />
+        <.input field={f[:name]} type="text" label={gettext("Name")} required />
+        <.input field={f[:description]} type="textarea" label={gettext("Description")} />
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <div class="mt-8 flex justify-end space-x-3">
+          <.button
+            phx-disable-with="Saving..."
+            type="submit"
+            class="bg-blue-500 hover:bg-blue-600 text-white"
+          >
+            {gettext("Save Changes")}
+          </.button>
+
+          <.link
+            patch={@patch_return_to}
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            {gettext("Cancel")}
+          </.link>
+        </div>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

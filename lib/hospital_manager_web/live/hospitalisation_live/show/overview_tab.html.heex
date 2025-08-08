@@ -1,0 +1,69 @@
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+  <div class="bg-white p-6 rounded-lg border border-gray-200">
+    <h3 class="text-lg font-bold text-slate-800 flex items-center mb-4">
+      <.icon name="hero-clipboard-document-list" class="w-6 h-6 mr-3 text-blue-500" /> {gettext(
+        "Hospitalisation Details"
+      )}
+    </h3>
+
+    <dl class="divide-y divide-gray-200">
+      <.detail_item label={gettext("Admission Number")}>
+        <span class="font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded-md text-sm">
+          {@hospitalisation.number}
+        </span>
+      </.detail_item>
+
+      <.detail_item label={gettext("Admission Date")}>
+        {Calendar.strftime(@hospitalisation.admission_date, "%A, %B %d, %Y")}
+      </.detail_item>
+
+      <.detail_item label={gettext("Hospitalisation Type")}>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+          {Phoenix.Naming.humanize(@hospitalisation.type)}
+        </span>
+      </.detail_item>
+
+      <.detail_item label={gettext("Department")}>
+        <%= if @hospitalisation.department do %>
+          {@hospitalisation.department.name}
+        <% else %>
+          <span class="text-gray-400">N/A</span>
+        <% end %>
+      </.detail_item>
+    </dl>
+  </div>
+
+  <div class="bg-white p-6 rounded-lg border border-gray-200">
+    <h3 class="text-lg font-bold text-slate-800 flex items-center mb-4">
+      <.icon name="hero-user-plus" class="w-6 h-6 mr-3 text-green-500" /> {gettext(
+        "Attending Doctor"
+      )}
+    </h3>
+
+    <dl class="divide-y divide-gray-200">
+      <.detail_item label={gettext("Full Name")}>
+        <span class="font-semibold text-gray-800">
+          {@hospitalisation.doctor.medical_doctor.full_name}
+        </span>
+      </.detail_item>
+
+      <.detail_item label={gettext("Speciality")}>
+        <%= if @hospitalisation.doctor && @hospitalisation.doctor.speciality do %>
+          {@hospitalisation.doctor.speciality.name}
+        <% else %>
+          NO SPECIALITY
+        <% end %>
+      </.detail_item>
+
+      <.detail_item label={gettext("Stencil")}>
+        <span class="font-mono bg-slate-100 text-slate-700 px-2 py-1 rounded-md text-sm">
+          {@hospitalisation.doctor.medical_doctor.stencil}
+        </span>
+      </.detail_item>
+
+      <.detail_item label={gettext("Contact (mock)")}>
+        <span class="text-blue-600 hover:underline cursor-pointer">doctor.email@example.com</span>
+      </.detail_item>
+    </dl>
+  </div>
+</div>

@@ -1,0 +1,42 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0||(n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+#: lib/hospital_manager/accounts/user_notifier.ex:74
+#, elixir-autogen, elixir-format
+msgid "==============================\n\nHi %{email},\n\nYou can change your email by visiting the URL below:\n\n%{url}\n\nIf you didn't request this change, please ignore this.\n\n==============================\n"
+msgstr "==============================\n\nSalut %{email},\n\nPoți să-ți schimbi adresa de email accesând linkul de mai jos:\n\n%{url}\n\nDacă nu ai solicitat această schimbare, te rugăm să ignori acest mesaj.\n\n==============================\n"
+
+#: lib/hospital_manager/accounts/user_notifier.ex:16
+#, elixir-autogen, elixir-format
+msgid "==============================\n\nHi %{email},\n\nYou can confirm your account by visiting the URL below:\n\n%{url}\n\nIf you didn't create an account with us, please ignore this.\n\n==============================\n"
+msgstr "==============================\n\nSalut %{email},\n\nÎți poți confirma contul accesând linkul de mai jos:\n\n%{url}\n\nDacă nu ți-ai creat un cont la noi, te rugăm să ignori acest mesaj.\n\n==============================\n"
+
+#: lib/hospital_manager/accounts/user_notifier.ex:45
+#, elixir-autogen, elixir-format
+msgid "==============================\n\nHi %{email},\n\nYou can reset your password by visiting the URL below:\n\n%{url}\n\nIf you didn't request this change, please ignore this.\n\n==============================\n"
+msgstr "==============================\n\nSalut %{email},\n\nPoți să-ți resetezi parola accesând linkul de mai jos:\n\n%{url}\n\nDacă nu ai solicitat această schimbare, te rugăm să ignori acest mesaj.\n\n==============================\n"
+
+#: lib/hospital_manager/accounts/user_notifier.ex:13
+#, elixir-autogen, elixir-format
+msgid "Confirmation instructions"
+msgstr "Instrucțiuni de confirmare a contului"
+
+#: lib/hospital_manager/accounts/user_notifier.ex:42
+#, elixir-autogen, elixir-format
+msgid "Reset password instructions"
+msgstr "Instrucțiuni pentru resetarea parolei"
+
+#: lib/hospital_manager/accounts/user_notifier.ex:71
+#, elixir-autogen, elixir-format
+msgid "Update email instructions"
+msgstr "Instrucțiuni pentru actualizarea adresei de email"

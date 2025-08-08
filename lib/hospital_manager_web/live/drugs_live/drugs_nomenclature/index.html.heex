@@ -1,0 +1,272 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <%!-- Import Button --%>
+      <button
+        type="button"
+        phx-click="show_import_modal"
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-green-600 hover:bg-green-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-green-500"
+        title={gettext("Import from XML")}
+      >
+        <.icon name="hero-arrow-up-tray" class="w-5 h-5 mr-2" />
+        {gettext("Import")}
+      </button>
+
+      <% all_current_params =
+        Map.merge(
+          @search_form.source.params || %{},
+          if(@page && @page.page_number > 1, do: %{"page" => @page.page_number}, else: %{})
+        )
+        |> Map.merge(%{
+          "sort_by" => @sort_by,
+          "sort_direction" => @sort_direction
+        }) %>
+
+      <%!-- Add Drug Button --%>
+      <.link
+        patch={
+          ~p"/backoffice/nomenclature/drugs?#{Map.merge(all_current_params, %{"action" => "new"})}"
+        }
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+        title={gettext("Add a new drug")}
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" />
+        {gettext("Add drug")}
+      </.link>
+    </div>
+  </header>
+
+  <%!-- Search Filters and Data Grid --%>
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-drugs-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="drugs-grid"
+      rows={@drugs}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={true}
+      row_id={fn drug -> "drug-#{drug.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters}
+      on_clear_path={~p"/backoffice/nomenclature/drugs"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={length(@columns) + (@show_row_number && 1) + (@actions != [] && 1)}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No drugs found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <.modal :if={@import_modal} id="import-modal" show on_cancel={JS.push("hide_import_modal")}>
+    <div class="p-6">
+      <h2 class="text-xl font-semibold text-gray-800 mb-4">{gettext("Import Drugs from XML")}</h2>
+      <% upload_config_name = @upload_ref %>
+      <% upload_config = @uploads[upload_config_name] %>
+
+      <% button_disabled =
+        is_nil(upload_config) ||
+          Enum.empty?(upload_config.entries) ||
+          Map.get(upload_config, :errors, []) != [] ||
+          Enum.any?(upload_config.entries, fn entry ->
+            !entry.valid? || !Enum.empty?(Map.get(entry, :errors, []))
+          end) ||
+          @import_processing ||
+          @background_import_active %>
+
+      <form phx-submit="upload_xml" class="space-y-4">
+        <div>
+          <.live_file_input upload={@uploads[upload_config_name]} phx-change="validate_upload" />
+        </div>
+
+        <%= if upload_config do %>
+          <%= for entry <- upload_config.entries do %>
+            <div class="mt-2">
+              <div class="flex justify-between text-sm font-medium text-gray-700">
+                <span class="truncate pr-2">{entry.client_name}</span>
+                <span>{entry.progress}%</span>
+              </div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5 mt-1">
+                <div class="bg-blue-600 h-2.5 rounded-full" style={"width: #{entry.progress}%"}>
+                </div>
+              </div>
+              <%= for err <- list_upload_errors(@uploads, upload_config_name, entry.ref) do %>
+                <p class="text-red-500 text-xs mt-1">{error_to_string(err)}</p>
+              <% end %>
+            </div>
+          <% end %>
+        <% end %>
+
+        <div class="flex justify-end space-x-2 pt-4">
+          <button
+            type="button"
+            phx-click="hide_import_modal"
+            class="px-4 py-2 bg-gray-200 text-gray-800 rounded-md hover:bg-gray-300"
+          >
+            {gettext("Cancel")}
+          </button>
+          <button
+            type="submit"
+            class="bg-green-600 hover:bg-green-700 text-white font-semibold py-2 px-4 rounded-md shadow-sm disabled:opacity-50 disabled:cursor-not-allowed flex items-center"
+            disabled={button_disabled}
+          >
+            <%= if @import_processing && !@background_import_active do %>
+              <.icon name="hero-arrow-path" class="animate-spin -ml-1 mr-2 h-5 w-5 text-white" />
+              {gettext("Preparing...")}
+            <% else %>
+              {gettext("Start Import")}
+            <% end %>
+          </button>
+        </div>
+      </form>
+    </div>
+  </.modal>
+
+  <%!-- Add/Edit Modal --%>
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="drug-modal"
+    show
+    on_cancel={JS.patch(@patch_return_to)}
+  >
+    <.live_component
+      module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+      id={if @drug && @drug.id, do: "drug-form-#{@drug.id}", else: "drug-form-new"}
+      title={@page_title}
+      subtitle={gettext("Manage drug catalog entries.")}
+      item={@drug}
+      changeset={@changeset}
+      validate_changeset={&DrugsNomenclature.change_drug/3}
+      save_item={
+        case @live_action do
+          :new ->
+            fn _, params -> DrugsNomenclature.create_drug(params, @current_user) end
+
+          :edit ->
+            fn item, params -> DrugsNomenclature.update_drug(item, params, @current_user) end
+        end
+      }
+      current_user={@current_user}
+    >
+      <:form_fields :let={f}>
+        <%= if @live_action == :edit do %>
+          <div class="mb-4">
+            <p class="block text-sm font-medium text-gray-700">{gettext("Code (CIM)")}</p>
+            <p class="mt-1 text-md font-semibold text-gray-900 bg-gray-100 p-2 rounded-md">
+              {@drug.code}
+            </p>
+            <input
+              type="hidden"
+              name={Phoenix.HTML.Form.input_name(f, :code)}
+              id={Phoenix.HTML.Form.input_id(f, :code, "_hidden")}
+              value={Phoenix.HTML.Form.input_value(f, :code) || @drug.code}
+            />
+          </div>
+        <% else %>
+          <.input
+            field={f[:code]}
+            type="text"
+            label={gettext("Code (CIM)")}
+            placeholder={gettext("e.g., W12345678")}
+            required
+          />
+        <% end %>
+
+        <.input field={f[:name]} type="text" label={gettext("Commercial Name")} required />
+        <.input
+          field={f[:active_substance]}
+          type="text"
+          label={gettext("Active Substance (DCI)")}
+          required
+        />
+        <.input field={f[:concentration]} type="text" label={gettext("Concentration")} />
+        <.input
+          field={f[:pharmaceutical_form]}
+          type="text"
+          label={gettext("Pharmaceutical Form")}
+          required
+        />
+        <.input
+          field={f[:presentation_mode]}
+          type="textarea"
+          label={gettext("Presentation Mode")}
+          rows="3"
+        />
+        <.input field={f[:company]} type="text" label={gettext("Manufacturing Company")} />
+        <.input field={f[:country]} type="text" label={gettext("Manufacturer Country")} />
+        <.input field={f[:atc_code]} type="text" label={gettext("ATC Code")} required />
+
+        <h3 class="text-md font-medium text-gray-900 pt-2 border-t border-gray-200">
+          {gettext("Package & Price Details")}
+        </h3>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <.input field={f[:qty_per_package]} type="number" label={gettext("Quantity/Package")} />
+          <.input
+            field={f[:price_per_package]}
+            type="number"
+            label={gettext("Retail Price/Package")}
+            step="any"
+          />
+          <.input
+            field={f[:wholesale_price_per_package]}
+            type="number"
+            label={gettext("Wholesale Price/Package")}
+            step="any"
+          />
+        </div>
+
+        <.input field={f[:prescription_mode]} type="text" label={gettext("Prescription Mode")} />
+        <.input field={f[:valid_from]} type="date" label={gettext("Valid From")} required />
+
+        <h3 class="text-md font-medium text-gray-900 pt-2 border-t border-gray-200">
+          {gettext("Additional Attributes")}
+        </h3>
+        <div class="grid grid-cols-2 sm:grid-cols-3 gap-x-4 gap-y-2">
+          <.input field={f[:is_narcotic]} type="checkbox" label={gettext("Narcotic?")} />
+          <.input field={f[:is_fractional]} type="checkbox" label={gettext("Fractional?")} />
+          <.input field={f[:is_special]} type="checkbox" label={gettext("Special?")} />
+          <.input field={f[:is_brand]} type="checkbox" label={gettext("Brand?")} />
+          <.input field={f[:has_bio_equiv]} type="checkbox" label={gettext("Bioequivalent?")} />
+        </div>
+      </:form_fields>
+      <:form_actions :let={_f}>
+        <div class="mt-8 flex justify-end space-x-3">
+          <.button
+            phx-disable-with={gettext("Saving...")}
+            type="submit"
+            class="bg-blue-500 hover:bg-blue-600 text-white"
+          >
+            {if @live_action == :new, do: gettext("Create Drug"), else: gettext("Save Changes")}
+          </.button>
+          <.link
+            patch={@patch_return_to}
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            {gettext("Cancel")}
+          </.link>
+        </div>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

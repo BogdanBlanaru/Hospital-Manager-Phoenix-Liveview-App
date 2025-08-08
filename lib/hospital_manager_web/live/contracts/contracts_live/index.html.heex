@@ -1,0 +1,125 @@
+<div class="relative">
+  <header class="mb-8">
+    <h1 class="text-3xl font-bold text-gray-800">
+      {@page_title}
+    </h1>
+
+    <div class="flex items-center space-x-2 mt-4">
+      <.link
+        patch={~p"/backoffice/contracts?#{Map.merge(@query_params, %{action: "new"})}"}
+        class="inline-flex items-center justify-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+      >
+        <.icon name="hero-plus-solid" class="w-5 h-5 mr-2" /> {gettext("Add Contract")}
+      </.link>
+    </div>
+  </header>
+
+  <.simple_form
+    :let={f}
+    for={@search_form}
+    id="search-contracts-form"
+    phx-change="search"
+    phx-submit="search"
+    class="mb-6"
+  >
+    <.data_grid
+      id="contracts-grid"
+      rows={@contracts}
+      columns={@columns}
+      actions={@actions}
+      page={@page}
+      show_row_number={@show_row_number}
+      row_id={fn c -> "c-#{c.id}" end}
+      sort_by={@sort_by}
+      sort_direction={@sort_direction}
+      form={f}
+      filters={@filters}
+      on_clear_path={~p"/backoffice/contracts"}
+      on_clear_event="clear_search"
+      current_path={@current_path}
+      query_params={@query_params}
+    >
+      <:empty>
+        <tr>
+          <td
+            colspan={length(@columns) + (@show_row_number && 1) + (@actions != [] && 1)}
+            class="px-4 py-10 text-center text-sm text-gray-500"
+          >
+            {gettext("No contracts found.")}
+          </td>
+        </tr>
+      </:empty>
+    </.data_grid>
+  </.simple_form>
+
+  <.modal
+    :if={@live_action in [:new, :edit]}
+    id="contract-modal"
+    show
+    on_cancel={JS.patch(@patch_return_to)}
+  >
+    <.live_component
+      module={HospitalManagerWeb.Live.Components.ModalFormComponent}
+      id={if @contract && @contract.id, do: "c-form-#{@contract.id}", else: "c-form-new"}
+      title={@page_title}
+      subtitle={gettext("Manage contract entries")}
+      item={@contract}
+      changeset={@changeset}
+      validate_changeset={&Contracts.change_contract/3}
+      save_item={
+        case @live_action do
+          :new ->
+            fn _, params -> Contracts.create_contract(params, @current_user) end
+
+          :edit ->
+            fn item, params -> Contracts.update_contract(item, params, @current_user) end
+        end
+      }
+      current_user={@current_user}
+    >
+      <:form_fields :let={f}>
+        <.input field={f[:number]} type="text" label={gettext("Number")} required />
+        <.input
+          field={f[:supplier_id]}
+          type="select"
+          label={gettext("Supplier")}
+          options={@form_options.suppliers}
+          required
+        />
+        <.input
+          field={f[:contract_type_id]}
+          type="select"
+          label={gettext("Contract Type")}
+          options={@form_options.contract_types}
+          required
+        />
+        <.input field={f[:start_date]} type="date" label={gettext("Start Date")} required />
+        <.input field={f[:end_date]} type="date" label={gettext("End Date")} />
+        <.input
+          field={f[:is_default]}
+          type="checkbox"
+          label={gettext("Is this the default contract?")}
+        />
+      </:form_fields>
+
+      <:form_actions :let={_f}>
+        <div class="mt-8 flex justify-end space-x-3">
+          <.button
+            phx-disable-with="Saving..."
+            type="submit"
+            class="bg-blue-500 hover:bg-blue-600 text-white"
+          >
+            {gettext("Save Changes")}
+          </.button>
+
+          <.link
+            patch={@patch_return_to}
+            class="px-4 py-2 border border-gray-300 rounded-md text-sm font-medium text-gray-700 hover:bg-gray-50"
+          >
+            {gettext("Cancel")}
+          </.link>
+        </div>
+      </:form_actions>
+    </.live_component>
+  </.modal>
+</div>

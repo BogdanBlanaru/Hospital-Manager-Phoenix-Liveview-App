@@ -1,0 +1,10 @@
+<html>
+  <body>
+    <p>Hello <%= @recipient %>,</p>
+    <p><%= @message %></p>
+    
+    <footer>
+      <p>Regards,<br>Hospital Manager Team</p>
+    </footer>
+  </body>
+</html>

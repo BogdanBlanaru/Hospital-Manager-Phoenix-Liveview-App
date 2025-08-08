@@ -1,0 +1,264 @@
+## "msgid"s in this file come from POT (.pot) files.
+###
+### Do not add, change, or remove "msgid"s manually here as
+### they're tied to the ones in the corresponding POT file
+### (with the same domain).
+###
+### Use "mix gettext.extract --merge" or "mix gettext.merge"
+### to merge POT files into PO files.
+msgid ""
+msgstr ""
+"Language: ro\n"
+"Plural-Forms: nplurals=3; plural=(n==1 ? 0 : (n==0||(n%100>0 && n%100<20)) ? 1 : 2);\n"
+
+msgid "can't be blank"
+msgstr "nu poate fi gol"
+
+msgid "has already been taken"
+msgstr "a fost deja folosit"
+
+msgid "is invalid"
+msgstr "nu este valid"
+
+msgid "must be accepted"
+msgstr "trebuie acceptat"
+
+msgid "has invalid format"
+msgstr "are un format invalid"
+
+msgid "has an invalid entry"
+msgstr "conține o valoare invalidă"
+
+msgid "is reserved"
+msgstr "este rezervat"
+
+msgid "does not match confirmation"
+msgstr "nu corespunde cu confirmarea"
+
+msgid "is still associated with this entry"
+msgstr "este încă asociat cu această înregistrare"
+
+msgid "are still associated with this entry"
+msgstr "sunt încă asociate cu această înregistrare"
+
+msgid "should have %{count} item(s)"
+msgid_plural "should have %{count} item(s)"
+msgstr[0] "ar trebui să conțină %{count} element"
+msgstr[1] "ar trebui să conțină %{count} elemente"
+msgstr[2] "ar trebui să conțină %{count} de elemente"
+
+msgid "should be %{count} character(s)"
+msgid_plural "should be %{count} character(s)"
+msgstr[0] "ar trebui să aibă %{count} caracter"
+msgstr[1] "ar trebui să aibă %{count} caractere"
+msgstr[2] "ar trebui să aibă %{count} de caractere"
+
+msgid "should be %{count} byte(s)"
+msgid_plural "should be %{count} byte(s)"
+msgstr[0] "ar trebui să aibă %{count} octet"
+msgstr[1] "ar trebui să aibă %{count} octeți"
+msgstr[2] "ar trebui să aibă %{count} de octeți"
+
+msgid "should have at least %{count} item(s)"
+msgid_plural "should have at least %{count} item(s)"
+msgstr[0] "ar trebui să aibă cel puțin %{count} element"
+msgstr[1] "ar trebui să aibă cel puțin %{count} elemente"
+msgstr[2] "ar trebui să aibă cel puțin %{count} de elemente"
+
+msgid "should be at least %{count} character(s)"
+msgid_plural "should be at least %{count} character(s)"
+msgstr[0] "ar trebui să aibă cel puțin %{count} caracter"
+msgstr[1] "ar trebui să aibă cel puțin %{count} caractere"
+msgstr[2] "ar trebui să aibă cel puțin %{count} de caractere"
+
+msgid "should be at least %{count} byte(s)"
+msgid_plural "should be at least %{count} byte(s)"
+msgstr[0] "ar trebui să aibă cel puțin %{count} octet"
+msgstr[1] "ar trebui să aibă cel puțin %{count} octeți"
+msgstr[2] "ar trebui să aibă cel puțin %{count} de octeți"
+
+msgid "should have at most %{count} item(s)"
+msgid_plural "should have at most %{count} item(s)"
+msgstr[0] "ar trebui să aibă cel mult %{count} element"
+msgstr[1] "ar trebui să aibă cel mult %{count} elemente"
+msgstr[2] "ar trebui să aibă cel mult %{count} de elemente"
+
+msgid "should be at most %{count} character(s)"
+msgid_plural "should be at most %{count} character(s)"
+msgstr[0] "ar trebui să aibă cel mult %{count} caracter"
+msgstr[1] "ar trebui să aibă cel mult %{count} caractere"
+msgstr[2] "ar trebui să aibă cel mult %{count} de caractere"
+
+msgid "should be at most %{count} byte(s)"
+msgid_plural "should be at most %{count} byte(s)"
+msgstr[0] "ar trebui să aibă cel mult %{count} octet"
+msgstr[1] "ar trebui să aibă cel mult %{count} octeți"
+msgstr[2] "ar trebui să aibă cel mult %{count} de octeți"
+
+msgid "must be less than %{number}"
+msgstr "trebuie să fie mai mic decât %{number}"
+
+msgid "must be greater than %{number}"
+msgstr "trebuie să fie mai mare decât %{number}"
+
+msgid "must be less than or equal to %{number}"
+msgstr "trebuie să fie mai mic sau egal cu %{number}"
+
+msgid "must be greater than or equal to %{number}"
+msgstr "trebuie să fie mai mare sau egal cu %{number}"
+
+msgid "must be equal to %{number}"
+msgstr "trebuie să fie egal cu %{number}"
+
+#: lib/hospital_manager/accounts/user.ex:105
+#, elixir-autogen, elixir-format
+msgid "did not change"
+msgstr "nu s-a modificat"
+
+#: lib/hospital_manager/accounts/user.ex:71
+#: lib/hospital_manager/accounts/user.ex:124
+#, elixir-autogen, elixir-format
+msgid "does not match password"
+msgstr "nu corespunde cu parola"
+
+#: lib/hospital_manager/accounts/user.ex:161
+#, elixir-autogen, elixir-format, fuzzy
+msgid "is not valid"
+msgstr "nu este valid"
+
+#: lib/hospital_manager/common_validators.ex:36
+#, elixir-autogen, elixir-format
+msgid "can contain only letters, dashes and spaces"
+msgstr "poate conține doar litere, liniuțe și spații"
+
+#: lib/hospital_manager/common_validators.ex:91
+#, elixir-autogen, elixir-format
+msgid "must be a valid email format"
+msgstr "trebuie să aibă un format de email valid"
+
+#: lib/hospital_manager/common_validators.ex:104
+#, elixir-autogen, elixir-format
+msgid "must contain at least one digit"
+msgstr "trebuie să conțină cel puțin o cifră"
+
+#: lib/hospital_manager/common_validators.ex:98
+#, elixir-autogen, elixir-format
+msgid "must contain at least one lowercase letter"
+msgstr "trebuie să conțină cel puțin o literă mică"
+
+#: lib/hospital_manager/common_validators.ex:107
+#, elixir-autogen, elixir-format
+msgid "must contain at least one special character"
+msgstr "trebuie să conțină cel puțin un caracter special"
+
+#: lib/hospital_manager/common_validators.ex:101
+#, elixir-autogen, elixir-format
+msgid "must contain at least one uppercase letter"
+msgstr "trebuie să conțină cel puțin o literă mare"
+
+#: lib/hospital_manager/common_validators.ex:45
+#, elixir-autogen, elixir-format
+msgid "must contain exactly 13 digits"
+msgstr "trebuie să conțină exact 13 cifre"
+
+#: lib/hospital_manager/common_validators.ex:84
+#, elixir-autogen, elixir-format
+msgid "must contain exactly six digits"
+msgstr "trebuie să conțină exact șase cifre"
+
+#: lib/hospital_manager/common_validators.ex:62
+#, elixir-autogen, elixir-format
+msgid "must have the following pattern: (0|+40|0040)123456789"
+msgstr "trebuie să aibă următorul format: (0|+40|0040)123456789"
+
+#: lib/hospital_manager_web/components/core_components.ex:152
+#, elixir-autogen, elixir-format
+msgid "Error!"
+msgstr "Eroare!"
+
+#: lib/hospital_manager_web/live/auth/user_registration_live.ex:36
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:18
+#, elixir-autogen, elixir-format
+msgid "Oops, something went wrong! Please check the errors below."
+msgstr "Ups, ceva nu a funcționat corect! Verifică erorile de mai jos."
+
+#: lib/hospital_manager_web/live/auth/user_reset_password_live.ex:85
+#, elixir-autogen, elixir-format
+msgid "Reset password link is invalid or it has expired."
+msgstr "Linkul de resetare a parolei este invalid sau a expirat."
+
+#: lib/hospital_manager_web/components/core_components.ex:168
+#, elixir-autogen, elixir-format
+msgid "Something went wrong!"
+msgstr "Ceva nu a mers bine!"
+
+#: lib/hospital_manager_web/live/auth/user_confirmation_live.ex:57
+#, elixir-autogen, elixir-format
+msgid "User confirmation link is invalid or it has expired."
+msgstr "Linkul de confirmare a utilizatorului este invalid sau a expirat."
+
+#: lib/hospital_manager_web/components/core_components.ex:156
+#, elixir-autogen, elixir-format
+msgid "We can't find the internet"
+msgstr "Nu putem găsi conexiunea la internet"
+
+#: lib/hospital_manager_web/controllers/auth/user_session_controller.ex:32
+#, elixir-autogen, elixir-format
+msgid "Invalid email or password"
+msgstr "Email sau parolă incorecte"
+
+#: lib/hospital_manager_web/auth/user_auth.ex:173
+#: lib/hospital_manager_web/auth/user_auth.ex:223
+#, elixir-autogen, elixir-format
+msgid "You must log in to access this page."
+msgstr "Trebuie să te autentifici pentru a accesa această pagină."
+
+#: lib/hospital_manager/common_validators.ex:143
+#, elixir-autogen, elixir-format, fuzzy
+msgid "must be a valid cnp"
+msgstr "trebuie să fie un CNP valid"
+
+#: lib/hospital_manager_web/live/auth/user_profile_live.ex:62
+#, elixir-autogen, elixir-format
+msgid "Profile failed to update."
+msgstr "Actualizarea profilului a eșuat."
+
+#: lib/hospital_manager/patients/patient.ex:50
+#, elixir-autogen, elixir-format
+msgid "CI Number must be numeric"
+msgstr "Numărul CI trebuie să fie numeric"
+
+#: lib/hospital_manager/patients/patient.ex:47
+#, elixir-autogen, elixir-format
+msgid "CI Series must be 1-2 uppercase letters"
+msgstr "Seria CI trebuie să fie 1-2 litere mari"
+
+#: lib/hospital_manager/patients/patient.ex:44
+#, elixir-autogen, elixir-format
+msgid "Gender must be M or F"
+msgstr "Genul trebuie să fie M sau F"
+
+#: lib/hospital_manager/patients/patient.ex:59
+#, elixir-autogen, elixir-format
+msgid "Invalid insurance house"
+msgstr "Casă de asigurare invalidă"
+
+#: lib/hospital_manager/patients/patient.ex:56
+#, elixir-autogen, elixir-format
+msgid "The combination of PID, CI Series and CI Number must be unique"
+msgstr "Combinația dintre PID, seria CI și numărul CI trebuie să fie unică"
+
+#: lib/hospital_manager/patients/patient.ex:65
+#, elixir-autogen, elixir-format
+msgid "Invalid city"
+msgstr "Oras invalid"
+
+#: lib/hospital_manager/patients/patient.ex:62
+#, elixir-autogen, elixir-format
+msgid "Invalid county"
+msgstr "Judet invalid"
+
+#: lib/hospital_manager/common_validators.ex:195
+#, elixir-autogen, elixir-format, fuzzy
+msgid "is not a valid TIN"
+msgstr "nu este valid"

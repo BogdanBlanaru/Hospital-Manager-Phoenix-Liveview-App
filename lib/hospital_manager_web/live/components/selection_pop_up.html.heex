@@ -1,0 +1,99 @@
+<div>
+  <.modal :if={@show_modal} id={@id} show on_cancel={@on_cancel_js}>
+    <div class="p-4 sm:p-6">
+      <h2 class="text-xl font-semibold text-gray-900 mb-4">{@title}</h2>
+      
+<!-- Search Input -->
+      <div class="mb-4">
+        <form phx-change="search" phx-target={@myself} autocomplete="off">
+          <input
+            type="search"
+            name="query"
+            value={@query}
+            placeholder={@placeholder}
+            autocomplete="off"
+            class="block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500"
+          />
+        </form>
+      </div>
+      
+<!-- Search Results -->
+      <div class="max-h-80 overflow-y-auto border border-gray-200 rounded-md shadow-sm">
+        <%= if Enum.empty?(@results) do %>
+          <p class="px-4 py-6 text-center text-gray-500">{@empty_message}</p>
+        <% else %>
+          <ul>
+            <%= for item <- @results do %>
+              <li class="flex items-center px-4 py-3 border-b last:border-b-0 hover:bg-gray-50 transition-colors duration-150">
+                <%= if @selection_mode == :multiple do %>
+                  <input
+                    type="checkbox"
+                    phx-click="toggle_item_selection"
+                    phx-value-id={item.id}
+                    phx-target={@myself}
+                    checked={MapSet.member?(@selected_items, item)}
+                    class="mr-3"
+                    phx-capture-click
+                    phx-stop-propagation
+                  />
+                <% end %>
+                <span
+                  class={"cursor-pointer flex-grow " <>
+                    if MapSet.member?(@selected_items, item), do: "font-medium text-blue-600", else: ""}
+                  phx-click={if @selection_mode == :single, do: "select_item", else: ""}
+                  phx-value-id={if @selection_mode == :single, do: item.id, else: nil}
+                  phx-target={if @selection_mode == :single, do: @myself, else: nil}
+                  phx-capture-click
+                  phx-stop-propagation
+                >
+                  {@display_template.(item)}
+                </span>
+              </li>
+            <% end %>
+          </ul>
+        <% end %>
+      </div>
+      
+<!-- Selected Items (Multiple Mode) -->
+      <%= if @selection_mode == :multiple && MapSet.size(@selected_items) > 0 do %>
+        <div class="mt-4 p-3 border rounded-md bg-gray-50">
+          <h3 class="text-md font-medium mb-2">{gettext("Selected Items:")}</h3>
+
+          <ul class="flex flex-wrap gap-2">
+            <%= for item <- MapSet.to_list(@selected_items) do %>
+              <li class="flex items-center bg-blue-50 text-blue-800 px-3 py-1 rounded-full text-sm">
+                <span class="font-semibold mr-2">{@display_template.(item)}</span>
+                <button
+                  type="button"
+                  phx-click="remove_selected_item"
+                  phx-value-id={item.id}
+                  phx-target={@myself}
+                  class="ml-2 text-blue-600 hover:text-blue-900 focus:outline-none"
+                >
+                  <.icon name="hero-x-mark-solid" class="h-4 w-4" />
+                </button>
+              </li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+      
+<!-- Footer Buttons -->
+      <div class="mt-6 flex justify-end gap-3">
+        <.button type="button" phx-click="close_popup" phx-target={@myself}>
+          {gettext("Cancel")}
+        </.button>
+
+        <.button
+          type="button"
+          phx-click="confirm_selection"
+          phx-target={@myself}
+          class="bg-blue-600 hover:bg-blue-700 text-white"
+          disabled={MapSet.size(@selected_items) == 0}
+        >
+          {gettext("Confirm Selection")}
+        </.button>
+      </div>
+    </div>
+  </.modal>
+</div>
